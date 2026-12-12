@@ -326,26 +326,22 @@
   from { transform: translateX(-50%); }
   to { transform: translateX(0); }
 }
+/* Fuera del hero la deriva se pausa (PortfolioMotion pone data-flow): una animación
+   infinita a pantalla completa obliga a redibujar cada cuadro mientras se lee o se
+   baja, y a 120–170 Hz eso se nota como lentitud. Quietas cuestan lo mismo que nada. */
+.flow-lines[data-flow="rest"] .flow-layer svg { animation-play-state: paused; }
 @media (max-width: 639px) {
   .flow-far { display: none; }
 }
 @media print {
   .flow-lines { display: none; }
 }
-/* Más presentes en el hero; se asientan al bajar para no competir con la lectura. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .flow-lines {
-      animation: flow-settle linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-  }
-}
-@keyframes flow-settle {
-  from { opacity: 1; }
-  to { opacity: 0.65; }
-}
+/* Más presentes en el hero; se asientan al salir de él para no competir con la
+   lectura. Es una transición y no una animación ligada al scroll: esa recalculaba
+   la opacidad de toda la capa en cada cuadro de desplazamiento. */
+.flow-lines[data-flow] { transition: opacity var(--vt-dur-slow) var(--vt-ease-viento); }
+.flow-lines[data-flow="hero"] { opacity: 1; }
+.flow-lines[data-flow="rest"] { opacity: 0.65; }
 
 /* ── Titular cinético del hero (CSS puro: anda sin JavaScript) ─────────────── */
 .hero-word {

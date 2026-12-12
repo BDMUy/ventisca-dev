@@ -9,6 +9,7 @@ import { useEffect } from "react";
 //   "mask" → titulares: un barrido de izquierda a derecha.
 //   "card" → llega y después la sombra dura "se estampa".
 // Además mueve las líneas de fondo con el cursor y hace magnéticos los [data-magnetic].
+// Las líneas solo se mueven mientras el hero está en pantalla: al bajar quedan quietas.
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 function reveal(element: Element, order: number) {
@@ -84,6 +85,26 @@ export default function PortfolioMotion() {
       });
     };
 
+    // Deriva de las líneas solo con el hero a la vista. Fuera de él se pausa y se
+    // atenúa con data-flow="rest" (ver site.css): la página deja de redibujarse en
+    // cada cuadro mientras se lee.
+    let flowResting = false;
+    const startFlowRest = () => {
+      const flow = document.querySelector<HTMLElement>(".flow-lines");
+      const hero = document.getElementById("inicio");
+      if (!flow || !hero || !window.IntersectionObserver) return;
+      const heroObserver = new IntersectionObserver(([entry]) => {
+        flowResting = !entry.isIntersecting;
+        flow.dataset.flow = flowResting ? "rest" : "hero";
+      });
+      heroObserver.observe(hero);
+      cleanups.push(() => {
+        heroObserver.disconnect();
+        flowResting = false;
+        delete flow.dataset.flow;
+      });
+    };
+
     // Parallax de las líneas de fondo: --px/--py entre -1 y 1 según el cursor.
     const startFlowParallax = () => {
       const flow = document.querySelector<HTMLElement>(".flow-lines");
@@ -97,6 +118,7 @@ export default function PortfolioMotion() {
         flow.style.setProperty("--py", y.toFixed(3));
       };
       const move = (event: PointerEvent) => {
+        if (flowResting) return;
         x = (event.clientX / window.innerWidth) * 2 - 1;
         y = (event.clientY / window.innerHeight) * 2 - 1;
         if (!frame) frame = requestAnimationFrame(apply);
@@ -138,6 +160,7 @@ export default function PortfolioMotion() {
       stop();
       if (reduced.matches) return;
       startReveals();
+      startFlowRest();
       if (finePointer.matches) {
         startFlowParallax();
         startMagnetic();
