@@ -62,8 +62,8 @@ export default function ProcessTrack({ steps }: { steps: Step[] }) {
         return (
           <li key={step.title} className="relative" data-reveal>
             <span
-              className={`relative grid size-14 place-items-center border-3 border-fg font-mono text-[1.0625rem] font-bold transition-[background-color,color,box-shadow,translate] duration-320 ease-viento motion-reduce:transition-none ${
-                on ? "-translate-x-1 -translate-y-1 bg-primary text-primary-fg shadow-hard-accent" : "bg-bg text-accent-text shadow-hard-sm"
+              className={`relative grid size-14 place-items-center border-3 border-fg font-mono text-[1.0625rem] font-bold transition-[background-color,color] duration-320 ease-viento motion-reduce:transition-none ${
+                on ? "bg-primary text-primary-fg" : "bg-bg text-accent-text"
               }`}
               aria-hidden="true"
             >

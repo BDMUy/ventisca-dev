@@ -24,7 +24,7 @@ button,input,select,textarea{font:inherit}
 @media (max-width:720px){.an-hero{background-position:62% 50%}.an-hero>div{padding-top:48px!important}.an-hero::before{background:linear-gradient(0deg,rgba(11,44,64,.92) 0%,rgba(11,44,64,.6) 55%,rgba(11,44,64,.15) 100%)}}
 button:disabled{cursor:not-allowed}
 #app{overflow-x:auto}
-.mk-btn{position:fixed;right:16px;bottom:16px;z-index:1000;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 12px;background:#0B2C40;color:#FFFFFF;border:2px solid #FFFFFF;outline:1px solid #0B2C40;font:600 12px/1 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:.08em;cursor:pointer}
+.mk-btn{position:fixed;right:16px;bottom:16px;z-index:1000;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 12px;background:#0B2C40;color:#FFFFFF;border:2px solid #FFFFFF;outline:1px solid #0B2C40;font:600 12px/1 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:.08em;cursor:pointer}
 .mk-btn i{width:16px;height:16px;background:#EE7A55;display:inline-block}
 .mk-panel{position:fixed;right:16px;bottom:76px;z-index:1000;width:min(380px,calc(100vw - 32px));max-height:min(72vh,640px);overflow:auto;background:#FFFFFF;color:#0B2C40;border:1px solid #0B2C40;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 .mk-panel[hidden]{display:none}
@@ -50,7 +50,7 @@ button:disabled{cursor:not-allowed}
 <div id="app"></div>
 <div id="demo-toast" class="demo-toast" role="status" aria-live="polite"></div>
 
-<button type="button" class="mk-btn" id="mk-btn" aria-expanded="false" aria-controls="mk-panel"><i aria-hidden="true"></i>MAPA DE LA DEMO</button>
+<button type="button" class="mk-btn" id="mk-btn" aria-expanded="false" aria-controls="mk-panel" aria-label="Mapa de la demo" title="Mapa de la demo"><i aria-hidden="true"></i>MAPA</button>
 <nav class="mk-panel" id="mk-panel" aria-label="Mapa de la demo" hidden>
   <div class="mk-top"><p class="mk-k">DEMO NAVEGABLE · NEGOCIO FICTICIO</p><p class="mk-t">Todas las pantallas</p></div>
       <div class="mk-group">

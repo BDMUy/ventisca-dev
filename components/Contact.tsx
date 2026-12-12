@@ -28,7 +28,7 @@ export default function Contact({ t, locale, projects, number }: Props) {
   return (
     <section id="contacto" className="py-section" aria-labelledby="contact-title">
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5" data-reveal>
+        <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal>
           <p className="kicker">
             <span aria-hidden="true">{number} · </span>
             {t.label}

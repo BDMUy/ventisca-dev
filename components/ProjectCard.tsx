@@ -107,7 +107,7 @@ export default function ProjectCard({ project, t }: { project: Project; t: Dicti
   };
 
   return (
-    <article className="border-3 border-fg bg-bg p-5 shadow-hard sm:p-7 lg:p-10" id={`ficha-${project.id}`} aria-labelledby={`project-title-${project.id}`}>
+    <article className="border-3 border-fg bg-bg p-5 sm:p-7 lg:p-10" id={`ficha-${project.id}`} aria-labelledby={`project-title-${project.id}`}>
       <header className="grid gap-5 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
           <div className="flex flex-wrap gap-2">
@@ -188,7 +188,7 @@ export default function ProjectCard({ project, t }: { project: Project; t: Dicti
             </div>
 
             {project.mobile && (
-              <div className="absolute right-0 bottom-0 w-[24%] rounded-[1.1rem] border-3 border-fg bg-tormenta-950 p-[1.2%] shadow-hard sm:rounded-[1.5rem]">
+              <div className="absolute right-0 bottom-0 w-[24%] rounded-[1.1rem] border-3 border-fg bg-tormenta-950 p-[1.2%] sm:rounded-[1.5rem]">
                 <div className="relative aspect-[9/19] overflow-hidden rounded-[0.8rem] bg-bg sm:rounded-[1.1rem]">
                   <Image src={project.mobile.src} alt={project.mobile.alt} fill sizes="(max-width: 1024px) 24vw, 12rem" className="object-cover object-top" />
                 </div>

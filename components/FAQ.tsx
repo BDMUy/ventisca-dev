@@ -24,7 +24,7 @@ export default function FAQ({ t, number }: Props) {
   return (
     <section id="preguntas" className="border-y-3 border-fg bg-surface py-section" aria-labelledby="faq-title">
       <div className="container-site grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+        <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
           <SectionHead number={number} label={t.label} title={t.title} titleId="faq-title" />
         </div>
 
