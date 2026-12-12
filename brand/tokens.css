@@ -1,0 +1,117 @@
+/* Ventisca · design tokens (generado desde el manual de marca)
+   Colores semánticos como canales RGB para soportar opacidad en Tailwind: rgb(var(--vt-bg) / <alpha>) */
+:root {
+  /* Modo OSCURO = modo principal de la marca (el logo vive sobre tormenta #1b232e) */
+  color-scheme: dark;
+  --vt-bg: 27 35 46; /* #1b232e */
+  --vt-surface: 38 46 56; /* #262e38 */
+  --vt-surface-2: 53 61 71; /* #353d47 */
+  --vt-fg: 244 249 252; /* #f4f9fc */
+  --vt-fg-muted: 163 169 175; /* #a3a9af */
+  --vt-primary: 43 181 168; /* #2bb5a8 */
+  --vt-primary-fg: 27 35 46; /* #1b232e */
+  --vt-accent: 24 174 229; /* #18aee5 */
+  --vt-accent-fg: 27 35 46; /* #1b232e */
+  --vt-accent-text: 43 181 168; /* #2bb5a8 */
+  --vt-link: 61 187 233; /* #3dbbe9 */
+  --vt-border: 127 133 141; /* #7f858d */
+  --vt-border-subtle: 53 61 71; /* #353d47 */
+  --vt-ring: 61 187 233; /* #3dbbe9 */
+  --vt-shadow: 43 181 168; /* #2bb5a8 */
+  --vt-shadow-accent: 24 174 229; /* #18aee5 */
+  --vt-success: 88 211 156; /* #58d39c */
+  --vt-warning: 245 184 74; /* #f5b84a */
+  --vt-error: 255 138 128; /* #ff8a80 */
+  --vt-info: 61 187 233; /* #3dbbe9 */
+  --vt-highlight: 184 228 243; /* #b8e4f3 */
+
+  /* degradé de marca: solo logo y recursos puntuales (línea de hero, subrayado, banda de halftone) */
+  --vt-grad-marca: linear-gradient(90deg, #1d9a98, #18aee5);
+
+  /* tipografía (las variables --font-* las define next/font en <html>) */
+  --vt-font-display: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+  --vt-font-sans: var(--font-archivo), "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vt-font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* bordes, sombras duras, radios */
+  --vt-border-w: 2px;
+  --vt-border-w-strong: 3px;
+  --vt-shadow-offset-sm: 4px;
+  --vt-shadow-offset: 8px;
+  --vt-shadow-offset-lg: 14px;
+  --vt-radius-sm: 4px;
+  --vt-radius-md: 8px;
+
+  /* motion "viento" */
+  --vt-ease-viento: cubic-bezier(0.22, 1, 0.36, 1);
+  --vt-ease-rafaga: cubic-bezier(0.65, 0, 0.35, 1);
+  --vt-dur-instant: 120ms;
+  --vt-dur-fast: 200ms;
+  --vt-dur-base: 320ms;
+  --vt-dur-slow: 600ms;
+
+  /* layout */
+  --vt-container: 75rem;      /* 1200px */
+  --vt-gutter: 1.25rem;       /* 20px mobile */
+  --vt-section-y: 4rem;       /* 64px mobile */
+}
+@media (min-width: 768px) { :root { --vt-gutter: 2rem; --vt-section-y: 6rem; } }
+@media (min-width: 1024px) { :root { --vt-gutter: 3rem; --vt-section-y: 8rem; } }
+
+/* Modo claro (alternativo): clase .light en <html> (toggle del usuario, guardado en localStorage).
+   Para seguir al sistema operativo, agregá la clase .auto en <html>. */
+.light {
+  color-scheme: light;
+  --vt-bg: 238 242 246; /* #eef2f6 */
+  --vt-surface: 255 255 255; /* #ffffff */
+  --vt-surface-2: 217 240 248; /* #d9f0f8 */
+  --vt-fg: 27 35 46; /* #1b232e */
+  --vt-fg-muted: 99 106 114; /* #636a72 */
+  --vt-primary: 27 35 46; /* #1b232e */
+  --vt-primary-fg: 244 249 252; /* #f4f9fc */
+  --vt-accent: 29 154 152; /* #1d9a98 */
+  --vt-accent-fg: 27 35 46; /* #1b232e */
+  --vt-accent-text: 25 121 121; /* #197979 */
+  --vt-link: 18 115 164; /* #1273a4 */
+  --vt-border: 27 35 46; /* #1b232e */
+  --vt-border-subtle: 196 202 207; /* #c4cacf */
+  --vt-ring: 18 115 164; /* #1273a4 */
+  --vt-shadow: 27 35 46; /* #1b232e */
+  --vt-shadow-accent: 29 154 152; /* #1d9a98 */
+  --vt-success: 31 122 77; /* #1f7a4d */
+  --vt-warning: 138 90 0; /* #8a5a00 */
+  --vt-error: 192 54 44; /* #c0362c */
+  --vt-info: 18 115 164; /* #1273a4 */
+  --vt-highlight: 184 228 243; /* #b8e4f3 */
+}
+@media (prefers-color-scheme: light) {
+  .auto:not(.dark) {
+    color-scheme: light;
+    --vt-bg: 238 242 246; /* #eef2f6 */
+    --vt-surface: 255 255 255; /* #ffffff */
+    --vt-surface-2: 217 240 248; /* #d9f0f8 */
+    --vt-fg: 27 35 46; /* #1b232e */
+    --vt-fg-muted: 99 106 114; /* #636a72 */
+    --vt-primary: 27 35 46; /* #1b232e */
+    --vt-primary-fg: 244 249 252; /* #f4f9fc */
+    --vt-accent: 29 154 152; /* #1d9a98 */
+    --vt-accent-fg: 27 35 46; /* #1b232e */
+    --vt-accent-text: 25 121 121; /* #197979 */
+    --vt-link: 18 115 164; /* #1273a4 */
+    --vt-border: 27 35 46; /* #1b232e */
+    --vt-border-subtle: 196 202 207; /* #c4cacf */
+    --vt-ring: 18 115 164; /* #1273a4 */
+    --vt-shadow: 27 35 46; /* #1b232e */
+    --vt-shadow-accent: 29 154 152; /* #1d9a98 */
+    --vt-success: 31 122 77; /* #1f7a4d */
+    --vt-warning: 138 90 0; /* #8a5a00 */
+    --vt-error: 192 54 44; /* #c0362c */
+    --vt-info: 18 115 164; /* #1273a4 */
+    --vt-highlight: 184 228 243; /* #b8e4f3 */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --vt-dur-instant: 0ms; --vt-dur-fast: 0ms; --vt-dur-base: 0ms; --vt-dur-slow: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

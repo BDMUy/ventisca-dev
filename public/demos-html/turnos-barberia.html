@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filo Sur · Demo de Ventisca</title>
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#12100E}
+*{box-sizing:border-box}
+::selection{background:#D9A441;color:#12100E}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#12100E}
+::-webkit-scrollbar-thumb{background:#383228;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#D9A441}
+a{color:inherit}
+button{font-family:inherit}
+.btn{transition:transform .15s ease, filter .15s ease, background .15s ease, border-color .15s ease;cursor:pointer;text-decoration:none}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-primary:active{transform:none}
+.btn[disabled]{opacity:.4;cursor:not-allowed;filter:none;transform:none}
+.opt:hover{border-color:#12100E !important}
+.card-hover{transition:transform .2s ease, border-color .2s ease}
+.card-hover:hover{transform:translateY(-3px);border-color:var(--accent) !important}
+.navlink{text-decoration:none;color:#B8AFA0;font-size:15px;font-weight:500;padding:10px 4px}
+.navlink:hover{color:#F1EBDF}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input:focus-visible{outline-offset:0}
+details summary{list-style:none;cursor:pointer}
+details summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(180deg)}
+.chev{transition:transform .2s ease}
+.nav-links{display:flex}
+.mbar{display:none}
+
+/* Poste de barbero: las franjas son un mosaico cuadrado a 45° que se repite exacto,
+   así el bucle no salta; se mueven con transform y el vidrio va en una capa fija encima. */
+.barber-pole{--tile:52px;display:flex;flex-direction:column;align-items:center;flex:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.barber-pole-ball{width:14px;height:14px;margin-bottom:-3px;border-radius:50%;position:relative;z-index:1;background:radial-gradient(circle at 34% 30%,#FFF3CF 0 10%,#E9BC5E 34%,#9C6B1D 72%,#5A3C0B 100%)}
+.barber-pole-cap{width:36px;height:11px;position:relative;z-index:1;background:linear-gradient(90deg,#4E340A 0%,#9C6B1D 14%,#E9BC5E 32%,#FFF0C2 42%,#D9A441 56%,#8A5E17 82%,#4E340A 100%)}
+.barber-pole-cap.top{border-radius:9px 9px 2px 2px;box-shadow:inset 0 2px 0 rgba(255,240,194,.45)}
+.barber-pole-cap.bottom{border-radius:2px 2px 9px 9px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.35)}
+.barber-pole-glass{position:relative;width:28px;height:104px;overflow:hidden;background:#F4EFE6}
+.barber-pole-stripes{position:absolute;left:0;right:0;top:0;height:calc(100% + var(--tile));will-change:transform;
+  background:linear-gradient(45deg,#B83224 0 11.8%,#F4EFE6 13.2% 24.3%,#1D4A75 25.7% 36.8%,#F4EFE6 38.2% 49.3%,#B83224 50.7% 61.8%,#F4EFE6 63.2% 74.3%,#1D4A75 75.7% 86.8%,#F4EFE6 88.2% 99.3%,#B83224 100%) 0 0/var(--tile) var(--tile);
+  animation:barberPoleSpin 2.6s linear infinite}
+@keyframes barberPoleSpin{to{transform:translateY(calc(var(--tile) * -1))}}
+/* Volumen del cilindro y reflejo del vidrio */
+.barber-pole-glass::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(18,16,14,.62) 0%,rgba(18,16,14,.18) 20%,rgba(255,255,255,0) 34%,rgba(255,255,255,.5) 42%,rgba(255,255,255,.08) 52%,rgba(18,16,14,0) 64%,rgba(18,16,14,.22) 82%,rgba(18,16,14,.66) 100%)}
+
+@media (max-width:820px){
+  .nav-links{display:none}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30}
+  .page-end{padding-bottom:84px}
+}
+.demo-toast{position:fixed;left:50%;bottom:24px;z-index:1000;transform:translate(-50%,12px);max-width:92vw;width:max-content;padding:12px 16px;border-radius:12px;background:#1E1A15;border:1px solid #3A332A;color:#F1EBDF;font:500 14px/1.4 'DM Sans',system-ui,sans-serif;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.55);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
+.demo-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+@media (max-width:820px){
+  .demo-toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.card-hover,.chev,.barber-pole-stripes{transition:none;animation:none}
+  .demo-toast{transition:none}
+}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<div id="demo-toast" class="demo-toast" role="status" aria-live="polite"></div>
+<template id="tpl">
+
+
+<div class="page-end" style="--accent: {{accent}}; background:#12100E; color:#F1EBDF; font-family:'DM Sans',system-ui,sans-serif; line-height:1.5">
+
+<div style="height:6px; background:repeating-linear-gradient(-45deg, var(--accent) 0 12px, #F1EBDF 12px 24px, #12100E 24px 36px)"></div>
+
+<header style="position:sticky; top:0; z-index:20; background:rgba(18,16,14,.94); backdrop-filter:blur(10px); border-bottom:1px solid #2A2621">
+<div style="max-width:1200px; margin:0 auto; padding:0 24px; height:72px; display:flex; align-items:center; justify-content:space-between; gap:16px">
+<a href="#inicio" style="display:inline-flex; align-items:center; text-decoration:none">
+<img src="/images/demos/logo-filo-sur.webp" alt="{{brand}} · Barbería de Oficio" width="306" height="300" style="height:52px; width:auto; display:block" />
+</a>
+<nav class="nav-links" aria-label="Principal" style="gap:24px; align-items:center">
+<a class="navlink" href="#servicios">Servicios</a>
+<a class="navlink" href="#equipo">Equipo</a>
+<a class="navlink" href="#resenas">Reseñas</a>
+<a class="navlink" href="#ubicacion">Dónde estamos</a>
+</nav>
+<a class="btn btn-primary" href="#reservar" style="background:var(--accent); color:#12100E; font-weight:700; font-size:15px; min-height:44px; padding:0 20px; border-radius:999px; display:inline-flex; align-items:center">Reservar hora</a>
+</div>
+</header>
+
+<section id="inicio" style="padding:56px 24px 80px">
+<div style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap:48px; align-items:start">
+
+<div style="padding-top:12px">
+<h1 style="margin:0; font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; font-size:clamp(52px, 8vw, 96px); line-height:.92; letter-spacing:.01em; text-wrap:balance">Tu corte, reservado <span style="color:var(--accent)">en 30 segundos.</span></h1>
+<p style="margin:24px 0 0; font-size:19px; color:#BDB4A5; max-width:480px; text-wrap:pretty">Elegí el servicio, a quién querés ver y el horario que mejor te quede. Llegás, te sentás y nos ocupamos del resto.</p>
+
+<ul style="list-style:none; padding:0; margin:32px 0 0; display:flex; flex-direction:column; gap:14px">
+<li style="display:flex; align-items:center; gap:12px; font-size:16px">
+<span style="width:26px; height:26px; border-radius:50%; background:var(--accent); color:#12100E; display:flex; align-items:center; justify-content:center; flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+Podés cambiar o cancelar hasta 2 horas antes
+</li>
+<li style="display:flex; align-items:center; gap:12px; font-size:16px">
+<span style="width:26px; height:26px; border-radius:50%; background:var(--accent); color:#12100E; display:flex; align-items:center; justify-content:center; flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+Pagás en el local al terminar el servicio
+</li>
+<li style="display:flex; align-items:center; gap:12px; font-size:16px">
+<span style="width:26px; height:26px; border-radius:50%; background:var(--accent); color:#12100E; display:flex; align-items:center; justify-content:center; flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+Recibís la confirmación por WhatsApp
+</li>
+</ul>
+
+<!-- Barber Pole Live Display -->
+<div style="margin-top:28px; padding:16px 20px; background:#181512; border:1px solid #332D24; border-radius:18px; display:inline-flex; align-items:center; gap:18px; box-shadow:0 12px 32px rgba(0,0,0,.4)">
+  <div class="barber-pole" aria-hidden="true">
+    <div class="barber-pole-ball"></div>
+    <div class="barber-pole-cap top"></div>
+    <div class="barber-pole-glass"><div class="barber-pole-stripes"></div></div>
+    <div class="barber-pole-cap bottom"></div>
+  </div>
+  <div>
+    <div style="display:flex; align-items:center; gap:8px">
+      <span style="font-family:'Barlow Condensed',sans-serif; font-size:19px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#F1EBDF">El ritual Filo Sur</span>
+    </div>
+    <p style="margin:4px 0 0; font-size:14px; color:#BDB4A5; max-width:300px; line-height:1.4">Herramientas higienizadas, consulta de estilo y un acabado pensado para vos.</p>
+  </div>
+</div>
+
+<div style="margin-top:32px; padding-top:24px; border-top:1px solid #2A2621; display:flex; align-items:center; gap:16px; flex-wrap:wrap">
+<div style="display:inline-flex; align-items:center; gap:6px; background:#1A1714; border:1px solid #383228; padding:6px 14px; border-radius:999px">
+<span style="color:#F1EBDF; font-weight:800; font-size:22px; line-height:1">4,9</span>
+<div role="img" aria-label="4,9 de 5 estrellas" style="display:flex; gap:2px; color:var(--accent)">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+</div>
+</div>
+<span style="font-size:14px; color:#BDB4A5">Según <strong style="color:#F1EBDF">214 reseñas</strong> en Google</span>
+</div>
+</div>
+
+<div id="reservar" style="scroll-margin-top:92px; background:#F1EBDF; color:#12100E; border-radius:24px; padding:28px; box-shadow:0 30px 80px rgba(0,0,0,.55)">
+
+<div style="display:flex; align-items:center; justify-content:space-between; gap:12px">
+<span style="font-size:14px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#5E564A">{{stepLabel}}</span>
+<span style="font-size:14px; color:#5E564A">Toma menos de 1 minuto</span>
+</div>
+<div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-top:12px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="3">
+<div style="height:5px; border-radius:3px; background:{{b.bg}}"></div>
+</sc-for>
+</div>
+
+<sc-if value="{{isStep1}}" hint-placeholder-val="{{ true }}">
+<div>
+<h2 style="margin:24px 0 4px; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:34px; line-height:1; text-transform:uppercase; letter-spacing:.02em">¿Qué servicio querés?</h2>
+<div style="display:flex; flex-direction:column; gap:10px; margin-top:16px">
+<sc-for list="{{serviceOpts}}" as="sv" hint-placeholder-count="4">
+<button class="opt" type="button" aria-pressed="{{sv.sel}}" onClick="{{sv.pick}}" style="width:100%; min-height:64px; padding:12px 16px; border-radius:14px; border:2px solid {{sv.border}}; background:{{sv.bg}}; color:{{sv.color}}; display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; cursor:pointer; font-size:16px">
+<span style="display:flex; flex-direction:column; gap:2px; min-width:0">
+<span style="display:flex; align-items:center; gap:8px; flex-wrap:wrap"><strong style="font-size:17px">{{sv.name}}</strong>
+<sc-if value="{{sv.hasTag}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px; font-weight:700; background:var(--accent); color:#12100E; padding:2px 8px; border-radius:999px">{{sv.tag}}</span></sc-if></span>
+<span style="font-size:14px; color:{{sv.mute}}">{{sv.dur}} min · {{sv.tools}}</span>
+</span>
+<strong style="font-size:20px; flex:none">{{sv.priceTxt}}</strong>
+</button>
+</sc-for>
+</div>
+
+<label for="barber-select" style="display:flex; flex-direction:column; gap:8px; margin-top:22px">
+<span style="font-size:14px; font-weight:700; color:#5E564A; letter-spacing:.04em; text-transform:uppercase">¿Con quién?</span>
+<select id="barber-select" value="{{selectedBarber}}" onChange="{{selectBarber}}" style="width:100%; min-height:52px; padding:0 14px; border-radius:12px; border:2px solid #CFC5B1; background:#FBF8F2; color:#12100E; font:600 15px 'DM Sans',sans-serif">
+<sc-for list="{{barberOpts}}" as="bb" hint-placeholder-count="4"><option value="{{bb.id}}">{{bb.name}}</option></sc-for>
+</select>
+<span style="font-size:13px; color:#5E564A">Elegí a tu barbero o dejá que te asignemos el primer turno libre.</span>
+</label>
+</div>
+</sc-if>
+
+<sc-if value="{{isStep2}}" hint-placeholder-val="{{ false }}">
+<div>
+<h2 style="margin:24px 0 4px; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:34px; line-height:1; text-transform:uppercase; letter-spacing:.02em">Elegí día y hora</h2>
+<p style="margin:6px 0 0; font-size:14px; color:#5E564A">{{serviceName}} con {{barberName}}</p>
+
+<div style="display:flex; gap:8px; overflow-x:auto; padding:16px 2px 8px; margin:0 -2px">
+<sc-for list="{{dayOpts}}" as="d" hint-placeholder-count="7">
+<button class="opt" type="button" aria-pressed="{{d.sel}}" disabled="{{d.closed}}" onClick="{{d.pick}}" style="flex:0 0 64px; min-height:78px; border-radius:14px; border:2px solid {{d.border}}; background:{{d.bg}}; color:{{d.color}}; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; cursor:{{d.cursor}}; opacity:{{d.opacity}}">
+<span style="font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase">{{d.dow}}</span>
+<span style="font-size:24px; font-weight:700; line-height:1.1">{{d.num}}</span>
+<span style="font-size:12px; color:{{d.mute}}">{{d.sub}}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="margin-top:12px">
+<span style="font-size:13px; font-weight:700; color:#5E564A; letter-spacing:.04em; text-transform:uppercase">Mañana</span>
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(76px, 1fr)); gap:8px; margin-top:8px">
+<sc-for list="{{morning}}" as="sl" hint-placeholder-count="8">
+<button class="opt" type="button" aria-pressed="{{sl.sel}}" disabled="{{sl.taken}}" onClick="{{sl.pick}}" style="min-height:44px; border-radius:10px; border:{{sl.borderW}} {{sl.borderS}} {{sl.border}}; background:{{sl.bg}}; color:{{sl.color}}; font-size:15px; font-weight:600; text-decoration:{{sl.deco}}; cursor:{{sl.cursor}}">{{sl.t}}</button>
+</sc-for>
+</div>
+</div>
+<div style="margin-top:16px">
+<span style="font-size:13px; font-weight:700; color:#5E564A; letter-spacing:.04em; text-transform:uppercase">Tarde</span>
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(76px, 1fr)); gap:8px; margin-top:8px">
+<sc-for list="{{afternoon}}" as="sl" hint-placeholder-count="8">
+<button class="opt" type="button" aria-pressed="{{sl.sel}}" disabled="{{sl.taken}}" onClick="{{sl.pick}}" style="min-height:44px; border-radius:10px; border:{{sl.borderW}} {{sl.borderS}} {{sl.border}}; background:{{sl.bg}}; color:{{sl.color}}; font-size:15px; font-weight:600; text-decoration:{{sl.deco}}; cursor:{{sl.cursor}}">{{sl.t}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStep3}}" hint-placeholder-val="{{ false }}">
+<div>
+<h2 style="margin:24px 0 4px; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:34px; line-height:1; text-transform:uppercase; letter-spacing:.02em">Casi listo</h2>
+<p style="margin:6px 0 0; font-size:14px; color:#5E564A">Solo necesitamos dos datos para confirmar tu hora.</p>
+
+<div style="margin-top:18px; padding:16px; border-radius:14px; background:#E4DCCB; display:flex; flex-direction:column; gap:8px; font-size:15px">
+<div style="display:flex; justify-content:space-between; gap:12px"><span style="color:#5E564A">Servicio</span><strong style="text-align:right">{{serviceName}}</strong></div>
+<div style="display:flex; justify-content:space-between; gap:12px"><span style="color:#5E564A">Barbero</span><strong style="text-align:right">{{barberName}}</strong></div>
+<div style="display:flex; justify-content:space-between; gap:12px"><span style="color:#5E564A">Cuándo</span><strong style="text-align:right">{{dateShort}} · {{time}}</strong></div>
+<div style="display:flex; justify-content:space-between; gap:12px; padding-top:8px; border-top:1px solid #C9BFAB"><span style="color:#5E564A">Pagás en el local</span><strong style="font-size:18px">{{priceTxt}}</strong></div>
+</div>
+
+<div style="margin-top:18px; display:flex; flex-direction:column; gap:14px">
+<div style="display:flex; flex-direction:column; gap:6px">
+<label for="f-name" style="font-size:14px; font-weight:600">Tu nombre</label>
+<input id="f-name" type="text" autocomplete="name" placeholder="Ej: Andrés Gómez" value="{{name}}" onChange="{{setName}}" style="min-height:52px; padding:0 16px; border-radius:12px; border:2px solid #CFC5B1; background:#FBF8F2; font-size:16px; font-family:inherit; color:#12100E">
+</div>
+<div style="display:flex; flex-direction:column; gap:6px">
+<label for="f-phone" style="font-size:14px; font-weight:600">WhatsApp</label>
+<input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ej: 11 2345-6789" value="{{phone}}" onChange="{{setPhone}}" style="min-height:52px; padding:0 16px; border-radius:12px; border:2px solid #CFC5B1; background:#FBF8F2; font-size:16px; font-family:inherit; color:#12100E">
+<span style="font-size:13px; color:#5E564A">Te enviamos la confirmación y un recordatorio. Nada de spam.</span>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div style="text-align:center; padding:28px 4px 8px">
+<div style="width:64px; height:64px; border-radius:50%; background:var(--accent); color:#12100E; display:flex; align-items:center; justify-content:center; margin:0 auto">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+</div>
+<h2 style="margin:20px 0 0; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:40px; line-height:1; text-transform:uppercase; letter-spacing:.02em">¡Listo, {{firstName}}!</h2>
+<p style="margin:10px auto 0; font-size:16px; color:#3F382F; max-width:320px">Tu hora quedó reservada. Te escribimos al {{phone}} para confirmarla.</p>
+<p style="margin:8px auto 0; font-size:13px; opacity:.75; max-width:340px">Reserva de ejemplo: en la web real le llega a la barbería. Acá no se envía ni se guarda nada.</p>
+
+<div style="margin-top:22px; padding:16px; border-radius:14px; background:#E4DCCB; text-align:left; display:flex; flex-direction:column; gap:8px; font-size:15px">
+<div style="display:flex; justify-content:space-between; gap:12px"><span style="color:#5E564A">Servicio</span><strong style="text-align:right">{{serviceName}}</strong></div>
+<div style="display:flex; justify-content:space-between; gap:12px"><span style="color:#5E564A">Barbero</span><strong style="text-align:right">{{barberName}}</strong></div>
+<div style="display:flex; justify-content:space-between; gap:12px"><span style="color:#5E564A">Cuándo</span><strong style="text-align:right">{{dateLong}}, {{time}}</strong></div>
+</div>
+
+<a class="btn btn-primary" href="{{waLink}}" style="margin-top:20px; min-height:54px; border-radius:14px; background:#12100E; color:#F1EBDF; font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center; gap:10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+Guardar reserva en WhatsApp
+</a>
+<button class="btn" type="button" onClick="{{reset}}" style="margin-top:10px; min-height:48px; width:100%; border-radius:14px; border:2px solid #CFC5B1; background:transparent; color:#12100E; font-weight:600; font-size:15px">Hacer otra reserva</button>
+<p style="margin:14px 0 0; font-size:13px; color:#5E564A">¿Cambio de planes? Podés cancelar gratis hasta 2 horas antes.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{showFooter}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:24px; padding-top:18px; border-top:1px solid #D2C8B4">
+<div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:14px; margin-bottom:12px">
+<span style="color:#5E564A">{{footLeft}}</span>
+<strong style="font-size:18px">{{priceTxt}}</strong>
+</div>
+<div style="display:flex; gap:10px">
+<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
+<button class="btn" type="button" onClick="{{back}}" aria-label="Volver al paso anterior" style="flex:none; min-height:56px; padding:0 16px; border-radius:14px; border:2px solid #CFC5B1; background:#FBF8F2; color:#12100E; display:flex; align-items:center; justify-content:center; gap:8px; font-size:15px; font-weight:700">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg><span>Volver</span>
+</button>
+</sc-if>
+<button class="btn btn-primary" type="button" disabled="{{ctaOff}}" onClick="{{next}}" style="flex:1; min-height:56px; border-radius:14px; border:0; background:#12100E; color:#F1EBDF; font-size:17px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:10px">
+{{ctaLabel}}
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+</button>
+</div>
+<p style="margin:12px 0 0; font-size:13px; color:#5E564A; text-align:center">{{ctaHint}}</p>
+</div>
+</sc-if>
+</div>
+
+</div>
+</section>
+
+<section id="servicios" style="padding:88px 24px; background:#1A1714; scroll-margin-top:68px">
+<div style="max-width:1200px; margin:0 auto">
+<div style="display:flex; align-items:end; justify-content:space-between; gap:24px; flex-wrap:wrap"><div>
+<div style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)"><span>El oficio Filo Sur</span></div>
+<h2 style="margin:10px 0 0; font-family:Barlow Condensed,sans-serif; font-weight:700; font-size:clamp(40px, 6vw, 64px); line-height:.98; text-transform:uppercase; text-wrap:balance">Un ritual sin apuro</h2></div>
+<p style="margin:0; max-width:400px; color:#BDB4A5; font-size:16px">Desde la consulta inicial hasta el último detalle, cada visita tiene su tiempo y su lugar.</p></div>
+<div style="margin-top:40px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:18px">
+<article class="card-hover" style="background:#12100E; border:1px solid #2F2A24; border-radius:20px; padding:26px"><span style="color:var(--accent); font-size:13px; font-weight:800; letter-spacing:.1em">01 · CONVERSAMOS</span><h3 style="margin:14px 0 8px; font-size:26px; text-transform:uppercase">El corte empieza antes</h3><p style="margin:0; color:#BDB4A5; font-size:15px; line-height:1.6">Nos contás qué buscás y revisamos juntos el estilo, el largo y el mantenimiento.</p></article>
+<article class="card-hover" style="background:#12100E; border:1px solid #2F2A24; border-radius:20px; padding:26px"><span style="color:var(--accent); font-size:13px; font-weight:800; letter-spacing:.1em">02 · TOMAMOS EL TIEMPO</span><h3 style="margin:14px 0 8px; font-size:26px; text-transform:uppercase">Un sillón, una cita</h3><p style="margin:0; color:#BDB4A5; font-size:15px; line-height:1.6">Trabajamos con agenda para dedicarle a cada visita el tiempo que reservaste.</p></article>
+<article class="card-hover" style="background:#12100E; border:1px solid #2F2A24; border-radius:20px; padding:26px"><span style="color:var(--accent); font-size:13px; font-weight:800; letter-spacing:.1em">03 · CERRAMOS EL DETALLE</span><h3 style="margin:14px 0 8px; font-size:26px; text-transform:uppercase">Lo revisamos juntos</h3><p style="margin:0; color:#BDB4A5; font-size:15px; line-height:1.6">Antes de irte, vemos el resultado y te compartimos recomendaciones de cuidado.</p></article>
+</div></div></section>
+
+<section id="equipo" style="padding:88px 24px; scroll-margin-top:68px">
+<div style="max-width:1200px; margin:0 auto">
+<div style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
+<span>Maestros Barberos</span>
+</div>
+<h2 style="margin:10px 0 0; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:clamp(40px, 6vw, 64px); line-height:.98; text-transform:uppercase; text-wrap:balance">Elegí a quién le confiás tu imagen</h2>
+<div style="margin-top:40px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:20px">
+<sc-for list="{{team}}" as="m" hint-placeholder-count="3">
+<div class="card-hover" style="background:#1A1714; border:1px solid #2F2A24; border-radius:20px; overflow:hidden; display:flex; flex-direction:column">
+<div role="img" aria-label="Retrato de {{m.name}}" style="position:relative; width:100%; aspect-ratio:4 / 3; background-image:linear-gradient(0deg, rgba(18,16,14,.82), transparent 56%), url({{m.photo}}); background-size:100% 100%, cover; background-position:center, center 30%; background-repeat:no-repeat"><div style="position:absolute; left:22px; right:22px; bottom:18px"><strong style="display:block; color:#fff; font-size:30px; text-transform:uppercase">{{m.name}}</strong><span style="display:inline-block; margin-top:7px; padding:4px 9px; border-radius:6px; background:var(--accent); color:#12100E; font-size:12px; font-weight:700">{{m.exp}}</span></div></div>
+<div style="padding:22px 24px 24px; display:flex; flex-direction:column; gap:8px; flex:1">
+<span style="color:#D8D0C2; font-size:15px; font-weight:700">{{m.role}}</span>
+<p style="margin:4px 0 0; color:#BDB4A5; font-size:14px; line-height:1.5; flex:1">{{m.bio}}</p>
+<a class="btn" href="#reservar" onClick="{{m.pick}}" style="margin-top:16px; min-height:46px; border-radius:12px; background:#F1EBDF; color:#12100E; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; text-transform:uppercase; font-family:'Barlow Condensed',sans-serif; letter-spacing:.05em">Reservar con {{m.name}}</a>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="resenas" style="padding:88px 24px; background:#1A1714; scroll-margin-top:68px">
+<div style="max-width:1200px; margin:0 auto">
+<div style="display:flex; align-items:end; justify-content:space-between; gap:24px; flex-wrap:wrap">
+<div>
+<span style="font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent)">Reseñas</span>
+<h2 style="margin:10px 0 0; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:clamp(40px, 6vw, 64px); line-height:.98; text-transform:uppercase; text-wrap:balance">Salen mejor de como entraron</h2>
+</div>
+<div style="display:flex; align-items:center; gap:14px; padding:14px 18px; border:1px solid #383228; border-radius:16px; background:#12100E">
+<svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.4 0 24 0 14.6 0 6.6 5.4 2.7 13.3l8 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.7 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-8-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l8-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.2 0-11.5-4.1-13.3-9.7l-8 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
+<div><div style="display:flex; align-items:center; gap:8px"><strong style="font-size:26px; line-height:1; color:#F1EBDF">4,9</strong><span role="img" aria-label="4,9 de 5 estrellas" style="color:#F4B400; font-size:18px; letter-spacing:1px">★★★★★</span></div><span style="font-size:13px; color:#A89F90">214 reseñas en Google</span></div>
+</div>
+</div>
+<div style="margin-top:36px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:16px">
+<article style="background:#12100E; border:1px solid #2F2A24; border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:12px">
+<div style="display:flex; align-items:center; gap:12px">
+<span aria-hidden="true" style="width:40px; height:40px; flex:none; display:grid; place-items:center; border-radius:50%; background:#5E35B1; color:#fff; font-weight:700; font-size:17px">A</span>
+<div style="min-width:0"><strong style="display:block; font-size:15px; color:#F1EBDF">Andrés Méndez</strong><span style="font-size:13px; color:#A89F90">Local Guide · 41 reseñas</span></div>
+<span style="margin-left:auto; flex:none"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.4 0 24 0 14.6 0 6.6 5.4 2.7 13.3l8 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.7 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-8-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l8-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.2 0-11.5-4.1-13.3-9.7l-8 6.2C6.6 42.6 14.6 48 24 48z"/></svg></span>
+</div>
+<div style="display:flex; align-items:center; gap:8px"><span role="img" aria-label="5 de 5 estrellas" style="color:#F4B400; font-size:16px; letter-spacing:1px">★★★★★</span><span style="font-size:13px; color:#A89F90">hace 1 semana</span></div>
+<p style="margin:0; color:#D8D0C2; font-size:15px; line-height:1.55">Reservé desde el celular en el bondi y a las 18 ya estaba en el sillón. Cero espera, el degradado a navaja quedó impecable y la toalla caliente al final es otro nivel.</p>
+</article>
+<article style="background:#12100E; border:1px solid #2F2A24; border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:12px">
+<div style="display:flex; align-items:center; gap:12px">
+<span aria-hidden="true" style="width:40px; height:40px; flex:none; display:grid; place-items:center; border-radius:50%; background:#00897B; color:#fff; font-weight:700; font-size:17px">S</span>
+<div style="min-width:0"><strong style="display:block; font-size:15px; color:#F1EBDF">Sebastián Ruiz</strong><span style="font-size:13px; color:#A89F90">12 reseñas</span></div>
+<span style="margin-left:auto; flex:none"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.4 0 24 0 14.6 0 6.6 5.4 2.7 13.3l8 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.7 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-8-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l8-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.2 0-11.5-4.1-13.3-9.7l-8 6.2C6.6 42.6 14.6 48 24 48z"/></svg></span>
+</div>
+<div style="display:flex; align-items:center; gap:8px"><span role="img" aria-label="5 de 5 estrellas" style="color:#F4B400; font-size:16px; letter-spacing:1px">★★★★★</span><span style="font-size:13px; color:#A89F90">hace 3 semanas</span></div>
+<p style="margin:0; color:#D8D0C2; font-size:15px; line-height:1.55">Me llegó el recordatorio por WhatsApp y cuando tuve que cambiar la hora lo hice en dos toques. Diego es un crack con la tijera.</p>
+</article>
+<article style="background:#12100E; border:1px solid #2F2A24; border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:12px">
+<div style="display:flex; align-items:center; gap:12px">
+<span aria-hidden="true" style="width:40px; height:40px; flex:none; display:grid; place-items:center; border-radius:50%; background:#F4511E; color:#fff; font-weight:700; font-size:17px">C</span>
+<div style="min-width:0"><strong style="display:block; font-size:15px; color:#F1EBDF">Camilo Pérez</strong><span style="font-size:13px; color:#A89F90">6 reseñas</span></div>
+<span style="margin-left:auto; flex:none"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.4 0 24 0 14.6 0 6.6 5.4 2.7 13.3l8 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.7 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-8-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l8-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.2 0-11.5-4.1-13.3-9.7l-8 6.2C6.6 42.6 14.6 48 24 48z"/></svg></span>
+</div>
+<div style="display:flex; align-items:center; gap:8px"><span role="img" aria-label="5 de 5 estrellas" style="color:#F4B400; font-size:16px; letter-spacing:1px">★★★★★</span><span style="font-size:13px; color:#A89F90">hace 2 meses</span></div>
+<p style="margin:0; color:#D8D0C2; font-size:15px; line-height:1.55">Llevé a mi hijo por primera vez y Lucas le tuvo toda la paciencia del mundo. Buena música, buena onda y laburo de primera.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section style="padding:88px 24px">
+<div style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:48px; align-items:start">
+<div>
+<span style="font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)">Antes de reservar</span>
+<h2 style="margin:10px 0 0; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:clamp(40px, 6vw, 64px); line-height:.98; text-transform:uppercase; text-wrap:balance">Lo que todos preguntan</h2>
+<p style="margin:18px 0 0; color:#BDB4A5; font-size:16px; max-width:360px">Si te queda otra duda, escribinos por WhatsApp y te respondemos en minutos.</p>
+</div>
+<div style="display:flex; flex-direction:column; gap:10px">
+<details style="background:#1A1714; border:1px solid #2F2A24; border-radius:16px">
+<summary style="padding:20px 24px; min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; font-weight:600; font-size:17px">¿Puedo cancelar o cambiar mi hora?
+<span class="chev" style="flex:none; color:var(--accent); display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+<p style="margin:0; padding:0 24px 22px; color:#BDB4A5; font-size:16px">Sí. Podés cancelar o mover tu hora gratis hasta 2 horas antes, desde el enlace del mensaje de confirmación.</p>
+</details>
+<details style="background:#1A1714; border:1px solid #2F2A24; border-radius:16px">
+<summary style="padding:20px 24px; min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; font-weight:600; font-size:17px">¿Tengo que pagar para reservar?
+<span class="chev" style="flex:none; color:var(--accent); display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+<p style="margin:0; padding:0 24px 22px; color:#BDB4A5; font-size:16px">No. Reservás gratis y pagás en el local, en efectivo o con tarjeta, cuando termines tu servicio.</p>
+</details>
+<details style="background:#1A1714; border:1px solid #2F2A24; border-radius:16px">
+<summary style="padding:20px 24px; min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; font-weight:600; font-size:17px">¿Qué pasa si llego tarde?
+<span class="chev" style="flex:none; color:var(--accent); display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+<p style="margin:0; padding:0 24px 22px; color:#BDB4A5; font-size:16px">Tenés 10 minutos de gracia. Si vas a demorar más, avisanos por WhatsApp y reacomodamos tu hora.</p>
+</details>
+<details style="background:#1A1714; border:1px solid #2F2A24; border-radius:16px">
+<summary style="padding:20px 24px; min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; font-weight:600; font-size:17px">¿Atienden sin reserva?
+<span class="chev" style="flex:none; color:var(--accent); display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+<p style="margin:0; padding:0 24px 22px; color:#BDB4A5; font-size:16px">Cuando hay espacio, sí. Pero las horas reservadas tienen prioridad, así que reservar es la forma segura de no esperar.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section id="ubicacion" style="padding:88px 24px; background:#1A1714; scroll-margin-top:68px">
+<div style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:32px; align-items:stretch">
+<div>
+<span style="font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)">Dónde estamos</span>
+<h2 style="margin:10px 0 0; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:clamp(40px, 6vw, 64px); line-height:.98; text-transform:uppercase; text-wrap:balance">Fácil de llegar</h2>
+<div style="display:flex; align-items:flex-start; gap:12px; margin-top:28px; font-size:18px">
+<span style="color:var(--accent); flex:none; margin-top:3px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+<span>Gorriti 4821<br><span style="color:#A89F90; font-size:15px">Palermo Soho, CABA · Entre Armenia y Gurruchaga, a media cuadra de Plaza Armenia</span></span>
+</div>
+<dl style="margin:28px 0 0; display:grid; grid-template-columns:auto 1fr; gap:10px 28px; font-size:16px; max-width:360px">
+<dt style="color:#A89F90">Lunes a viernes</dt><dd style="margin:0; font-weight:600; text-align:right">10:00 – 20:00</dd>
+<dt style="color:#A89F90">Sábado</dt><dd style="margin:0; font-weight:600; text-align:right">10:00 – 18:00</dd>
+<dt style="color:#A89F90">Domingo</dt><dd style="margin:0; font-weight:600; text-align:right">Cerrado</dd>
+</dl>
+<div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:32px">
+<a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Gorriti%204821%2C%20Palermo%20Soho%2C%20Buenos%20Aires%2C%20Argentina" target="_blank" rel="noopener noreferrer" style="min-height:52px; padding:0 24px; border-radius:14px; background:var(--accent); color:#12100E; font-weight:700; font-size:16px; display:inline-flex; align-items:center; gap:8px">Cómo llegar</a>
+<a class="btn" href="https://wa.me/?text=Hola%2C%20quiero%20consultar%20por%20un%20turno%20en%20Filo%20Sur." style="min-height:52px; padding:0 24px; border-radius:14px; border:2px solid #4A443B; font-weight:600; font-size:16px; display:inline-flex; align-items:center; gap:8px">Escribir por WhatsApp</a>
+</div>
+</div>
+<div style="min-height:360px; border-radius:22px; border:1px solid #352F27; background:#14120F; position:relative; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(217,164,65,.08)">
+<svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style="position:absolute; inset:0; display:block" role="img" aria-label="Mapa de Gorriti 4821, Palermo Soho, entre Armenia y Gurruchaga">
+  <rect width="640" height="420" fill="#14120F"/>
+  <!-- Manzanas y Plazas de Palermo Soho -->
+  <rect x="-20" y="-20" width="145" height="96" rx="6" fill="#1E1B16"/>
+  <!-- Plaza Inmigrantes de Armenia -->
+  <rect x="145" y="-20" width="140" height="96" rx="6" fill="#1D2B20" stroke="#283C2C" stroke-width="1.5"/>
+  <circle cx="185" cy="36" r="14" fill="#25392A"/>
+  <circle cx="242" cy="44" r="18" fill="#25392A"/>
+  <rect x="305" y="-20" width="145" height="96" rx="6" fill="#1E1B16"/>
+  <rect x="470" y="-20" width="190" height="96" rx="6" fill="#1E1B16"/>
+
+  <rect x="-20" y="96" width="145" height="104" rx="6" fill="#1E1B16"/>
+  <rect x="145" y="96" width="140" height="104" rx="6" fill="#221E18"/>
+  <rect x="305" y="96" width="145" height="104" rx="6" fill="#221E18"/>
+  <!-- Manzana de Filo Sur (Gorriti 4821 entre Armenia y Gurruchaga) -->
+  <rect x="320" y="148" width="58" height="42" rx="5" fill="#2C261E" stroke="#463C2E" stroke-width="1.5"/>
+  <rect x="386" y="110" width="52" height="80" rx="5" fill="#27221B"/>
+  <!-- Plaza Serrano / Cortázar hacia el este -->
+  <rect x="470" y="96" width="190" height="104" rx="6" fill="#1D2B20" stroke="#283C2C" stroke-width="1.5"/>
+  <circle cx="535" cy="148" r="26" fill="#25392A" stroke="#314C37" stroke-width="1.5"/>
+
+  <rect x="-20" y="222" width="145" height="104" rx="6" fill="#1E1B16"/>
+  <rect x="145" y="222" width="140" height="104" rx="6" fill="#1E1B16"/>
+  <rect x="305" y="222" width="145" height="104" rx="6" fill="#221E18"/>
+  <rect x="470" y="222" width="190" height="104" rx="6" fill="#1E1B16"/>
+
+  <rect x="-20" y="346" width="145" height="94" rx="6" fill="#1E1B16"/>
+  <rect x="145" y="346" width="140" height="94" rx="6" fill="#1E1B16"/>
+  <rect x="305" y="346" width="145" height="94" rx="6" fill="#1E1B16"/>
+  <rect x="470" y="346" width="190" height="94" rx="6" fill="#1E1B16"/>
+
+  <!-- Calles de Palermo Soho -->
+  <g stroke="#2B261F" stroke-width="16" fill="none">
+    <path d="M-20 86 H660"/>
+    <path d="M-20 336 H660"/>
+    <path d="M135 -20 V440"/>
+    <path d="M460 -20 V440"/>
+  </g>
+  <!-- Arterias destacadas: Gorriti (horizontal) y Armenia (vertical) -->
+  <g stroke="#3A3226" stroke-width="22" fill="none">
+    <path d="M295 -20 V440"/>
+    <path d="M-20 211 H660"/>
+  </g>
+  <g stroke="#24201A" stroke-width="17" fill="none">
+    <path d="M295 -20 V440"/>
+    <path d="M-20 211 H660"/>
+  </g>
+  <path d="M-20 211 H660" stroke="#D9A441" stroke-width="1.5" stroke-dasharray="5 6" opacity=".38"/>
+
+  <!-- Nombres de calles -->
+  <g font-family="DM Sans, system-ui, sans-serif" font-weight="700" font-size="10" fill="#7D7466" letter-spacing=".1em">
+    <text x="58" y="82">HONDURAS</text>
+    <text x="510" y="82">HONDURAS</text>
+    <text x="58" y="332">CABRERA</text>
+    <text x="510" y="332">CABRERA</text>
+    <text x="139" y="305" transform="rotate(-90 139 305)">MALABIA</text>
+    <text x="464" y="312" transform="rotate(-90 464 312)">GURRUCHAGA</text>
+  </g>
+  <g font-family="DM Sans, system-ui, sans-serif" font-weight="800" font-size="11" fill="#C9BFAB" letter-spacing=".12em">
+    <text x="72" y="215">GORRITI</text>
+    <text x="492" y="215">GORRITI</text>
+    <text x="299" y="166" transform="rotate(-90 299 166)">ARMENIA</text>
+  </g>
+
+  <!-- Etiquetas de plazas -->
+  <g font-family="DM Sans, system-ui, sans-serif" font-weight="700" font-size="10" fill="#6E9977">
+    <text x="215" y="28" text-anchor="middle">Plaza Armenia</text>
+    <text x="535" y="151" text-anchor="middle">Plaza Serrano</text>
+  </g>
+
+  <!-- Pin Filo Sur en Gorriti 4821 -->
+  <circle cx="358" cy="203" r="44" fill="#D9A441" opacity=".14"/>
+  <circle cx="358" cy="203" r="21" fill="#D9A441" opacity=".28"/>
+  <ellipse cx="358" cy="207" rx="9" ry="4" fill="rgba(0,0,0,.55)"/>
+  <path d="M358 205c0 0-20-18-20-35a20 20 0 1 1 40 0c0 17-20 35-20 35Z" fill="#D9A441" stroke="#12100E" stroke-width="2.5"/>
+  <circle cx="358" cy="170" r="8" fill="#12100E"/>
+  <circle cx="358" cy="170" r="3.2" fill="#D9A441"/>
+</svg>
+
+<!-- Tarjeta flotante estilo Google Maps Dark -->
+<div style="position:absolute; top:14px; left:14px; background:rgba(24,21,18,.94); backdrop-filter:blur(8px); border:1px solid #3A332A; border-radius:14px; padding:12px 14px; box-shadow:0 12px 28px rgba(0,0,0,.45); max-width:250px">
+  <div style="display:flex; align-items:center; gap:8px">
+    <span style="width:10px; height:10px; border-radius:50%; background:var(--accent); flex:none"></span>
+    <strong style="font-size:14px; color:#F1EBDF; line-height:1.2; text-transform:uppercase; font-family:'Barlow Condensed',sans-serif; letter-spacing:.04em; font-size:17px">{{brand}}</strong>
+  </div>
+  <div style="font-size:12px; color:#BDB4A5; margin-top:2px">Gorriti 4821 · Palermo Soho</div>
+  <div style="display:flex; align-items:center; gap:6px; margin-top:6px; font-size:12px">
+    <strong style="color:#F1EBDF">4,9</strong>
+    <span style="color:#F4B400; letter-spacing:1px">★★★★★</span>
+    <span style="color:#A89F90">(214)</span>
+  </div>
+</div>
+
+<!-- Controles de mapa y enlace directo -->
+<a href="https://www.google.com/maps/search/?api=1&query=Gorriti%204821%2C%20Palermo%20Soho%2C%20Buenos%20Aires%2C%20Argentina" target="_blank" rel="noopener noreferrer" style="position:absolute; left:14px; bottom:14px; background:rgba(24,21,18,.94); border:1px solid #3A332A; border-radius:10px; padding:7px 12px; font-size:12px; font-weight:700; color:#F1EBDF; text-decoration:none; display:inline-flex; align-items:center; gap:6px; box-shadow:0 6px 16px rgba(0,0,0,.4)">
+  <span>Ver en Google Maps</span>
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+</a>
+<div aria-hidden="true" style="position:absolute; right:14px; bottom:14px; display:flex; flex-direction:column; background:rgba(24,21,18,.94); border:1px solid #3A332A; border-radius:10px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,.4)">
+  <span style="width:32px; height:32px; display:grid; place-items:center; font-weight:700; color:#F1EBDF; border-bottom:1px solid #3A332A">+</span>
+  <span style="width:32px; height:32px; display:grid; place-items:center; font-weight:700; color:#F1EBDF">−</span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding:96px 24px; text-align:center; background:var(--accent); color:#12100E">
+<div style="max-width:760px; margin:0 auto">
+<h2 style="margin:0; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:clamp(46px, 8vw, 88px); line-height:.94; text-transform:uppercase; text-wrap:balance">Tu próxima hora te está esperando</h2>
+<p style="margin:20px auto 0; font-size:19px; max-width:480px">Elegí tu horario en 30 segundos. Si cambiás de idea, cancelás gratis.</p>
+<a class="btn btn-primary" href="#reservar" style="margin-top:32px; min-height:60px; padding:0 36px; border-radius:999px; background:#12100E; color:#F1EBDF; font-weight:700; font-size:18px; display:inline-flex; align-items:center; gap:10px">Reservar mi hora
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+</div>
+</section>
+
+<footer style="padding:40px 24px; background:#0C0B09">
+<div style="max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; font-size:14px; color:#A89F90">
+<div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap">
+<img src="/images/demos/logo-filo-sur.webp" alt="{{brand}} · Barbería de Oficio" width="306" height="300" style="height:48px; width:auto; display:block" />
+<span style="font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); border-left:1px solid #2A2621; padding-left:12px">Gorriti 4821 · Palermo Soho</span>
+</div>
+<span>© 2026 {{brand}} · Barbería de Oficio. Todos los derechos reservados.</span>
+<span style="display:flex; gap:20px"><a href="https://instagram.com/filosur.palermo" style="text-decoration:none; padding:10px 0">Instagram</a><a href="https://wa.me/?text=Hola%2C%20quiero%20consultar%20por%20un%20turno%20en%20Filo%20Sur." style="text-decoration:none; padding:10px 0">WhatsApp</a></span>
+</div>
+<p style="max-width:1200px; margin:20px auto 0; font-size:13px; opacity:.8">Filo Sur es una marca ficticia. Dirección, horarios, precios, perfiles y reseñas son de muestra; los retratos son ilustraciones y WhatsApp, mapa y reservas no se conectan. Nada se envía ni se guarda.</p>
+<p style="max-width:1200px; margin:10px auto 0; font-size:13px; opacity:.8">Diseño y desarrollo: <a href="/" target="_top" rel="noopener" style="color:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px">VentiscaDev ↗</a></p>
+</footer>
+
+<sc-if value="{{showMobileBar}}" hint-placeholder-val="{{ false }}">
+<div class="mbar" style="background:rgba(18,16,14,.97); border-top:1px solid #34302A; padding:12px 16px; align-items:center; gap:14px; backdrop-filter:blur(10px)">
+<span style="flex:1; font-size:14px; color:#D8D0C2; line-height:1.3">Reserva en 30 segundos<br><span style="color:#A89F90">Cancelación gratis</span></span>
+<a class="btn btn-primary" href="#reservar" style="min-height:48px; padding:0 24px; border-radius:999px; background:var(--accent); color:#12100E; font-weight:700; font-size:16px; display:inline-flex; align-items:center">Reservar hora</a>
+</div>
+</sc-if>
+
+</div>
+</template>
+<script>
+
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; this.__draw = null; }
+  setState(p) {
+    Object.assign(this.state, typeof p === 'function' ? p(this.state) : p);
+    if (this.__draw) this.__draw();
+  }
+}
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 1, service: 'corte', barber: 'any', dayOff: null, time: null, name: '', phone: '', done: false };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const accent = this.props.accent ?? '#D9A441';
+    const brand = this.props.brand ?? 'Filo Sur';
+
+    const services = [
+      { id: 'corte', name: 'Corte tradicional & peinado', dur: 45, price: 15, tag: 'Más pedido', tools: 'Tijera & máquina', desc: 'Lavado previo con menta, fade o corte clásico a tijera y peinado con pomada mate artesanal.' },
+      { id: 'combo', name: 'Servicio Maestro: Corte + Barba', dur: 75, price: 26, tag: 'Recomendado', tools: 'Navaja, toalla caliente & tijera', desc: 'El ritual completo: corte detallado, toalla al vapor, afeitado a navaja y masaje facial refrescante.' },
+      { id: 'barba', name: 'Afeitado tradicional a navaja', dur: 35, price: 14, tag: '', tools: 'Navaja de afeitar & toalla vapor', desc: 'Espuma tibia artesanal, afeitado a navaja recta de un solo filo y loción tónica de cedro.' },
+      { id: 'perfil', name: 'Perfilado de barba & bigote', dur: 25, price: 12, tag: '', tools: 'Navaja al filo & bálsamo', desc: 'Líneas limpias en mejillas y cuello, rebaje de volumen con tijera y bálsamo hidratante.' }
+    ];
+    const barbers = [
+      { id: 'any', name: 'Primer barbero libre', role: '', bio: '', exp: '' },
+      { id: 'mateo', name: 'Mateo Salas', role: 'Corte clásico y navaja', exp: '14 años de oficio', bio: 'Barbero de la vieja escuela. Afeitado a navaja recta con toalla caliente y degradados limpios.' },
+      { id: 'diego', name: 'Diego Suárez', role: 'Corte a tijera y barba', exp: '8 años de oficio', bio: 'Texturas clásicas, tijera japonesa y barbas con forma. Cuida cada detalle sin apuro.' },
+      { id: 'lucas', name: 'Lucas Pereyra', role: 'Degradados y perfilado', exp: '6 años de oficio', bio: 'Fades milimétricos, delineado a navaja y acabados mate para el día a día.' }
+    ];
+    const bi = barbers.findIndex((b) => b.id === s.barber);
+    const sv = services.find((x) => x.id === s.service) || services[0];
+    const bb = barbers[bi] || barbers[0];
+
+    const DOW = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+    const DOWL = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const MON = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    const MONL = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    const slotMins = [600, 630, 660, 690, 720, 750, 780, 810, 900, 930, 960, 990, 1020, 1050, 1080, 1110];
+    const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const bkey = bi < 1 ? 3 : bi;
+    const slotsFor = (off) => {
+      const dt = new Date(base.getTime());
+      dt.setDate(dt.getDate() + off);
+      const dow = dt.getDay();
+      const last = dow === 0 ? -1 : (dow === 6 ? 1050 : 1170);
+      return slotMins.map((m) => {
+        const taken = last < 0 || m > last || (off === 0 && m <= nowMin + 30) || ((off * 7 + (m / 30 | 0) * 3 + bkey * 5) % 4 === 0);
+        return { m, taken };
+      });
+    };
+
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const dt = new Date(base.getTime());
+      dt.setDate(dt.getDate() + i);
+      const free = slotsFor(i).filter((x) => !x.taken).length;
+      days.push({ off: i, dt, dow: dt.getDay(), free });
+    }
+    const firstOpen = days.find((d) => d.free > 0);
+    const dayOff = s.dayOff === null ? (firstOpen ? firstOpen.off : 0) : s.dayOff;
+    const curDay = days[dayOff];
+
+    const todayLeft = days[0].free;
+    const eyebrow = todayLeft > 0 ? 'Hoy quedan ' + todayLeft + ' horarios libres' : 'Reservas abiertas esta semana';
+
+    const dayOpts = days.map((d) => {
+      const sel = d.off === dayOff;
+      const closed = d.free === 0;
+      return {
+        dow: d.off === 0 ? 'Hoy' : DOW[d.dow],
+        num: d.dt.getDate(),
+        sub: d.dow === 0 ? 'Cerrado' : (closed ? 'Lleno' : d.free + ' libres'),
+        sel,
+        closed,
+        bg: sel ? '#12100E' : '#FBF8F2',
+        color: sel ? '#F1EBDF' : '#12100E',
+        mute: sel ? '#C9C0B0' : '#5E564A',
+        border: sel ? '#12100E' : '#D9D0C0',
+        cursor: closed ? 'not-allowed' : 'pointer',
+        opacity: closed ? 0.45 : 1,
+        pick: () => this.setState({ dayOff: d.off, time: null })
+      };
+    });
+
+    const mkSlot = (x) => {
+      const sel = s.time === x.m && !x.taken;
+      return {
+        t: hhmm(x.m),
+        taken: x.taken,
+        sel,
+        bg: sel ? '#12100E' : (x.taken ? 'transparent' : '#FBF8F2'),
+        color: sel ? '#F1EBDF' : (x.taken ? '#8A8174' : '#12100E'),
+        border: sel ? '#12100E' : (x.taken ? '#CFC5B1' : '#D9D0C0'),
+        borderW: sel ? '2px' : '1px',
+        borderS: x.taken ? 'dashed' : 'solid',
+        deco: x.taken ? 'line-through' : 'none',
+        cursor: x.taken ? 'not-allowed' : 'pointer',
+        pick: () => this.setState({ time: x.m })
+      };
+    };
+    const allSlots = slotsFor(dayOff);
+    const morning = allSlots.filter((x) => x.m < 840).map(mkSlot);
+    const afternoon = allSlots.filter((x) => x.m >= 840).map(mkSlot);
+
+    const serviceOpts = services.map((x) => {
+      const sel = x.id === s.service;
+      return {
+        name: x.name, dur: x.dur, priceTxt: '$' + x.price, tag: x.tag, hasTag: !!x.tag, tools: x.tools, sel,
+        bg: sel ? '#12100E' : '#FBF8F2',
+        color: sel ? '#F1EBDF' : '#12100E',
+        mute: sel ? '#C9C0B0' : '#5E564A',
+        border: sel ? '#12100E' : '#D9D0C0',
+        pick: () => this.setState({ service: x.id })
+      };
+    });
+    const barberOpts = barbers.map((x) => {
+      const sel = x.id === s.barber;
+      return {
+        id: x.id,
+        name: x.id === 'any' ? 'Cualquier barbero disponible' : x.name,
+        sel
+      };
+    });
+
+    const serviceCards = services.map((x) => ({
+      name: x.name, dur: x.dur, desc: x.desc, tools: x.tools, priceTxt: '$' + x.price,
+      pick: () => this.setState({ service: x.id, step: 1, done: false })
+    }));
+    const team = barbers.filter((x) => x.id !== 'any').map((x, i) => ({
+      name: x.name, role: x.role, bio: x.bio, exp: x.exp, initial: x.name.charAt(0),
+      photo: '/images/demos/barber-' + x.id + '.webp',
+      pick: () => this.setState({ barber: x.id, step: 1, done: false, time: null })
+    }));
+
+    const step = s.step;
+    const phoneDigits = (s.phone || '').replace(/\D/g, '');
+    const nameOk = (s.name || '').trim().length >= 2;
+    const phoneOk = phoneDigits.length >= 8;
+    const ctaOff = step === 2 ? s.time === null : (step === 3 ? !(nameOk && phoneOk) : false);
+
+    const stepLabel = s.done ? 'Reserva confirmada' : 'Paso ' + step + ' de 3 · ' + ['Servicio', 'Horario', 'Tus datos'][step - 1];
+    const bars = [1, 2, 3].map((n) => ({ bg: (s.done || n <= step) ? '#12100E' : '#D2C8B4' }));
+
+    const timeTxt = s.time === null ? '' : hhmm(s.time);
+    const dateShort = DOW[curDay.dow] + ' ' + curDay.dt.getDate() + ' ' + MON[curDay.dt.getMonth()];
+    const dateLong = DOWL[curDay.dow] + ' ' + curDay.dt.getDate() + ' de ' + MONL[curDay.dt.getMonth()];
+    const firstName = (s.name || '').trim().split(' ')[0];
+
+    const footLeft = step === 1 ? sv.name + ' · ' + sv.dur + ' min' : (step === 2 ? (s.time === null ? 'Elegí una hora para continuar' : dateShort + ' · ' + timeTxt) : 'Pagás en el local');
+    const ctaLabel = step === 1 ? 'Elegir horario' : (step === 2 ? 'Continuar' : 'Confirmar reserva');
+    const ctaHint = step === 3 ? 'Sin pago online · Cancelación gratis hasta 2 h antes' : 'Sin pago online · Cancelación gratis';
+
+    const msg = 'Hola, soy ' + (s.name || '').trim() + '. Reservé ' + sv.name + ' con ' + bb.name + ' el ' + dateLong + ' a las ' + timeTxt + '.';
+
+    return {
+      accent, brand, eyebrow,
+      stepLabel, bars,
+      isStep1: !s.done && step === 1,
+      isStep2: !s.done && step === 2,
+      isStep3: !s.done && step === 3,
+      isDone: s.done,
+      showFooter: !s.done,
+      showMobileBar: !s.done,
+      canBack: step > 1,
+      serviceOpts, barberOpts, selectedBarber: s.barber, dayOpts, morning, afternoon, serviceCards, team,
+      serviceName: sv.name, barberName: bb.id === 'any' ? 'el primer barbero libre' : bb.name,
+      priceTxt: '$' + sv.price,
+      time: timeTxt, dateShort, dateLong, firstName,
+      name: s.name, phone: s.phone,
+      footLeft, ctaLabel, ctaHint, ctaOff,
+      waLink: 'https://wa.me/?text=' + encodeURIComponent(msg),
+      setName: (e) => this.setState({ name: e.target.value }),
+      setPhone: (e) => this.setState({ phone: e.target.value }),
+      selectBarber: (e) => this.setState({ barber: e.target.value, time: null }),
+      back: () => this.setState({ step: Math.max(1, step - 1) }),
+      next: () => {
+        if (step === 1) { this.setState({ step: 2, dayOff }); }
+        else if (step === 2) { if (s.time !== null) this.setState({ step: 3, dayOff }); }
+        else { if (nameOk && phoneOk) this.setState({ done: true, dayOff }); }
+      },
+      reset: () => this.setState({ step: 1, done: false, time: null, dayOff: null, name: '', phone: '' })
+    };
+  }
+}
+
+
+(function () {
+  var tpl = document.getElementById('tpl');
+  var app = document.getElementById('app');
+  var comp = new Component({});
+  var vals = {};
+  var timer = null;
+
+  function lookup(scope, expr) {
+    var parts = expr.trim().split('.');
+    var v = scope;
+    for (var i = 0; i < parts.length; i++) {
+      if (v === null || v === undefined) return undefined;
+      v = v[parts[i]];
+    }
+    return v;
+  }
+  var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+  function interp(str, scope) {
+    return str.replace(HOLE, function (_, e) {
+      var v = lookup(scope, e);
+      return v === undefined || v === null ? '' : String(v);
+    });
+  }
+
+  function renderNode(node, scope, out) {
+    if (node.nodeType === 3) {
+      out.push(document.createTextNode(interp(node.nodeValue, scope)));
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    var tag = node.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      var list = lookup(scope, (node.getAttribute('list').match(WHOLE) || [])[1] || '') || [];
+      var as = node.getAttribute('as');
+      list.forEach(function (item, i) {
+        var s2 = Object.create(scope);
+        s2[as] = item;
+        s2.$index = i;
+        renderChildren(node, s2, out);
+      });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var m = node.getAttribute('value').match(WHOLE);
+      if (m && lookup(scope, m[1])) renderChildren(node, scope, out);
+      return;
+    }
+    var el = node.namespaceURI && node.namespaceURI !== 'http://www.w3.org/1999/xhtml' ? document.createElementNS(node.namespaceURI, node.localName) : document.createElement(tag);
+    Array.prototype.forEach.call(node.attributes, function (a) {
+      var n = a.name, v = a.value;
+      if (n.indexOf('hint-') === 0) return;
+      var whole = v.match(WHOLE);
+      if (n.indexOf('on') === 0 && whole) {
+        var fn = lookup(scope, whole[1]);
+        if (typeof fn === 'function') {
+          el.addEventListener(n === 'onchange' ? 'input' : n.slice(2), fn);
+        }
+        return;
+      }
+      if (whole) {
+        var raw = lookup(scope, whole[1]);
+        if (n === 'disabled') { if (raw) el.setAttribute('disabled', ''); return; }
+        if (n === 'aria-pressed') { el.setAttribute(n, raw ? 'true' : 'false'); return; }
+        if (n === 'value') { el.setAttribute('value', raw == null ? '' : String(raw)); el.value = raw == null ? '' : String(raw); return; }
+        el.setAttribute(n, raw == null ? '' : String(raw));
+        return;
+      }
+      el.setAttribute(n, interp(v, scope));
+    });
+    var kids = [];
+    renderChildren(node, scope, kids);
+    kids.forEach(function (k) { el.appendChild(k); });
+    if (tag === 'select' && el.hasAttribute('value')) el.value = el.getAttribute('value');
+    out.push(el);
+  }
+  function renderChildren(node, scope, out) {
+    Array.prototype.forEach.call(node.childNodes, function (c) { renderNode(c, scope, out); });
+  }
+
+  function draw() {
+    timer = null;
+    var ae = document.activeElement;
+    var id = ae && ae.id;
+    var s = null, e = null;
+    if (id && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) { s = ae.selectionStart; e = ae.selectionEnd; }
+    vals = comp.renderVals();
+    var out = [];
+    renderChildren(tpl.content, vals, out);
+    app.replaceChildren.apply(app, out);
+    if (id) {
+      var again = document.getElementById(id);
+      if (again) {
+        again.focus();
+        if (s !== null && again.setSelectionRange) { try { again.setSelectionRange(s, e); } catch (x) {} }
+      }
+    }
+  }
+  comp.__draw = function () { if (timer === null) timer = setTimeout(draw, 0); };
+  draw();
+})();
+
+</script>
+<script>
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const what = href.includes('wa.me') ? 'abre WhatsApp' : href.includes('instagram.com') ? 'abre Instagram' : '';
+    if (!what) return;
+    e.preventDefault();
+    demoToast('Demo: en la web real esto ' + what + '. Acá no se envía nada.');
+  }, true);
+
+  var demoToastTimer;
+  function demoToast(msg) {
+    var t = document.getElementById('demo-toast');
+    if (!t) return;
+    clearTimeout(demoToastTimer);
+    t.textContent = msg;
+    t.classList.add('show');
+    demoToastTimer = setTimeout(function () { t.classList.remove('show'); }, 4000);
+  }
+</script>
+</body>
+</html>

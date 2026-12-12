@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Brasa 27 · Demo de Ventisca</title>
+<meta name="description" content="Parrilla a leña de quebracho, cortes novillo seleccionados con maduración propia en cámara y cocina sin atajos en Barrio Sur, Montevideo.">
+
+<!-- Google Fonts: Opción B (Madera & Prensa Tradicional) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
+
+<style>
+/* ========================================================
+   BRASA 27 · PARRILLA A LEÑA — SISTEMA VISUAL v3
+   Personalidad: Madera & Prensa Tradicional
+   Tipografía: Bebas Neue (Display) · Libre Baskerville (Editorial) · DM Sans (Lectura)
+   ======================================================== */
+:root {
+  --disp: 'Bebas Neue', Impact, sans-serif;
+  --serif: 'Libre Baskerville', Georgia, serif;
+  --body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  --bg: #12100E;
+  --panel: #181512;
+  --surface: #221D18;
+  --surface-hover: #2C251F;
+  --border: #2D2620;
+  --border-light: #443930;
+
+  --lume: #F8F3EC;
+  --dim: #C5BAAD;
+  --muted: #8F8375;
+
+  --ember: #E8833A;
+  --ember-deep: #C7621E;
+  --ember-dark: #8F3B0E;
+  --ember-tint: rgba(232, 131, 58, 0.12);
+  --gold: #D4A373;
+
+  --d-vuelta: #BF3A26;
+  --d-jugoso: #C7452F;
+  --d-punto: #D9694E;
+  --d-tres: #B87661;
+  --d-cocido: #8A6857;
+
+  --warn: #D9483B;
+  --success: #38A154;
+
+  --radius: 6px;
+  --radius-lg: 12px;
+  --max-width: 1200px;
+  --gut: clamp(18px, 4.5vw, 64px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; }
+html {
+  color-scheme: dark;
+  scrollbar-color: var(--border-light) var(--bg);
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--lume);
+  font: 400 15px/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--ember);
+}
+::selection { background: var(--ember); color: #12100E; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border: 2px solid var(--bg); border-radius: 6px; }
+
+a { color: inherit; text-decoration: none; transition: color 0.15s; }
+a:hover { color: var(--ember); }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+
+h1, h2, h3, h4 {
+  font-family: var(--disp);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 0.96;
+}
+p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--lume); color: var(--bg); padding: 10px 14px; z-index: 100; font-weight: 700; }
+.skip:hover { color: var(--bg); }
+.skip:focus { left: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+.sec { padding-block: clamp(56px, 7vw, 100px); }
+.sec + .sec { border-top: 1px solid var(--border); }
+
+.h1-mega { font-size: clamp(3.8rem, 8vw, 7.2rem); line-height: 0.92; }
+.h2-sec { font-size: clamp(2.4rem, 4.6vw, 3.8rem); line-height: 0.95; }
+.lede {
+  font-family: var(--serif);
+  font-size: clamp(15.5px, 1.25vw, 17.5px);
+  color: var(--dim);
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn-ember {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  background: var(--ember);
+  color: #12100E !important;
+  border: 0;
+  border-radius: var(--radius);
+  font-family: var(--disp);
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s var(--ease), background 0.15s, box-shadow 0.15s;
+}
+.btn-ember:hover {
+  background: #F2934D;
+  color: #12100E !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  background: transparent;
+  color: var(--lume) !important;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  font-family: var(--disp);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.btn-outline:hover {
+  border-color: var(--lume);
+  background: var(--surface);
+  color: #FFF !important;
+}
+
+/* ==================== TOP NAVIGATION ==================== */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 0 var(--gut);
+  background: rgba(18, 16, 14, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.top-inner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(145deg, #211C18 0%, #13100D 100%);
+  border: 1.5px solid var(--ember);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ember);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(217, 83, 30, 0.16);
+  flex: none;
+}
+.brand-name {
+  font-family: var(--disp);
+  font-size: 29px;
+  letter-spacing: 0.08em;
+  color: var(--lume);
+  display: block;
+  line-height: 0.95;
+}
+.brand-sub {
+  font-family: var(--body);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ember);
+  display: block;
+  margin-top: 3px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  background: var(--panel);
+  padding: 4px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.nav-links a {
+  padding: 8px 18px;
+  font-family: var(--disp);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+.nav-links a:hover { color: var(--lume); background: var(--surface); }
+.nav-links a[aria-current="page"] {
+  color: #12100E;
+  background: var(--ember);
+}
+
+.nav-direct {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.phone-direct {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--dim);
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+.phone-direct:hover { color: var(--lume); }
+
+/* ==================== PAGE SCAFFOLDING ==================== */
+main { min-height: 75vh; }
+[data-route] { animation: fadeIn 0.3s var(--ease) both; }
+[data-route][hidden] { display: none; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.phead {
+  padding: 64px var(--gut) 40px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(24, 21, 18, 0.6) 0%, rgba(18, 16, 14, 0) 100%);
+}
+.phead-inner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.phead-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ember);
+}
+
+/* ========================================================
+   ROUTE: INICIO (HOME)
+   ======================================================== */
+.hero {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: clamp(48px, 6vw, 84px) var(--gut) clamp(56px, 7vw, 96px);
+  display: grid;
+  grid-template-columns: minmax(0, 5.2fr) minmax(0, 6.8fr);
+  gap: clamp(36px, 5vw, 64px);
+  align-items: center;
+}
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.hero-provenance {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ember);
+}
+.hero-content h1 {
+  font-size: clamp(3.8rem, 7.5vw, 6.8rem);
+  line-height: 0.92;
+  color: var(--lume);
+  letter-spacing: 0.03em;
+}
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.hero-meta-strip {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.hero-meta-strip b { color: var(--lume); font-weight: 600; }
+
+.hero-visual {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  aspect-ratio: 4 / 3.2;
+}
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 16, 14, 0.1) 40%, rgba(18, 16, 14, 0.9) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+}
+.hero-visual-caption {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14.5px;
+  color: var(--lume);
+}
+
+/* ==================== LOS PILARES (EDITORIAL STRIP) ==================== */
+.pillars-section {
+  background: #151310;
+  border-block: 1px solid var(--border);
+}
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+}
+.pillar-cell {
+  background: #151310;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pillar-num {
+  font-family: var(--disp);
+  font-size: 26px;
+  color: var(--ember);
+  line-height: 1;
+}
+.pillar-cell h3 {
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: var(--lume);
+  line-height: 1;
+}
+.pillar-cell p {
+  font-size: 14px;
+  color: var(--dim);
+  line-height: 1.55;
+}
+
+/* ==================== EL PUNTO DEL CORTE (INTERACTIVE) ==================== */
+.doneness-section {
+  padding-block: clamp(64px, 8vw, 108px);
+}
+.doneness-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto clamp(36px, 5vw, 56px);
+}
+.doneness-head h2 { font-size: clamp(2.8rem, 5vw, 4.4rem); margin-bottom: 12px; }
+.doneness-head p { font-family: var(--serif); font-size: 16px; color: var(--dim); line-height: 1.6; }
+
+.doneness-stage {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 40px);
+}
+.doneness-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 32px;
+}
+.doneness-tab {
+  padding: 12px 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  transition: all 0.15s;
+}
+.doneness-tab:hover { background: var(--surface-hover); }
+.doneness-tab[aria-selected="true"] {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: #12100E;
+}
+.doneness-tab .tab-name {
+  font-family: var(--disp);
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: block;
+  line-height: 1;
+}
+.doneness-tab .tab-deg {
+  font-size: 12px;
+  font-weight: 600;
+  display: block;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+.doneness-card {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px;
+  border: 1px solid var(--border);
+}
+.doneness-badge-box {
+  background: #141210;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.doneness-badge-title {
+  font-family: var(--disp);
+  font-size: 34px;
+  color: var(--lume);
+  line-height: 1;
+}
+.doneness-badge-deg {
+  font-family: var(--disp);
+  font-size: 22px;
+  color: var(--ember);
+  line-height: 1;
+}
+.doneness-indicator {
+  height: 6px;
+  border-radius: 3px;
+  margin-top: 8px;
+  background: var(--ember);
+}
+
+.doneness-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.doneness-quote {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--lume);
+  font-style: italic;
+}
+.doneness-pairing {
+  font-size: 13.5px;
+  color: var(--dim);
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.doneness-pairing b { color: var(--gold); }
+
+/* ==================== CORTES DE LA CASA (HOME PREVIEW) ==================== */
+.featured-cuts-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+/* ==================== TABLAS DE LA CARTA (WRAP-FREE LEDGER) ==================== */
+.ledger {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.ledhead {
+  padding: 14px 24px;
+  background: #151310;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ledhead span:last-child { text-align: right; }
+
+.ledger-row {
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.ledger-row:last-child { border-bottom: 0; }
+.ledger-row:hover { background: var(--surface); }
+
+/* Multi-Column Desktop Rules */
+.cols-4 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px 110px 100px;
+  gap: 18px;
+  align-items: center;
+}
+.cols-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px 120px;
+  gap: 20px;
+  align-items: center;
+}
+
+.cut-main { min-width: 0; }
+.cut-name {
+  font-family: var(--disp);
+  font-size: clamp(1.22rem, 1.5vw, 1.5rem);
+  letter-spacing: 0.04em;
+  color: var(--lume);
+  line-height: 1.15;
+  margin-bottom: 4px;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.cut-badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 8px;
+  font-family: var(--body);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #12100E;
+  background: var(--ember);
+  padding: 2px 7px;
+  border-radius: 3px;
+  line-height: 1.35;
+  white-space: nowrap;
+  position: relative;
+  top: -2px;
+}
+.cut-desc {
+  font-family: var(--serif);
+  font-size: 13.5px;
+  color: var(--dim);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+.cut-weight {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--lume);
+  white-space: nowrap;
+}
+.cut-aging {
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.cut-price {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ember);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ========================================================
+   ROUTE: CARTA COMPLETA
+   ======================================================== */
+.carta-tabs {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 24px var(--gut) 12px;
+  scrollbar-width: none;
+}
+.carta-tab-btn {
+  padding: 12px 22px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--disp);
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.carta-tab-btn:hover { color: var(--lume); background: var(--surface); }
+.carta-tab-btn[aria-selected="true"] {
+  color: #12100E;
+  background: var(--ember);
+  border-color: var(--ember);
+}
+
+.cartagrid {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: clamp(28px, 4vw, 48px);
+  padding: 24px var(--gut) clamp(64px, 8vw, 96px);
+  align-items: start;
+}
+.carta-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.sidebar-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+.sidebar-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ember);
+  margin-bottom: 6px;
+}
+.sidebar-title {
+  font-family: var(--disp);
+  font-size: 30px;
+  color: var(--lume);
+  margin-bottom: 10px;
+}
+.sidebar-box p { font-size: 13.5px; color: var(--dim); line-height: 1.55; }
+.parrillada-pricing {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.pricing-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.pricing-row b { color: var(--ember); }
+
+/* ========================================================
+   ROUTE: RESERVAR (STATE MACHINE)
+   ======================================================== */
+.res-layout {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 7.5fr) minmax(0, 4.5fr);
+  gap: clamp(32px, 5vw, 64px);
+  padding: 36px var(--gut) clamp(64px, 8vw, 96px);
+  align-items: start;
+}
+.res-form-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.step-group {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+.step-header {
+  margin-bottom: 20px;
+}
+.step-title {
+  font-family: var(--disp);
+  font-size: 28px;
+  color: var(--lume);
+}
+
+/* Pax Pills */
+.pax-grid {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pax-btn {
+  flex: 1;
+  min-width: 60px;
+  padding: 14px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  font-family: var(--disp);
+  font-size: 24px;
+  color: var(--dim);
+  transition: all 0.15s;
+}
+.pax-btn:hover { background: var(--surface-hover); color: var(--lume); }
+.pax-btn[aria-pressed="true"] {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: #12100E;
+}
+
+/* Days Carousel */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.day-btn {
+  padding: 12px 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  transition: all 0.15s;
+}
+.day-btn:hover:not(:disabled) { background: var(--surface-hover); }
+.day-btn[aria-pressed="true"] {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: #12100E;
+}
+.day-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+.day-name {
+  font-family: var(--disp);
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: block;
+}
+.day-num {
+  font-size: 18px;
+  font-weight: 700;
+  display: block;
+  margin-top: 2px;
+}
+
+/* Hours Grid */
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 10px;
+}
+.slot-btn {
+  padding: 12px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  font-family: var(--body);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--dim);
+  transition: all 0.15s;
+}
+.slot-btn:hover { background: var(--surface-hover); color: var(--lume); }
+.slot-btn[aria-pressed="true"] {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: #12100E;
+}
+
+/* Zones Grid */
+.zones-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.zone-btn {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: left;
+  transition: all 0.15s;
+}
+.zone-btn:hover { background: var(--surface-hover); }
+.zone-btn[aria-pressed="true"] {
+  border-color: var(--ember);
+  background: rgba(232, 131, 58, 0.08);
+}
+.zone-name {
+  font-family: var(--disp);
+  font-size: 20px;
+  color: var(--lume);
+  display: block;
+  margin-bottom: 4px;
+}
+.zone-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+  display: block;
+}
+
+/* Inputs */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-col-full { grid-column: 1 / -1; }
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dim);
+}
+.form-field input, .form-field textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--lume);
+  font-family: var(--body);
+  font-size: 14.5px;
+  transition: border-color 0.15s;
+}
+.form-field input:focus, .form-field textarea:focus {
+  outline: none;
+  border-color: var(--ember);
+}
+
+/* Sticky Ticket Card */
+.res-card {
+  position: sticky;
+  top: 96px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+.res-card-head {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+.res-card-head h3 { font-size: 26px; }
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 14px;
+  border-bottom: 1px dashed var(--border);
+}
+.ticket-row:last-of-type { border-bottom: 0; }
+.ticket-row span { color: var(--muted); }
+.ticket-row b { color: var(--lume); }
+
+.ticket-notice {
+  margin-top: 20px;
+  padding: 12px;
+  background: rgba(232, 131, 58, 0.08);
+  border-radius: var(--radius);
+  font-size: 12.5px;
+  color: var(--gold);
+  line-height: 1.45;
+}
+
+/* Confirmation Success State */
+.res-success {
+  background: var(--panel);
+  border: 1px solid var(--ember);
+  border-radius: var(--radius-lg);
+  padding: clamp(32px, 5vw, 56px);
+  text-align: center;
+  max-width: 600px;
+  margin: 40px auto;
+}
+.res-success-code {
+  font-family: var(--disp);
+  font-size: 52px;
+  letter-spacing: 0.1em;
+  color: var(--ember);
+  margin: 16px 0 8px;
+}
+.res-success p { color: var(--dim); margin-bottom: 24px; }
+
+/* ========================================================
+   ROUTE: EL FUEGO (NARRATIVA CULINARIA)
+   ======================================================== */
+.fuego-split {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(36px, 5vw, 64px);
+  padding: clamp(48px, 6vw, 84px) var(--gut);
+  align-items: center;
+}
+.fuego-quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.45;
+  color: var(--lume);
+  border-left: 1px solid var(--ember);
+  padding-left: 24px;
+  margin-block: 20px;
+}
+.fuego-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.fuego-photo-grid img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.timeline-wrap {
+  padding-block: clamp(56px, 7vw, 96px);
+  background: #141210;
+  border-block: 1px solid var(--border);
+}
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.timeline-card {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.timeline-hour {
+  font-family: var(--disp);
+  font-size: 32px;
+  color: var(--ember);
+  line-height: 1;
+}
+.timeline-title {
+  font-family: var(--disp);
+  font-size: 22px;
+  color: var(--lume);
+  margin-block: 8px 6px;
+}
+.timeline-card p { font-size: 13px; color: var(--dim); line-height: 1.5; }
+
+/* ========================================================
+   ROUTE: CONTACTO & UBICACIÓN
+   ======================================================== */
+.contacto-grid {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(36px, 5vw, 64px);
+  padding: clamp(48px, 6vw, 84px) var(--gut);
+}
+.info-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.info-row h4 { font-size: 20px; color: var(--ember); margin-bottom: 6px; }
+.info-row p { font-size: 15px; color: var(--dim); line-height: 1.5; }
+.direct-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+  border-top: 1px solid var(--border);
+  background: #0E0C0A;
+  padding: clamp(48px, 6vw, 80px) var(--gut) clamp(32px, 4vw, 48px);
+}
+.foot-inner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: clamp(32px, 5vw, 64px);
+}
+.foot-brand h3 { font-size: 36px; margin-bottom: 8px; }
+.foot-brand p { font-family: var(--serif); font-size: 14.5px; color: var(--dim); max-width: 44ch; }
+.foot-col h4 { font-size: 20px; color: var(--lume); margin-bottom: 12px; }
+.foot-col p { font-size: 14px; color: var(--dim); line-height: 1.6; }
+.foot-legal {
+  grid-column: 1 / -1;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ==================== MOBILE TABBAR ==================== */
+.tabbar { display: none; }
+
+/* Mapa ilustrado clickeable */
+.map-hit { position: absolute; inset: 0; z-index: 1; display: block; cursor: pointer; }
+.map-hit:focus-visible { outline: 2px solid var(--ember); outline-offset: -4px; border-radius: 0; }
+
+/* Aviso de demo (toast) */
+.demo-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 1000;
+  transform: translate(-50%, 12px);
+  max-width: 92vw;
+  width: max-content;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #1C1916;
+  border: 1px solid var(--border-light);
+  color: var(--lume);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .55);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+}
+.demo-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+@media (max-width: 768px) {
+  .demo-toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-toast { transition: none; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1040px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .cartagrid, .res-layout, .fuego-split, .contacto-grid { grid-template-columns: minmax(0, 1fr); }
+  .res-card { position: static; }
+  .timeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .nav-links, .nav-direct .btn-ember { display: none; }
+  .zones-grid { grid-template-columns: minmax(0, 1fr); }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .foot-inner { grid-template-columns: minmax(0, 1fr); }
+  .doneness-card { grid-template-columns: minmax(0, 1fr); }
+  .days-grid { overflow-x: auto; display: flex; scrollbar-width: none; }
+  .day-btn { flex: 0 0 84px; }
+
+  /* Responsive Ledger for Tablet & Mobile */
+  .ledhead.cols-4, .ledhead.cols-3 {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 18px;
+  }
+  .ledhead span:not(:first-child):not(:last-child) {
+    display: none;
+  }
+  .ledger-row.cols-4, .ledger-row.cols-3 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "main price"
+      "meta price";
+    gap: 6px 14px;
+    padding: 14px 18px;
+    align-items: baseline;
+  }
+  .cut-main { grid-area: main; }
+  .cut-name { font-size: 21px; margin-bottom: 2px; }
+  .cut-price { grid-area: price; font-size: 16px; align-self: center; white-space: nowrap; }
+  .cut-weight { grid-area: meta; font-size: 12.5px; color: var(--dim); white-space: nowrap; }
+  .cut-aging { display: none; }
+
+  .tabbar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: rgba(18, 16, 14, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .tabbar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 52px;
+    font-family: var(--disp);
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-radius: 4px;
+  }
+  .tabbar a[aria-current="page"] { color: var(--ember); }
+  .tabbar a.res-tab { color: var(--lume); }
+  .tabbar a.res-tab[aria-current="page"] { color: var(--ember); }
+}
+
+@media (max-width: 480px) {
+  .pillars-grid { grid-template-columns: minmax(0, 1fr); }
+  .timeline-grid { grid-template-columns: minmax(0, 1fr); }
+  .fuego-photo-grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<!-- Top Navbar -->
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#/inicio" aria-label="Brasa 27, volver al inicio">
+      <img src="/images/demos/logo-brasa27.webp" alt="Brasas & Leña · Parrilla a Leña · Brasa 27" width="218" height="150" style="height:52px; width:auto; display:block" />
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#/inicio" data-nav="inicio">Inicio</a>
+      <a href="#/carta" data-nav="carta">Carta</a>
+      <a href="#/reservar" data-nav="reservar">Reservar</a>
+      <a href="#/fuego" data-nav="fuego">El fuego</a>
+      <a href="#/contacto" data-nav="contacto">Contacto</a>
+    </nav>
+    <div class="nav-direct">
+      <a class="phone-direct" href="#/contacto" aria-label="Contacto y reservas del restaurante">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>2901 2727</span>
+      </a>
+      <a class="btn-ember" href="#/reservar">Mesa</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ==========================================
+     ROUTE: INICIO (HOME)
+     ========================================== -->
+<section data-route="inicio">
+  <div class="hero">
+    <div class="hero-content">
+      <span class="hero-provenance">Parrilla a leña · Canelones 1420, Barrio Sur</span>
+      <h1 class="h1-mega">EL FUEGO MANDA.</h1>
+      <p class="lede">
+        Novillos de pastura natural seleccionados y madurados en cámara propia. Brasa viva de quebracho colorado, fierros calientes y cocina sin atajos en Montevideo.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-ember" href="#/reservar">Reservar mesa</a>
+        <a class="btn-outline" href="#/carta">Ver la carta</a>
+      </div>
+      <div class="hero-meta-strip">
+        <span><b>Abierto hoy:</b> 20:00 a 00:00 hs</span>
+        <span><b>Lunes:</b> Cerrado</span>
+        <span><b>Cocina:</b> A la leña directa</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80" alt="Corte noble asándose sobre brasas de quebracho" loading="eager">
+      <div class="hero-visual-overlay">
+        <span class="hero-visual-caption">Bife de chorizo madurado 30 días sobre fuego de quebracho colorado.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Pillars -->
+  <div class="pillars-section">
+    <div class="wrap">
+      <h2 class="sr">Los pilares de la cocina a leña</h2>
+      <div class="pillars-grid">
+        <div class="pillar-cell">
+          <span class="pillar-num">01</span>
+          <h3>QUEBRACHO COLORADO</h3>
+          <p>Leña dura del norte que sostiene la brasa incandescente por horas, aportando calor parejo y perfume limpio sin humos amargos.</p>
+        </div>
+        <div class="pillar-cell">
+          <span class="pillar-num">02</span>
+          <h3>LOS 4 SEGUNDOS</h3>
+          <p>La mano a diez centímetros de la reja debe aguantar exactamente cuatro segundos. Si aguanta más, falta fuego; si menos, arrebata.</p>
+        </div>
+        <div class="pillar-cell">
+          <span class="pillar-num">03</span>
+          <h3>MADURACIÓN PROPIA</h3>
+          <p>Cámara de maduración en seco a temperatura y humedad controladas. De 21 a 35 días para concentrar sabor y romper fibras.</p>
+        </div>
+        <div class="pillar-cell">
+          <span class="pillar-num">04</span>
+          <h3>EL REPOSO SAGRADO</h3>
+          <p>Cinco minutos de tabla antes del corte. El calor se asienta y los jugos vuelven al centro de la carne en lugar de perderse en el plato.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- El Punto del Asador (Interactive) -->
+  <div class="doneness-section wrap">
+    <div class="doneness-head">
+      <h2>EL PUNTO DE TU CORTE</h2>
+      <p>Vos elegís la temperatura que te gusta; el momento exacto lo decide el asador frente al fuego.</p>
+    </div>
+
+    <div class="doneness-stage">
+      <div class="doneness-nav" role="tablist" aria-label="Selector de punto de cocción">
+        <button type="button" role="tab" class="doneness-tab" data-d="0" aria-selected="false">
+          <span class="tab-name">Vuelta y vuelta</span>
+          <span class="tab-deg">50°C</span>
+        </button>
+        <button type="button" role="tab" class="doneness-tab" data-d="1" aria-selected="false">
+          <span class="tab-name">Jugoso</span>
+          <span class="tab-deg">55°C</span>
+        </button>
+        <button type="button" role="tab" class="doneness-tab" data-d="2" aria-selected="true">
+          <span class="tab-name">A punto</span>
+          <span class="tab-deg">60°C</span>
+        </button>
+        <button type="button" role="tab" class="doneness-tab" data-d="3" aria-selected="false">
+          <span class="tab-name">Tres cuartos</span>
+          <span class="tab-deg">65°C</span>
+        </button>
+        <button type="button" role="tab" class="doneness-tab" data-d="4" aria-selected="false">
+          <span class="tab-name">Cocido</span>
+          <span class="tab-deg">70°C</span>
+        </button>
+      </div>
+
+      <div class="doneness-card">
+        <div class="doneness-badge-box">
+          <span class="doneness-badge-title" id="d-name">A PUNTO</span>
+          <span class="doneness-badge-deg" id="d-temp">60°C AL CENTRO</span>
+          <div class="doneness-indicator" id="d-indicator" style="background: var(--d-punto);"></div>
+        </div>
+        <div class="doneness-details">
+          <p class="doneness-quote" id="d-desc">
+            “Centro rosado cálido de borde a borde. El equilibrio justo de grasa fundida, terneza y sabor.”
+          </p>
+          <p class="doneness-pairing" id="d-hint">
+            <b>Recomendación del asador:</b> El punto por defecto de la casa para el Bife de chorizo y el Tomahawk.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Cuts on Home -->
+  <div class="sec wrap">
+    <div class="featured-cuts-head">
+      <div>
+        <h2 class="h2-sec">CORTES NOBLES</h2>
+        <p class="lede" style="margin-top: 8px;">Novillos seleccionados madurados en cámara propia. Cada corte llega a la mesa con chimichurri casero y salsa criolla.</p>
+      </div>
+      <a class="btn-outline" href="#/carta">Ver carta completa</a>
+    </div>
+    <div class="ledger" id="home-ledger"></div>
+  </div>
+
+  <!-- Ubicación & Fuego en Barrio Sur (Home Preview) -->
+  <div class="sec wrap" style="padding-top: 0;">
+    <div style="background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));">
+      <div style="padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+        <div>
+          <span class="phead-sub">Dónde arde el fuego</span>
+          <h2 class="h2-sec" style="margin-top: 8px;">BARRIO SUR, MONTEVIDEO</h2>
+          <p class="lede" style="margin-top: 12px; font-size: 16px;">Canelones 1420 esquina José María Gutiérrez. A tres cuadras de la Rambla República Argentina y a pasos de Plaza Zitarrosa.</p>
+          <div style="margin-top: 22px; display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; font-size: 14.5px; color: var(--dim); max-width: 340px;">
+            <span>Martes a domingo</span><strong style="color: var(--lume); text-align: right;">20:00 a 00:00 hs</strong>
+            <span>Lunes</span><strong style="color: var(--muted); text-align: right;">Cerrado</strong>
+            <span>Reservas</span><strong style="color: var(--lume); text-align: right;">2901 2727 · 099 272 727</strong>
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+          <a class="btn-ember" href="#/reservar">Reservar mesa</a>
+          <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&query=Canelones%201420%20esq.%20Guti%C3%A9rrez%2C%20Barrio%20Sur%2C%20Montevideo%2C%20Uruguay" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">Abrir en Google Maps ↗</a>
+        </div>
+      </div>
+      <div style="min-height: 320px; position: relative; background: #12100E; border-left: 1px solid var(--border);">
+        <svg viewBox="0 0 640 380" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style="position:absolute; inset:0; display:block" role="img" aria-label="Mapa de Brasa 27 en Canelones 1420 esq. Gutiérrez, Barrio Sur, Montevideo">
+          <rect width="640" height="380" fill="#13110F"/>
+          <!-- Río de la Plata al sur -->
+          <path d="M-20 326 Q 220 314 440 332 T 660 342 L 660 400 L -20 400 Z" fill="#132229"/>
+          <path d="M-20 324 Q 220 312 440 330 T 660 340" stroke="#2D4A56" stroke-width="3" fill="none"/>
+          <!-- Manzanas de Barrio Sur -->
+          <rect x="20" y="16" width="140" height="72" rx="4" fill="#1C1916"/>
+          <rect x="180" y="16" width="135" height="72" rx="4" fill="#1C1916"/>
+          <rect x="335" y="16" width="135" height="72" rx="4" fill="#1F2B21" stroke="#2B3D2E" stroke-width="1.5"/>
+          <rect x="490" y="16" width="130" height="72" rx="4" fill="#1C1916"/>
+
+          <rect x="20" y="108" width="140" height="82" rx="4" fill="#1C1916"/>
+          <rect x="180" y="108" width="135" height="82" rx="4" fill="#231E1A"/>
+          <!-- Esquina Brasa 27 (Canelones esq. Gutiérrez) -->
+          <rect x="255" y="108" width="60" height="44" rx="4" fill="#2E231C" stroke="#5A3927" stroke-width="1.5"/>
+          <rect x="335" y="108" width="135" height="82" rx="4" fill="#211C18"/>
+          <rect x="490" y="108" width="130" height="82" rx="4" fill="#1C1916"/>
+
+          <rect x="20" y="210" width="140" height="86" rx="4" fill="#1C1916"/>
+          <rect x="180" y="210" width="135" height="86" rx="4" fill="#1C1916"/>
+          <rect x="335" y="210" width="135" height="86" rx="4" fill="#1C1916"/>
+          <rect x="490" y="210" width="130" height="86" rx="4" fill="#1C1916"/>
+
+          <!-- Calles -->
+          <g stroke="#29241F" stroke-width="14" fill="none">
+            <path d="M-20 98 H660"/>
+            <path d="M-20 200 H660"/>
+            <path d="M170 -10 V322"/>
+            <path d="M325 -10 V322"/>
+            <path d="M480 -10 V330"/>
+          </g>
+          <!-- Canelones (arteria principal) y Rambla -->
+          <path d="M-20 98 H660" stroke="#3B2E25" stroke-width="18"/>
+          <path d="M-20 98 H660" stroke="#D9531E" stroke-width="1.5" stroke-dasharray="5 6" opacity=".45"/>
+          <path d="M-20 312 Q 220 300 440 318 T 660 328" stroke="#332C25" stroke-width="14" fill="none"/>
+
+          <!-- Etiquetas de calles -->
+          <g font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9.5" fill="#8C8275" letter-spacing=".1em">
+            <text x="65" y="101" fill="#E8DFD1">CANELONES</text>
+            <text x="385" y="101" fill="#E8DFD1">CANELONES</text>
+            <text x="65" y="203">MALDONADO</text>
+            <text x="370" y="54" fill="#769E7D">Plaza Zitarrosa</text>
+            <text x="200" y="356" fill="#5D8799" letter-spacing=".18em">RÍO DE LA PLATA · RAMBLA SUR</text>
+            <text x="173" y="275" transform="rotate(-90 173 275)">EJIDO</text>
+            <text x="328" y="275" transform="rotate(-90 328 275)" fill="#D8CEBE">GUTIÉRREZ</text>
+            <text x="483" y="275" transform="rotate(-90 483 275)">S. DE CHILE</text>
+          </g>
+
+          <!-- Pin Brasa 27 -->
+          <circle cx="315" cy="108" r="38" fill="#D9531E" opacity=".16"/>
+          <circle cx="315" cy="108" r="18" fill="#D9531E" opacity=".32"/>
+          <path d="M315 110c0 0-18-16-18-31a18 18 0 1 1 36 0c0 15-18 31-18 31Z" fill="#D9531E" stroke="#13110F" stroke-width="2.5"/>
+          <circle cx="315" cy="79" r="6.5" fill="#F4EFE6"/>
+        </svg>
+        <div style="position:absolute; top:14px; left:14px; background:rgba(19,17,15,.94); backdrop-filter:blur(8px); border:1px solid #383028; border-radius:10px; padding:10px 14px; box-shadow:0 10px 24px rgba(0,0,0,.5)">
+          <div style="display:flex; align-items:center; gap:7px">
+            <span style="width:8px; height:8px; border-radius:50%; background:var(--ember)"></span>
+            <strong style="font-family:var(--disp); font-size:18px; letter-spacing:.06em; color:var(--lume); line-height:1">BRASA 27</strong>
+          </div>
+          <div style="font-size:11.5px; color:var(--dim); margin-top:3px">Canelones 1420 esq. Gutiérrez</div>
+          <div style="font-size:11.5px; color:#F4B400; margin-top:4px">★★★★★ <span style="color:var(--lume); font-weight:700">4,9</span> <span style="color:var(--muted)">(342 reseñas)</span></div>
+        </div>
+        <a class="map-hit" href="https://www.google.com/maps/search/?api=1&query=Canelones%201420%20esq.%20Guti%C3%A9rrez%2C%20Barrio%20Sur%2C%20Montevideo%2C%20Uruguay" target="_blank" rel="noopener noreferrer" aria-label="Abrir la ubicación en Google Maps"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     ROUTE: CARTA
+     ========================================== -->
+<section data-route="carta" hidden>
+  <div class="phead">
+    <div class="phead-inner">
+      <span class="phead-sub">Cocina a las brasas de quebracho</span>
+      <h1 class="h1-mega">LA CARTA</h1>
+      <p class="lede">Todos los cortes se sirven con chimichurri casero de hierbas frescas y salsa criolla de huerta. Avisanos con gusto ante cualquier restricción o intolerancia.</p>
+    </div>
+  </div>
+
+  <div class="carta-tabs" role="tablist" aria-label="Secciones de la carta" id="carta-tabs"></div>
+
+  <div class="cartagrid">
+    <div role="tabpanel" id="carta-panel" aria-labelledby="">
+      <p class="lede" id="carta-nota" style="margin-bottom: 20px; font-size: 15px; font-style: italic;"></p>
+      <div class="ledger" id="carta-ledger"></div>
+    </div>
+
+    <aside class="carta-sidebar">
+      <div class="sidebar-box">
+        <span class="sidebar-sub">Especialidad de la casa</span>
+        <h2 class="sidebar-title">PARRILLADA BRASA 27</h2>
+        <p>Achuras crocantes al limón, dos cortes nobles a elección del asador, provoleta a la chapa y dos guarniciones caseras para compartir al centro.</p>
+        <div class="parrillada-pricing">
+          <div class="pricing-row"><span>Para 2 personas</span><b>$ 1.850</b></div>
+          <div class="pricing-row"><span>Para 4 personas</span><b>$ 3.400</b></div>
+        </div>
+      </div>
+
+      <div class="sidebar-box">
+        <span class="sidebar-sub">Criterio de cocina</span>
+        <h2 class="sidebar-title">EL PUNTO POR DEFECTO</h2>
+        <p>Salvo que nos pidas lo contrario, servimos todos los bifes <b>a punto (60°C)</b>: centro rosado, fibras relajadas y máxima concentración de jugo natural.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ==========================================
+     ROUTE: RESERVAR
+     ========================================== -->
+<section data-route="reservar" hidden>
+  <div class="phead">
+    <div class="phead-inner">
+      <span class="phead-sub">Mesas y reservas</span>
+      <h1 class="h1-mega">RESERVÁ TU MESA</h1>
+      <p class="lede">Confirmación inmediata sin seña previa. Si tus planes cambian, podés avisarnos por teléfono o WhatsApp para liberar el lugar.</p>
+    </div>
+  </div>
+
+  <div class="res-layout" id="res-flow-container">
+    <div class="res-form-flow" id="res-steps">
+      <!-- Step 1: Pax -->
+      <div class="step-group">
+        <div class="step-header">
+          <h2 class="step-title">1. ¿CUÁNTOS VIENEN?</h2>
+        </div>
+        <div class="pax-grid" id="pax-selector">
+          <button type="button" class="pax-btn" data-pax="1">1</button>
+          <button type="button" class="pax-btn" data-pax="2" aria-pressed="true">2</button>
+          <button type="button" class="pax-btn" data-pax="3">3</button>
+          <button type="button" class="pax-btn" data-pax="4">4</button>
+          <button type="button" class="pax-btn" data-pax="5">5</button>
+          <button type="button" class="pax-btn" data-pax="6">6+</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Date -->
+      <div class="step-group">
+        <div class="step-header">
+          <h2 class="step-title">2. ELEGÍ LA FECHA</h2>
+        </div>
+        <div class="days-grid" id="days-selector"></div>
+      </div>
+
+      <!-- Step 3: Time Slot -->
+      <div class="step-group">
+        <div class="step-header">
+          <h2 class="step-title">3. TURNO DE LA NOCHE</h2>
+        </div>
+        <div class="slots-grid" id="slots-selector"></div>
+      </div>
+
+      <!-- Step 4: Zone -->
+      <div class="step-group">
+        <div class="step-header">
+          <h2 class="step-title">4. SECTOR DEL RESTAURANTE</h2>
+        </div>
+        <div class="zones-grid" id="zones-selector"></div>
+      </div>
+
+      <!-- Step 5: Contact Details -->
+      <form class="step-group" id="res-form">
+        <div class="step-header">
+          <h2 class="step-title">5. TUS DATOS DE CONTACTO</h2>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="f-nombre">Nombre y apellido *</label>
+            <input type="text" id="f-nombre" required placeholder="Ej: Juan Pérez">
+          </div>
+          <div class="form-field">
+            <label for="f-tel">Teléfono / WhatsApp *</label>
+            <input type="tel" id="f-tel" required placeholder="Ej: 099 123 456">
+          </div>
+          <div class="form-field form-col-full">
+            <label for="f-obs">Notas especiales (opcional)</label>
+            <input type="text" id="f-obs" placeholder="Cumpleaños, alergias o preferencia de ubicación">
+          </div>
+        </div>
+        <div style="margin-top: 24px;">
+          <button type="submit" class="btn-ember" style="width: 100%;">Confirmar mi reserva</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Live Sticky Ticket Summary -->
+    <aside class="res-card">
+      <div class="res-card-head">
+        <h3>RESUMEN DE TU MESA</h3>
+      </div>
+      <div class="ticket-row">
+        <span>Comensales:</span>
+        <b id="tick-pax">2 personas</b>
+      </div>
+      <div class="ticket-row">
+        <span>Fecha:</span>
+        <b id="tick-date">Hoy</b>
+      </div>
+      <div class="ticket-row">
+        <span>Turno:</span>
+        <b id="tick-slot">21:00 hs</b>
+      </div>
+      <div class="ticket-row">
+        <span>Sector:</span>
+        <b id="tick-zone">Salón Principal</b>
+      </div>
+      <div class="ticket-notice">
+        Tenés 15 minutos de tolerancia para tu mesa. Los lunes descansamos.
+      </div>
+    </aside>
+  </div>
+
+  <!-- Success Container (hidden by default) -->
+  <div class="res-success wrap" id="res-success-box" hidden>
+    <span class="phead-sub">¡Mesa reservada!</span>
+    <h2 class="h2-sec">TE ESPERAMOS EN BRASA 27</h2>
+    <div class="res-success-code" id="success-code">H-0000</div>
+    <p id="success-summary">2 personas · Hoy 21:00 hs · Salón Principal</p>
+    <p class="lede">Reserva de ejemplo: en la web real le llega al restaurante. Acá no se guardó nada.</p>
+    <a class="btn-ember" href="#/carta">Explorar la carta mientras tanto</a>
+  </div>
+</section>
+
+<!-- ==========================================
+     ROUTE: EL FUEGO
+     ========================================== -->
+<section data-route="fuego" hidden>
+  <div class="phead">
+    <div class="phead-inner">
+      <span class="phead-sub">El oficio del asador</span>
+      <h1 class="h1-mega">EL FUEGO</h1>
+      <p class="lede">No usamos carbón comercial ni acelerantes. Toda nuestra cocina parte de leños enteros de quebracho colorado encendidos a las seis de la tarde.</p>
+    </div>
+  </div>
+
+  <div class="fuego-split">
+    <div>
+      <h2 class="h2-sec">EL OFICIO DE LA BRASA</h2>
+      <p class="fuego-quote">
+        “El buen asado no es cuestión de apuro. Es mirar la brasa, escuchar el chisporroteo sobre el fierro en ángulo y saber cuándo la carne pide tabla.”
+      </p>
+      <p class="lede" style="margin-top: 18px;">
+        Nuestra parrilla está construida a medida con varillas de hierro redondo y un brasero lateral que alimenta de forma constante. La grasa no cae sobre el fuego vivo, evitando llamas indeseadas y preservando el perfume limpio del quebracho.
+      </p>
+    </div>
+    <div class="fuego-photo-grid">
+      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="Brasas vivas en el asador" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="El maestro asador en plena faena" loading="lazy">
+    </div>
+  </div>
+
+  <div class="timeline-wrap">
+    <div class="wrap">
+      <h2 class="h2-sec" style="margin-bottom: 32px; text-align: center;">LA JORNADA DEL FUEGO</h2>
+      <div class="timeline-grid">
+        <div class="timeline-card">
+          <span class="timeline-hour">18:00</span>
+          <h3 class="timeline-title">EL ENCENDIDO</h3>
+          <p>Se acomodan los leños de quebracho en el brasero de hierro. El fuego arranca despacio hasta armar la primera corona incandescente.</p>
+        </div>
+        <div class="timeline-card">
+          <span class="timeline-hour">19:30</span>
+          <h3 class="timeline-title">BRASA BLANCA</h3>
+          <p>La leña se quiebra en brasas cubiertas de una tenue ceniza blanca. Se calientan los fierros y se limpian con grasa vacuna.</p>
+        </div>
+        <div class="timeline-card">
+          <span class="timeline-hour">20:00</span>
+          <h3 class="timeline-title">PRIMER CORTE</h3>
+          <p>Abren las puertas. Entran los cortes anchos (tiras de asado y vacíos) que demandan cocción pausada a calor constante.</p>
+        </div>
+        <div class="timeline-card">
+          <span class="timeline-hour">23:30</span>
+          <h3 class="timeline-title">EL RESCOLDO</h3>
+          <p>Últimos pedidos sobre el rescoldo. La brasa se apaga lentamente y el salón despide las últimas copas de Tannat.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     ROUTE: CONTACTO
+     ========================================== -->
+<section data-route="contacto" hidden>
+  <div class="phead">
+    <div class="phead-inner">
+      <span class="phead-sub">Cómo llegar y reservas</span>
+      <h1 class="h1-mega">CONTACTO</h1>
+      <p class="lede">Estamos en el corazón de Barrio Sur, a pocas cuadras de la Rambla Gran Bretaña.</p>
+    </div>
+  </div>
+
+  <div class="contacto-grid">
+    <div class="info-card">
+      <h2 class="h2-sec" style="font-size: 28px; margin-bottom: 20px;">INFORMACIÓN DEL RESTAURANTE</h2>
+      <div class="info-row">
+        <h3>UBICACIÓN</h3>
+        <p>Canelones 1420 esq. Gutiérrez<br>Barrio Sur, Montevideo, Uruguay</p>
+      </div>
+      <div class="info-row">
+        <h3>HORARIOS DE ATENCIÓN</h3>
+        <p>Martes a Domingos: 20:00 a 00:00 hs<br><b>Lunes: Cerrado por descanso del personal</b></p>
+      </div>
+      <div class="info-row">
+        <h3>TELÉFONO Y WHATSAPP</h3>
+        <p>Teléfono: 2901 2727<br>WhatsApp reservas: 099 272 727</p>
+        <div class="direct-actions">
+          <button type="button" class="btn-outline" onclick="demoToast('Demo: aquí se conectaría el teléfono del restaurante.')">Llamar ahora</button>
+          <a class="btn-ember" href="https://wa.me/?text=Hola%2C%20quiero%20consultar%20por%20una%20mesa%20en%20Brasa%2027." style="display:inline-flex; align-items:center; justify-content:center; text-decoration:none">Escribir por WhatsApp</a>
+          <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&query=Canelones%201420%20esq.%20Guti%C3%A9rrez%2C%20Barrio%20Sur%2C%20Montevideo%2C%20Uruguay" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; justify-content:center; text-decoration:none">Ver mapa</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2 class="h2-sec" style="font-size: 28px; margin-bottom: 20px;">EVENTOS PRIVADOS</h2>
+      <div class="info-row">
+        <p>Disponemos del sector Asador para grupos cerrados de hasta 18 personas con menú por pasos y maridaje guiado.</p>
+      </div>
+      <form id="evento-form" onsubmit="event.preventDefault(); demoToast('Demo: en la web real esta consulta le llega al restaurante. Acá no se envía nada.'); this.reset();">
+        <div class="form-field" style="margin-bottom: 12px;">
+          <label for="ev-name">Nombre</label>
+          <input type="text" id="ev-name" required placeholder="Tu nombre">
+        </div>
+        <div class="form-field" style="margin-bottom: 12px;">
+          <label for="ev-email">Email o Teléfono</label>
+          <input type="text" id="ev-email" required placeholder="Para responderte">
+        </div>
+        <div class="form-field" style="margin-bottom: 16px;">
+          <label for="ev-msg">Detalles del evento</label>
+          <textarea id="ev-msg" rows="3" placeholder="Fecha estimada, cantidad de personas, etc."></textarea>
+        </div>
+        <button type="submit" class="btn-outline" style="width: 100%;">Consultar por evento privado</button>
+      </form>
+    </div>
+
+    <!-- Mapa completo de Barrio Sur en Contacto -->
+    <div style="grid-column: 1 / -1; min-height: 360px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: #13110F; position: relative; overflow: hidden;">
+      <svg viewBox="0 0 880 380" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style="position:absolute; inset:0; display:block" role="img" aria-label="Mapa de ubicación de Brasa 27 en Canelones 1420 esquina Gutiérrez, Barrio Sur, Montevideo">
+        <rect width="880" height="380" fill="#13110F"/>
+        <!-- Río de la Plata y Rambla República Argentina -->
+        <path d="M-20 326 Q 300 310 580 330 T 900 342 L 900 400 L -20 400 Z" fill="#132229"/>
+        <path d="M-20 324 Q 300 308 580 328 T 900 340" stroke="#2D4A56" stroke-width="3" fill="none"/>
+
+        <!-- Manzanas de Barrio Sur (Montevideo) -->
+        <rect x="20" y="16" width="180" height="72" rx="4" fill="#1C1916"/>
+        <rect x="220" y="16" width="190" height="72" rx="4" fill="#1C1916"/>
+        <rect x="430" y="16" width="190" height="72" rx="4" fill="#1F2B21" stroke="#2B3D2E" stroke-width="1.5"/>
+        <rect x="640" y="16" width="220" height="72" rx="4" fill="#1C1916"/>
+
+        <rect x="20" y="108" width="180" height="82" rx="4" fill="#1C1916"/>
+        <rect x="220" y="108" width="190" height="82" rx="4" fill="#231E1A"/>
+        <rect x="335" y="108" width="75" height="46" rx="4" fill="#2E231C" stroke="#5A3927" stroke-width="1.5"/>
+        <rect x="430" y="108" width="190" height="82" rx="4" fill="#211C18"/>
+        <rect x="640" y="108" width="220" height="82" rx="4" fill="#1C1916"/>
+
+        <rect x="20" y="210" width="180" height="86" rx="4" fill="#1C1916"/>
+        <rect x="220" y="210" width="190" height="86" rx="4" fill="#1C1916"/>
+        <rect x="430" y="210" width="190" height="86" rx="4" fill="#1C1916"/>
+        <rect x="640" y="210" width="220" height="86" rx="4" fill="#1C1916"/>
+
+        <!-- Calles -->
+        <g stroke="#29241F" stroke-width="14" fill="none">
+          <path d="M-20 98 H900"/>
+          <path d="M-20 200 H900"/>
+          <path d="M210 -10 V320"/>
+          <path d="M420 -10 V320"/>
+          <path d="M630 -10 V328"/>
+        </g>
+        <path d="M-20 98 H900" stroke="#3B2E25" stroke-width="18"/>
+        <path d="M-20 98 H900" stroke="#D9531E" stroke-width="1.5" stroke-dasharray="6 6" opacity=".45"/>
+        <path d="M-20 312 Q 300 296 580 316 T 900 328" stroke="#332C25" stroke-width="14" fill="none"/>
+
+        <!-- Nombres de calles -->
+        <g font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="10" fill="#8C8275" letter-spacing=".12em">
+          <text x="80" y="101" fill="#E8DFD1">CANELONES</text>
+          <text x="500" y="101" fill="#E8DFD1">CANELONES</text>
+          <text x="80" y="203">MALDONADO</text>
+          <text x="500" y="203">MALDONADO</text>
+          <text x="80" y="290">ISLA DE FLORES · PASEO DEL CANDOMBE</text>
+          <text x="485" y="55" fill="#769E7D">Plaza Zitarrosa</text>
+          <text x="340" y="356" fill="#5D8799" letter-spacing=".2em">RAMBLA REPÚBLICA ARGENTINA · RÍO DE LA PLATA</text>
+          <text x="213" y="275" transform="rotate(-90 213 275)">EJIDO</text>
+          <text x="423" y="275" transform="rotate(-90 423 275)" fill="#D8CEBE">J. M. GUTIÉRREZ</text>
+          <text x="633" y="275" transform="rotate(-90 633 275)">SANTIAGO DE CHILE</text>
+        </g>
+
+        <!-- Pin Brasa 27 -->
+        <circle cx="408" cy="108" r="42" fill="#D9531E" opacity=".16"/>
+        <circle cx="408" cy="108" r="20" fill="#D9531E" opacity=".32"/>
+        <path d="M408 110c0 0-19-17-19-33a19 19 0 1 1 38 0c0 16-19 33-19 33Z" fill="#D9531E" stroke="#13110F" stroke-width="2.5"/>
+        <circle cx="408" cy="77" r="7" fill="#F4EFE6"/>
+      </svg>
+
+      <div style="position:absolute; top:16px; left:16px; background:rgba(19,17,15,.95); backdrop-filter:blur(8px); border:1px solid #383028; border-radius:10px; padding:12px 16px; box-shadow:0 12px 28px rgba(0,0,0,.55); max-width:280px">
+        <div style="display:flex; align-items:center; gap:8px">
+          <span style="width:9px; height:9px; border-radius:50%; background:var(--ember)"></span>
+          <strong style="font-family:var(--disp); font-size:20px; letter-spacing:.06em; color:var(--lume); line-height:1">BRASA 27 · BARRIO SUR</strong>
+        </div>
+        <div style="font-size:12.5px; color:var(--dim); margin-top:4px">Canelones 1420 esq. Gutiérrez, Montevideo</div>
+        <div style="font-size:12px; color:#F4B400; margin-top:6px">★★★★★ <span style="color:var(--lume); font-weight:700">4,9</span> <span style="color:var(--muted)">(342 reseñas en Google)</span></div>
+      </div>
+
+      <a class="map-hit" href="https://www.google.com/maps/search/?api=1&query=Canelones%201420%20esq.%20Guti%C3%A9rrez%2C%20Barrio%20Sur%2C%20Montevideo%2C%20Uruguay" target="_blank" rel="noopener noreferrer" aria-label="Abrir la ubicación en Google Maps"></a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Canelones%201420%20esq.%20Guti%C3%A9rrez%2C%20Barrio%20Sur%2C%20Montevideo%2C%20Uruguay" target="_blank" rel="noopener noreferrer" style="z-index:2; position:absolute; right:16px; bottom:16px; background:rgba(19,17,15,.95); border:1px solid var(--ember); border-radius:6px; padding:9px 14px; font-size:12.5px; font-weight:700; color:var(--lume); text-decoration:none; display:inline-flex; align-items:center; gap:8px; box-shadow:0 6px 16px rgba(0,0,0,.45)">
+        <span>Abrir en Google Maps</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ember)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px">
+        <img src="/images/demos/logo-brasa27.webp" alt="Brasas & Leña · Parrilla a Leña · Brasa 27" width="218" height="150" style="height:48px; width:auto; display:block" />
+      </div>
+      <p>Parrilla a leña de quebracho en Barrio Sur. Cocina de brasas, novillos seleccionados con maduración en seco y vinos rioplatenses.</p>
+    </div>
+    <div class="foot-col">
+      <h4>UBICACIÓN</h4>
+      <p>Canelones 1420 esq. Gutiérrez<br>Barrio Sur, Montevideo, Uruguay<br><a href="https://www.google.com/maps/search/?api=1&query=Canelones%201420%20esq.%20Guti%C3%A9rrez%2C%20Barrio%20Sur%2C%20Montevideo%2C%20Uruguay" target="_blank" rel="noopener noreferrer" style="color: var(--ember); margin-top: 6px; display: inline-block;">Ver en Google Maps →</a></p>
+    </div>
+    <div class="foot-col">
+      <h4>CONTACTO</h4>
+      <p>Tel: 2901 2727<br>WhatsApp: 099 272 727<br>reservas@brasa27.ejemplo</p>
+    </div>
+    <div class="foot-legal">
+      <span>Brasa 27 es una marca ficticia. Dirección, horarios, carta, teléfono y reservas son de muestra; nada se envía ni se guarda.</span>
+      <span>Beber con moderación. Prohibida la venta de alcohol a menores de 18 años.</span>
+      <span style="font-size: 13px; opacity: .8;">Diseño y desarrollo: <a href="/" target="_top" rel="noopener" style="color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;">VentiscaDev ↗</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Bottom Mobile Navigation Bar -->
+<nav class="tabbar" aria-label="Navegación inferior móvil">
+  <a href="#/inicio" data-nav="inicio">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Inicio
+  </a>
+  <a href="#/carta" data-nav="carta">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    Carta
+  </a>
+  <a href="#/reservar" data-nav="reservar" class="res-tab">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="var(--ember)"/></svg>
+    Reservar
+  </a>
+  <a href="#/fuego" data-nav="fuego">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2c2 4 6 7 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 .5 2 1.5 3 3 3 .5-3 0-5 0-8z"/></svg>
+    Fuego
+  </a>
+  <a href="#/contacto" data-nav="contacto">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Contacto
+  </a>
+</nav>
+
+<script>
+(function() {
+'use strict';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------------- 1. CARTA DATA ---------------- */
+const CARTA = [
+  {
+    id: 'cortes',
+    name: 'Cortes vacunos',
+    col: 'Peso crudo',
+    col2: 'Maduración',
+    nota: 'Novillos alimentados a pastura natural y terminados a grano. Maduración en seco en nuestra propia cámara.',
+    items: [
+      { n: 'Ojo de bife', d: 'Marmoleado parejo, ternura extrema y mucho sabor', g: '400 g', m: '30 días', p: '$ 890', b: 'De la casa' },
+      { n: 'Bife de chorizo', d: 'Con su característico cordón de grasa sellado al fuego', g: '450 g', m: '30 días', p: '$ 920' },
+      { n: 'Entraña fina', d: 'Crocante por fuera, jugosa por dentro', g: '320 g', m: 'Fresco', p: '$ 840', b: 'Favorito' },
+      { n: 'Vacío del fino', d: 'Cocción lenta a fuego pausado, se desmecha con cuchara', g: '500 g', m: '21 días', p: '$ 860' },
+      { n: 'Asado de tira', d: 'Corte ancho de 4 costillas con hueso dorado', g: '550 g', m: 'Fresco', p: '$ 790' },
+      { n: 'Lomo al quebracho', d: 'Magro, tierno como manteca', g: '350 g', m: '21 días', p: '$ 960' },
+      { n: 'Tomahawk Brasa 27', d: 'Bife ancho con hueso entero para compartir al centro', g: '1.200 g', m: '35 días', p: '$ 2.200', b: 'Para dos' }
+    ]
+  },
+  {
+    id: 'achuras',
+    name: 'Achuras y entradas',
+    col: 'Formato',
+    col2: '',
+    nota: 'Ideales para acompañar la primera copa mientras la carne reposa sobre los fierros.',
+    items: [
+      { n: 'Provoleta a la chapa', d: 'Con orégano fresco de la huerta, ají molido y oliva virgen', g: 'Individual', m: '', p: '$ 390', b: 'Recomendada' },
+      { n: 'Mollejas al limón grillado', d: 'Crocantes por fuera y untuosas por dentro', g: 'Porción 250 g', m: '', p: '$ 680', b: 'Imperdible' },
+      { n: 'Chorizo de campo', d: 'Puro cerdo con chimichurri casero y pan tostado al fuego', g: 'Unidad', m: '', p: '$ 260' },
+      { n: 'Morcilla criolla', d: 'Nuez moscada y cebolla de verdeo', g: 'Unidad', m: '', p: '$ 240' },
+      { n: 'Chinchulines crocantes', d: 'Dorados a fuego vivo con limón exprimido', g: 'Porción 250 g', m: '', p: '$ 490' },
+      { n: 'Empanada de carne a cuchillo', d: 'Horno de leña, jugo garantizado', g: 'Unidad', m: '', p: '$ 180' }
+    ]
+  },
+  {
+    id: 'guarniciones',
+    name: 'Guarniciones',
+    col: 'Porción',
+    col2: '',
+    nota: 'Pensadas para compartir al centro de la mesa.',
+    items: [
+      { n: 'Papas fritas triple cocción', d: 'Corte grueso con sal marina y romero', g: 'Para compartir', m: '', p: '$ 320' },
+      { n: 'Papas al rescoldo', d: 'Enteras a la ceniza con crema ácida y ciboulette', g: 'Para compartir', m: '', p: '$ 340' },
+      { n: 'Verduras a la llama', d: 'Morrones asados, berenjena, zapallo cabutiá y cebollas', g: 'Para compartir', m: '', p: '$ 380' },
+      { n: 'Ensalada de rúcula y parmesano', d: 'Hojas frescas, lascas de queso reggianito y limón', g: 'Para compartir', m: '', p: '$ 310' },
+      { n: 'Puré rústico ahumado', d: 'Con piel, manteca noisette y pimienta negra', g: 'Para compartir', m: '', p: '$ 330' }
+    ]
+  },
+  {
+    id: 'postres',
+    name: 'Postres',
+    col: 'Porción',
+    col2: '',
+    nota: 'Hechos en casa todos los días.',
+    items: [
+      { n: 'Flan de campo', d: 'Con dulce de leche repostero y crema doble batida', g: 'Individual', m: '', p: '$ 290', b: 'Clásico' },
+      { n: 'Panqueque quemado al hierro', d: 'Caramelizado con hierro candente en tu mesa', g: 'Individual', m: '', p: '$ 340', b: 'Al fuego' },
+      { n: 'Queso y dulce artesanal', d: 'Cuartirolo de granja y dulce de batata con chocolate', g: 'Individual', m: '', p: '$ 280' },
+      { n: 'Helado artesanal de dulce de leche', d: 'Con garrapiñada casera de nueces', g: '2 bochas', m: '', p: '$ 270' }
+    ]
+  },
+  {
+    id: 'vinos',
+    name: 'Vinos seleccionados',
+    col: 'Formato',
+    col2: '',
+    nota: 'Carta orientada a cepas con cuerpo y estructura para acompañar carnes rojas.',
+    items: [
+      { n: 'Tannat Reserva · Bodega Garzón', d: 'Maldonado · Taninos firmes, frutos negros y cacao', g: 'Botella 750ml', m: '', p: '$ 1.150', b: 'Maridaje' },
+      { n: 'Cabernet Franc · Pisano', d: 'Progreso · Especiado, equilibrado y elegante', g: 'Botella 750ml', m: '', p: '$ 980' },
+      { n: 'Malbec del Valle de Uco', d: 'Mendoza · Frutos rojos maduros y vainilla', g: 'Copa / Botella', m: '', p: '$ 290 / $ 890' },
+      { n: 'Vermú artesanal con soda y cítricos', d: 'Aperitivo de la casa antes de la comida', g: 'Vaso', m: '', p: '$ 220' }
+    ]
+  }
+];
+
+function makeRow(it, hasCol2 = false) {
+  return `
+    <div class="ledger-row ${hasCol2 ? 'cols-4' : 'cols-3'}">
+      <div class="cut-main">
+        <div class="cut-name">${esc(it.n)}${it.b ? ` <span class="cut-badge">${esc(it.b)}</span>` : ''}</div>
+        <div class="cut-desc">${esc(it.d)}</div>
+      </div>
+      <div class="cut-weight">${esc(it.g)}</div>
+      ${hasCol2 ? `<div class="cut-aging">${esc(it.m || '—')}</div>` : ''}
+      <div class="cut-price">${esc(it.p)}</div>
+    </div>
+  `;
+}
+
+// Render Featured Cuts on Home
+$('#home-ledger').innerHTML = `
+  <div class="ledhead cols-4" aria-hidden="true">
+    <span>Corte</span>
+    <span>Peso</span>
+    <span>Maduración</span>
+    <span>Precio</span>
+  </div>
+  ${[0, 1, 2, 6].map(i => makeRow(CARTA[0].items[i], true)).join('')}
+`;
+
+// Render Carta Tabs & Table
+let cartaTab = 0;
+function renderCarta() {
+  $('#carta-tabs').innerHTML = CARTA.map((sec, i) => `
+    <button type="button" role="tab" class="carta-tab-btn" 
+            aria-selected="${i === cartaTab}" 
+            data-idx="${i}">
+      ${esc(sec.name)}
+    </button>
+  `).join('');
+
+  const sec = CARTA[cartaTab];
+  $('#carta-nota').textContent = sec.nota;
+  const hasCol2 = !!sec.col2;
+  const colClass = hasCol2 ? 'cols-4' : 'cols-3';
+
+  $('#carta-ledger').innerHTML = `
+    <div class="ledhead ${colClass}" aria-hidden="true">
+      <span>Plato</span>
+      <span>${esc(sec.col)}</span>
+      ${hasCol2 ? `<span>${esc(sec.col2)}</span>` : ''}
+      <span>Precio</span>
+    </div>
+    ${sec.items.map(it => makeRow(it, hasCol2)).join('')}
+  `;
+}
+
+$('#carta-tabs').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  cartaTab = parseInt(btn.dataset.idx, 10);
+  renderCarta();
+});
+renderCarta();
+
+/* ---------------- 2. DONENESS LOGIC ---------------- */
+const PUNTOS = [
+  { 
+    name: 'VUELTA Y VUELTA', 
+    temp: '50°C AL CENTRO', 
+    color: 'var(--d-vuelta)', 
+    desc: '“Sellado enérgico por fuera, centro rojo intenso, tierno y apenas tibio. Máxima jugosidad para fanáticos del bife.”',
+    hint: 'Ideal para cortes magros de cocción rápida como el Lomo y la Entraña fina.'
+  },
+  { 
+    name: 'JUGOSO', 
+    temp: '55°C AL CENTRO', 
+    color: 'var(--d-jugoso)', 
+    desc: '“Centro rojo brillante y caliente al corte. Textura sedosa con abundantes jugos naturales en el plato.”',
+    hint: 'Muy recomendado para Ojo de bife y Vacío si te gusta la carne tierna y húmeda.'
+  },
+  { 
+    name: 'A PUNTO', 
+    temp: '60°C AL CENTRO', 
+    color: 'var(--d-punto)', 
+    desc: '“Centro rosado cálido y parejo de borde a borde. El equilibrio justo de grasa fundida, terneza y sabor.”',
+    hint: 'La recomendación de la casa para el Bife de chorizo y el Tomahawk.'
+  },
+  { 
+    name: 'TRES CUARTOS', 
+    temp: '65°C AL CENTRO', 
+    color: 'var(--d-tres)', 
+    desc: '“Apenas un hilo tenue de rosado en el centro. Carne bien firme, cocción pareja y jugos translúcidos.”',
+    hint: 'Buena opción para quienes prefieren la carne cocida pero sin perder terneza.'
+  },
+  { 
+    name: 'COCIDO', 
+    temp: '70°C AL CENTRO', 
+    color: 'var(--d-cocido)', 
+    desc: '“Completamente cocido de extremo a extremo, sin rastros rosados. Firmeza total en la textura.”',
+    hint: 'Recomendado para achuras y tiras de asado ancho de cocción lenta.'
+  }
+];
+
+function setDoneness(idx) {
+  const p = PUNTOS[idx];
+  $('#d-name').textContent = p.name;
+  $('#d-temp').textContent = p.temp;
+  $('#d-desc').textContent = p.desc;
+  $('#d-hint').innerHTML = `<b>Recomendación del asador:</b> ${esc(p.hint)}`;
+  $('#d-indicator').style.background = p.color;
+
+  $$('.doneness-tab').forEach((tab, i) => {
+    tab.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+  });
+}
+
+$$('.doneness-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const idx = parseInt(btn.dataset.d, 10);
+    setDoneness(idx);
+  });
+});
+
+/* ---------------- 3. RESERVATION SYSTEM ---------------- */
+const DOW = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+const today = new Date();
+const DAYS = [];
+for (let i = 0; i < 7; i++) {
+  const dt = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+  const isMonday = dt.getDay() === 1;
+  DAYS.push({
+    idx: i,
+    label: i === 0 ? 'Hoy' : (i === 1 ? 'Mañana' : DOW[dt.getDay()]),
+    dateNum: dt.getDate(),
+    dateFull: `${dt.getDate()} de ${dt.toLocaleString('es-ES', { month: 'short' })}`,
+    closed: isMonday
+  });
+}
+
+const HOURS = ['20:00', '20:30', '21:00', '21:30', '22:00', '22:30', '23:00'];
+const ZONES = [
+  { id: 'salon', name: 'Salón Principal', desc: 'Junto a la barra y vista a la cocina' },
+  { id: 'asador', name: 'Mesa del Asador', desc: 'Frente al fuego directo (hasta 6 pers.)' },
+  { id: 'vereda', name: 'Vereda Calefaccionada', desc: 'Mesas al aire libre con estufas' }
+];
+
+let resState = {
+  pax: '2 personas',
+  dayIdx: DAYS.find(d => !d.closed)?.idx || 0,
+  slot: '21:00 hs',
+  zone: 'Salón Principal'
+};
+
+function renderResControls() {
+  // Days
+  $('#days-selector').innerHTML = DAYS.map(d => `
+    <button type="button" class="day-btn" data-day="${d.idx}" 
+            aria-pressed="${d.idx === resState.dayIdx}" 
+            ${d.closed ? 'disabled title="Lunes cerrado"' : ''}>
+      <span class="day-name">${d.label}</span>
+      <span class="day-num">${d.dateNum}</span>
+    </button>
+  `).join('');
+
+  // Slots
+  $('#slots-selector').innerHTML = HOURS.map((h, i) => `
+    <button type="button" class="slot-btn" data-slot="${h}" aria-pressed="${resState.slot.startsWith(h)}">
+      ${h} hs
+    </button>
+  `).join('');
+
+  // Zones
+  $('#zones-selector').innerHTML = ZONES.map(z => `
+    <button type="button" class="zone-btn" data-zone="${z.id}" aria-pressed="${resState.zone === z.name}">
+      <span class="zone-name">${esc(z.name)}</span>
+      <span class="zone-desc">${esc(z.desc)}</span>
+    </button>
+  `).join('');
+
+  updateTicket();
+}
+
+function updateTicket() {
+  const day = DAYS.find(d => d.idx === resState.dayIdx);
+  $('#tick-pax').textContent = resState.pax;
+  $('#tick-date').textContent = day ? `${day.label} (${day.dateFull})` : 'Hoy';
+  $('#tick-slot').textContent = resState.slot;
+  $('#tick-zone').textContent = resState.zone;
+}
+
+$('#pax-selector').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  $$('#pax-selector button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  btn.setAttribute('aria-pressed', 'true');
+  const num = btn.dataset.pax;
+  resState.pax = num === '6' ? '6+ personas' : (num === '1' ? '1 persona' : `${num} personas`);
+  updateTicket();
+});
+
+$('#days-selector').addEventListener('click', e => {
+  const btn = e.target.closest('button:not(:disabled)');
+  if (!btn) return;
+  resState.dayIdx = parseInt(btn.dataset.day, 10);
+  renderResControls();
+});
+
+$('#slots-selector').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  resState.slot = `${btn.dataset.slot} hs`;
+  renderResControls();
+});
+
+$('#zones-selector').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const z = ZONES.find(item => item.id === btn.dataset.zone);
+  if (z) resState.zone = z.name;
+  renderResControls();
+});
+
+renderResControls();
+
+// Reservation Submit
+$('#res-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const nombre = $('#f-nombre').value.trim();
+  const tel = $('#f-tel').value.trim();
+  if (!nombre || !tel) return;
+
+  const randomCode = 'H-' + Math.floor(1000 + Math.random() * 9000);
+  $('#success-code').textContent = randomCode;
+  $('#success-summary').textContent = `${nombre} · ${resState.pax} · ${$('#tick-date').textContent} · ${resState.slot} · ${resState.zone}`;
+
+  $('#res-steps').hidden = true;
+  $('.res-card').hidden = true;
+  $('#res-success-box').hidden = false;
+  window.scrollTo({ top: $('#res-success-box').offsetTop - 100, behavior: 'smooth' });
+});
+
+/* ---------------- 4. SPA ROUTER ---------------- */
+function route() {
+  const hash = window.location.hash.slice(2) || 'inicio';
+  const target = $(`[data-route="${hash}"]`);
+  
+  $$('[data-route]').forEach(sec => { sec.hidden = true; });
+  if (target) {
+    target.hidden = false;
+    window.scrollTo(0, 0);
+  } else {
+    $('[data-route="inicio"]').hidden = false;
+  }
+
+  // Update navbar links
+  $$('[data-nav]').forEach(a => {
+    const isCurrent = a.dataset.nav === hash;
+    if (isCurrent) {
+      a.setAttribute('aria-current', 'page');
+    } else {
+      a.removeAttribute('aria-current');
+    }
+  });
+
+  // Reset reservation success box if navigating back to reservar
+  if (hash === 'reservar' && $('#res-success-box').hidden === false) {
+    $('#res-steps').hidden = false;
+    $('.res-card').hidden = false;
+    $('#res-success-box').hidden = true;
+  }
+}
+
+window.addEventListener('hashchange', route);
+route();
+
+})();
+</script>
+<script>
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const what = href.includes('wa.me') ? 'abre WhatsApp' : href.includes('instagram.com') ? 'abre Instagram' : '';
+    if (!what) return;
+    e.preventDefault();
+    demoToast('Demo: en la web real esto ' + what + '. Acá no se envía nada.');
+  }, true);
+
+  var demoToastTimer;
+  function demoToast(msg) {
+    var t = document.getElementById('demo-toast');
+    if (!t) return;
+    clearTimeout(demoToastTimer);
+    t.textContent = msg;
+    t.classList.add('show');
+    demoToastTimer = setTimeout(function () { t.classList.remove('show'); }, 4000);
+  }
+  window.demoToast = demoToast;
+</script>
+<div id="demo-toast" class="demo-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

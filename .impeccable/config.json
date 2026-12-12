@@ -1,0 +1,41 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "figtree",
+        "createdAt": "2026-10-29T09:01:11.727Z",
+        "reason": "Decisión PW-007 del Shared Brain: cada demo ficticia conserva su tipografía propia; la clínica usa Bricolage Grotesque + Figtree"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "bricolage grotesque",
+        "createdAt": "2026-10-29T09:01:11.916Z",
+        "reason": "Decisión PW-007 del Shared Brain: cada demo ficticia conserva su tipografía propia; la clínica usa Bricolage Grotesque + Figtree"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "public/demos-html/turnos-clinica.html"
+        ],
+        "createdAt": "2026-10-29T09:16:52.468Z",
+        "reason": "Revisado por claude-code: el interlineado ajustado solo está en titulares display y cifras de una línea (4,9, día del calendario); el texto corrido usa 1.5"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "barlow condensed",
+        "createdAt": "2026-10-30T14:13:50.526Z",
+        "reason": "claude-code: demo Filo Sur (negocio ficticio) usa su propia tipografia por diseño; DESIGN.md describe solo el sitio Ventisca (Brain CONTEXT: las demos conservan su estilo propio)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "dm sans",
+        "createdAt": "2026-10-30T14:13:50.700Z",
+        "reason": "claude-code: demo Filo Sur (negocio ficticio) usa su propia tipografia por diseño; DESIGN.md describe solo el sitio Ventisca (Brain CONTEXT: las demos conservan su estilo propio)"
+      }
+    ]
+  }
+}

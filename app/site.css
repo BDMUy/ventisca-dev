@@ -1,0 +1,444 @@
+/* Ventisca · sitio. Se carga solo desde app/(site)/layout.tsx y app/not-found.tsx:
+   las demos de /demos/* no deben heredar Tailwind ni estos estilos. */
+@import "tailwindcss";
+@import "../brand/tokens.css";
+@import "../brand/ventisca-theme.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: rgb(var(--vt-bg));
+    color: rgb(var(--vt-fg));
+    font-family: var(--vt-font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--vt-font-display);
+    text-wrap: balance;
+  }
+  h1, h2 { font-weight: 800; }
+  h3, h4, h5, h6 { font-weight: 700; }
+  p { text-wrap: pretty; }
+  ::selection {
+    background: rgb(var(--vt-highlight));
+    color: #1b232e;
+  }
+  /* Anillo cian de 3 px separado 3 px; no reemplaza la sombra dura del componente. */
+  :focus-visible {
+    outline: 3px solid rgb(var(--vt-ring));
+    outline-offset: 3px;
+  }
+  [id] { scroll-margin-top: 6rem; }
+}
+
+@layer components {
+  .container-site {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--vt-container);
+    padding-inline: var(--vt-gutter);
+  }
+
+  .kicker {
+    font-family: var(--vt-font-mono);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: rgb(var(--vt-accent-text));
+  }
+
+  /* Botones: Montserrat 800, 48 px mínimo, hover sube 2 px, active baja como una tecla. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 1rem 1.5rem;
+    border: 2px solid rgb(var(--vt-fg));
+    font-family: var(--vt-font-display);
+    font-weight: 800;
+    font-size: 1.0625rem;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition-property: transform, box-shadow, background-color, color;
+    transition-duration: var(--vt-dur-instant);
+    transition-timing-function: var(--vt-ease-viento);
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-primary {
+    background: rgb(var(--vt-primary));
+    color: rgb(var(--vt-primary-fg));
+    box-shadow: var(--shadow-hard-accent);
+  }
+  .btn-secondary {
+    background: rgb(var(--vt-surface));
+    color: rgb(var(--vt-fg));
+    box-shadow: var(--shadow-hard);
+  }
+  .btn-secondary:hover { background: rgb(var(--vt-surface-2)); }
+  @media (hover: hover) {
+    .btn-primary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-hard-accent-lg);
+    }
+  }
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: translate(6px, 6px);
+    box-shadow: var(--shadow-hard-pressed);
+  }
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.75rem 1.125rem;
+    font-size: 0.9375rem;
+  }
+  .btn-sm.btn-primary { box-shadow: 4px 4px 0 0 rgb(var(--vt-shadow-accent)); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-family: var(--vt-font-display);
+    font-weight: 800;
+    color: rgb(var(--vt-fg));
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--vt-accent-text));
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    transition: text-decoration-thickness var(--vt-dur-instant) var(--vt-ease-viento);
+  }
+  .btn-ghost:hover { text-decoration-thickness: 4px; }
+  .btn-ghost svg { width: 18px; height: 18px; flex: none; }
+
+  .text-link {
+    color: rgb(var(--vt-link));
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .text-link:hover { text-decoration-thickness: 3px; }
+
+  .card {
+    background: rgb(var(--vt-surface));
+    border: 3px solid rgb(var(--vt-fg));
+    box-shadow: var(--shadow-hard);
+  }
+
+  /* Rectangular = tipo de proyecto. Lleno = marca de estado. Pill = tecnología. */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    padding: 0.25rem 0.625rem;
+    border: 2px solid rgb(var(--vt-fg));
+    font-family: var(--vt-font-sans);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .badge-solid {
+    background: #2bb5a8;
+    border-color: #2bb5a8;
+    color: #1b232e;
+  }
+  .light .badge-solid { border-color: #1b232e; }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.75rem;
+    border: 2px solid rgb(var(--vt-fg));
+    background: rgb(var(--vt-surface));
+    box-shadow: 3px 3px 0 0 rgb(var(--vt-shadow));
+    font-family: var(--vt-font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  /* Marco de navegador para mockups y capturas. */
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 2.25rem;
+    padding-inline: 0.75rem;
+    border-bottom: 3px solid rgb(var(--vt-fg));
+    background: rgb(var(--vt-surface));
+  }
+  .browser-bar > i {
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 2px solid rgb(var(--vt-fg));
+  }
+
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid rgb(var(--vt-fg));
+    background: rgb(var(--vt-surface));
+    color: rgb(var(--vt-fg));
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color var(--vt-dur-fast) var(--vt-ease-viento);
+  }
+  .theme-toggle:hover { background: rgb(var(--vt-surface-2)); }
+  .theme-toggle svg { width: 20px; height: 20px; }
+  .theme-toggle .moon,
+  .light .theme-toggle .sun { display: none; }
+  .light .theme-toggle .moon { display: block; }
+
+  .choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid rgb(var(--vt-border));
+    border-radius: var(--vt-radius-sm);
+    background: rgb(var(--vt-bg));
+    cursor: pointer;
+    font-weight: 600;
+    transition: border-color var(--vt-dur-fast) var(--vt-ease-viento), background-color var(--vt-dur-fast) var(--vt-ease-viento);
+  }
+  .choice input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .choice:hover { border-color: rgb(var(--vt-fg)); }
+  .choice:has(:checked) {
+    border-color: rgb(var(--vt-fg));
+    background: rgb(var(--vt-surface-2));
+    box-shadow: var(--shadow-hard-sm);
+  }
+  .choice:has(:focus-visible) {
+    outline: 3px solid rgb(var(--vt-ring));
+    outline-offset: 3px;
+  }
+  .choice .choice-check { opacity: 0; color: rgb(var(--vt-accent-text)); }
+  .choice:has(:checked) .choice-check { opacity: 1; }
+
+  .field {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.875rem 1rem;
+    border: 2px solid rgb(var(--vt-border));
+    border-radius: var(--vt-radius-sm);
+    background: rgb(var(--vt-bg));
+    color: rgb(var(--vt-fg));
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    transition: border-color var(--vt-dur-fast) var(--vt-ease-viento);
+  }
+  .field::placeholder { color: rgb(var(--vt-fg-muted)); }
+  .field:hover { border-color: rgb(var(--vt-fg)); }
+}
+
+@utility shadow-hard-hover {
+  box-shadow: 12px 12px 0 0 rgb(var(--vt-shadow));
+}
+
+/* El cambio de tema no anima cada elemento por separado. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+/* Pie siempre en tormenta 950: usa los valores del modo oscuro aunque el sitio esté en claro. */
+.site-footer {
+  --vt-fg: 244 249 252;
+  --vt-fg-muted: 163 169 175;
+  --vt-accent-text: 43 181 168;
+  --vt-link: 61 187 233;
+  --vt-ring: 61 187 233;
+  --vt-primary: 43 181 168;
+  --vt-primary-fg: 27 35 46;
+  --vt-shadow-accent: 24 174 229;
+  --vt-border-subtle: 53 61 71;
+  color-scheme: dark;
+  background: #141a22;
+  color: rgb(var(--vt-fg));
+}
+
+/* ── Textura: líneas de flujo (components/FlowLines.tsx) ─────────────────────
+   Isobaras abstractas de 1 px detrás de todo. Solo se ven sobre el fondo: las
+   bandas de superficie, las tarjetas y el pie las tapan. Derivan hacia la derecha
+   (como entra todo con gust-in) y responden al cursor con dos capas de parallax. */
+.flow-lines {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  opacity: 0.8;
+}
+.flow-layer {
+  position: absolute;
+  inset: -16px;
+  transition: translate var(--vt-dur-slow) var(--vt-ease-viento);
+}
+.flow-near { translate: calc(var(--px, 0) * 12px) calc(var(--py, 0) * 10px); }
+.flow-far { translate: calc(var(--px, 0) * 5px) calc(var(--py, 0) * 4px); }
+.flow-layer svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Dos tiles como mínimo; en pantallas altas se ensancha para no aplastar las curvas. */
+  width: max(200%, 330vh);
+  height: 100%;
+  fill: none;
+  stroke-width: 1;
+  will-change: transform;
+  animation: flow-drift 110s linear infinite;
+}
+.flow-layer path { vector-effect: non-scaling-stroke; }
+.flow-near svg { stroke: rgb(var(--vt-fg) / 0.16); }
+.flow-far svg {
+  stroke: rgb(var(--vt-fg) / 0.15);
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+  animation-duration: 170s;
+}
+@keyframes flow-drift {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@media (max-width: 639px) {
+  .flow-far { display: none; }
+}
+@media print {
+  .flow-lines { display: none; }
+}
+/* Más presentes en el hero; se asientan al bajar para no competir con la lectura. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .flow-lines {
+      animation: flow-settle linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+@keyframes flow-settle {
+  from { opacity: 1; }
+  to { opacity: 0.65; }
+}
+
+/* ── Titular cinético del hero (CSS puro: anda sin JavaScript) ─────────────── */
+.hero-word {
+  display: inline-block;
+  vertical-align: top;
+  clip-path: inset(-0.15em -0.1em -0.28em -0.1em);
+}
+.hero-word > span {
+  display: inline-block;
+  animation: word-rise 700ms var(--vt-ease-viento) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+}
+@keyframes word-rise {
+  from { transform: translateY(135%); }
+}
+.hero-underline {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.hero-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.1em;
+  height: 0.09em;
+  background: #2bb5a8;
+  transform-origin: left;
+  animation: underline-draw 600ms var(--vt-ease-viento) 460ms both;
+}
+.light .hero-underline::after { background: #1d9a98; }
+@keyframes underline-draw {
+  from { transform: scaleX(0); }
+}
+.hero-in {
+  animation: hero-in 700ms var(--vt-ease-viento) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+@keyframes hero-in {
+  from { opacity: 0; transform: translateX(-24px); }
+}
+/* Bajada del hero: es el elemento LCP en mobile y Chrome no cuenta lo que se
+   pinta con opacity 0, así que entra solo con el desplazamiento y sin espera. */
+.hero-in-lcp {
+  animation: hero-in-lcp 700ms var(--vt-ease-viento) both;
+}
+@keyframes hero-in-lcp {
+  from { transform: translateX(-24px); }
+}
+
+/* ── Microinteracciones ────────────────────────────────────────────────────── */
+/* Tarjeta que se levanta con la sombra dura al hover y baja como tecla al presionar. */
+.card-lift {
+  transition: transform var(--vt-dur-fast) var(--vt-ease-viento), box-shadow var(--vt-dur-fast) var(--vt-ease-viento);
+}
+@media (hover: hover) {
+  .card-lift:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 12px 12px 0 0 rgb(var(--vt-shadow));
+  }
+}
+.card-lift:active {
+  transform: translate(4px, 4px);
+  box-shadow: var(--shadow-hard-pressed);
+}
+
+/* CTA magnético: usa la propiedad translate para no pisar el hover/active de .btn. */
+.btn[data-magnetic] {
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition-property: transform, box-shadow, background-color, color, translate;
+  transition-duration: var(--vt-dur-instant), var(--vt-dur-instant), var(--vt-dur-instant), var(--vt-dur-instant), var(--vt-dur-base);
+}
+
+/* ── Parallax ligado al scroll (mejora progresiva) ─────────────────────────── */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax-rise {
+      animation: parallax-rise linear both;
+      animation-timeline: view();
+      animation-range: exit;
+    }
+    .parallax-img {
+      animation: parallax-img linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+@keyframes parallax-rise {
+  to { translate: 0 -56px; }
+}
+@keyframes parallax-img {
+  from { transform: scale(1.08) translateY(-3%); }
+  to { transform: scale(1.08) translateY(3%); }
+}

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-03T23:39:04.713Z",
+  "title": "Design System: Mate Code",
+  "extensions": {
+    "colorMeta": {
+      "paper-ink": {
+        "role": "primary",
+        "displayName": "Tinta navy"
+      },
+      "yerba-text": {
+        "role": "secondary",
+        "displayName": "Verde yerba"
+      },
+      "cyan": {
+        "role": "secondary",
+        "displayName": "Celeste"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel frío"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Archivo Black",
+        "purpose": "Nombre o titular principal."
+      },
+      "body": {
+        "displayName": "Archivo",
+        "purpose": "Lectura y controles."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "motion-ease",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Entrada y cambio de imagen; omitir con movimiento reducido."
+      },
+      {
+        "name": "selection-transition",
+        "value": "180ms ease",
+        "purpose": "Color y superficie de selección."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "mobile-navigation",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción primaria en papel, con respuesta celeste.",
+      "html": "<button class=\"ds-primary\">Contame qué necesitás</button>",
+      "css": ".ds-primary{font-family:var(--font-body),Archivo,sans-serif;font-size:.9rem;font-weight:600;background:var(--paper-ink);color:var(--paper);border:2px solid var(--paper-ink);border-radius:5px;padding:1rem 1.35rem;min-height:3.25rem;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}.ds-primary:hover{background:var(--cyan);border-color:var(--cyan);color:var(--cyan-on);transform:translateY(-2px)}.ds-primary:focus-visible{outline:3px solid #226a81;outline-offset:3px}.ds-primary:active{transform:translateY(1px)}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none;transform:none}}"
+    },
+    {
+      "name": "WhatsApp Button",
+      "kind": "button",
+      "refersTo": "button-whatsapp",
+      "description": "Acción de contacto sobre papel claro en ambos temas.",
+      "html": "<button class=\"ds-whatsapp\">Sigamos por WhatsApp <span aria-hidden=\"true\">↗</span></button>",
+      "css": ".ds-whatsapp{display:flex;justify-content:space-between;gap:1.5rem;font-family:var(--font-body),Archivo,sans-serif;font-size:.9rem;font-weight:600;background:#75c4de;color:#112e40;border:2px solid #75c4de;border-radius:5px;padding:1rem 1.35rem;min-height:3.25rem;cursor:pointer;transition:background .2s ease,color .2s ease}.ds-whatsapp:hover{background:#153344;color:#eff1e8;border-color:#153344}.ds-whatsapp:focus-visible{outline:3px solid #226a81;outline-offset:3px}.ds-whatsapp:active{transform:translateY(1px)}@media(prefers-reduced-motion:reduce){.ds-whatsapp{transition:none}}"
+    },
+    {
+      "name": "Contact Field",
+      "kind": "input",
+      "refersTo": "contact-field",
+      "description": "Descripción opcional, conservada al cambiar la intención.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-description\">Sobre tu proyecto (opcional)</label><textarea id=\"ds-description\" rows=\"3\" placeholder=\"Qué querés resolver…\"></textarea></div>",
+      "css": ".ds-field{padding:1.5rem;background:#eff1e8;color:#153344;font-family:var(--font-body),Archivo,sans-serif;border-radius:6px}.ds-field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:.65rem}.ds-field textarea{display:block;width:100%;min-height:6.5rem;padding:.9rem;border:1px solid #7b8b8e;border-radius:4px;background:transparent;color:#153344;font-family:inherit;font-size:1rem;line-height:1.6;resize:vertical}.ds-field textarea:hover{border-color:#153344}.ds-field textarea:focus-visible{outline:3px solid #226a81;outline-offset:3px}"
+    },
+    {
+      "name": "Project Selection",
+      "kind": "custom",
+      "refersTo": "project-selection",
+      "description": "Expediente seleccionado, señalado por superficie y línea de estado.",
+      "html": "<button class=\"ds-selection\" aria-pressed=\"true\"><span class=\"ds-number\">01</span><span><strong>Beta Stroller</strong><small>Proyecto de cliente · Tienda y reservas</small></span></button>",
+      "css": ".ds-selection{display:flex;align-items:center;gap:1rem;min-height:4.5rem;padding:.75rem 1.25rem;border:0;background:var(--paper-2);color:var(--paper-ink);box-shadow:inset 0 -2px var(--yerba-text);font-family:var(--font-body),Archivo,sans-serif;cursor:pointer;text-align:left;transition:background .18s ease,color .18s ease}.ds-selection strong{display:block;font-size:1rem;font-weight:600}.ds-selection small{display:block;margin-top:.15rem;color:var(--paper-ink-soft);font-size:.75rem}.ds-number{font-size:.8rem;color:var(--yerba-text)}.ds-selection:hover{background:var(--paper-2)}.ds-selection:focus-visible{outline:3px solid #226a81;outline-offset:3px}.ds-selection:active{box-shadow:inset 0 -3px var(--yerba-text)}@media(prefers-reduced-motion:reduce){.ds-selection{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Portfolio editorial de un estudio independiente",
+    "overview": "Mate Code combina la presencia de Bruno Martinez con evidencia concreta de su trabajo. La identidad conserva el carácter impreso rioplatense: papel frío, tinta navy, verde yerba, la familia Archivo y el logo real. El contenido habla en español rioplatense, con confianza y cercanía.\n\nLa composición usa peso tipográfico, espacio y reglas finas para organizar la lectura. Las capturas muestran interfaces reales y conservan su orientación recta. El carácter viene del trabajo y de su autor; los adornos no reemplazan esa evidencia. La composición específica de la landing vive en `.impeccable/surface-brief.md`.",
+    "keyCharacteristics": [
+      "Papel frío y tinta navy con acentos yerba y celeste.",
+      "Archivo Black para titulares; Archivo para lectura y controles.",
+      "Capturas reales, rectas y explorables a pedido.",
+      "Reglas finas, superficies planas y esquinas discretas.",
+      "Una persona identificable, con una voz en primera persona."
+    ],
+    "rules": [
+      {
+        "name": "The Legible Label Rule",
+        "body": "Las etiquetas deben describir una selección, una prueba o una acción real. No agregar kickers decorativos ni convertir cada encabezado en una secuencia de etiqueta, título y eslogan.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do conservar el logo real, Archivo y la relación papel/navy/yerba.",
+      "Do usar capturas reales y orientar la lectura con reglas y jerarquía tipográfica.",
+      "Do mostrar estados de selección y foco, y mantener controles utilizables desde celular.",
+      "Do distinguir negocios ficticios, proyectos propios y trabajo de cliente.",
+      "Do usar variables semánticas para componentes que cambian de tema."
+    ],
+    "donts": [
+      "Don't dibujar un mate sustituto del logo ni agregar sellos decorativos.",
+      "Don't inclinar capturas, añadir kickers decorativos o usar movimiento automático para dar carácter.",
+      "Don't reintroducir pills, sombra de imprenta o paneles de tinta alterna como obligación global.",
+      "Don't extender los estilos de la landing al contenido de los negocios ficticios.",
+      "Don't inventar testimonios, métricas verificadas o un equipo detrás de Bruno."
+    ]
+  }
+}

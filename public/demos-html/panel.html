@@ -1,0 +1,3214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tolva · Demo de Ventisca</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+.demo-toast{position:fixed;left:50%;bottom:24px;z-index:1000;transform:translate(-50%,12px);max-width:92vw;width:max-content;box-sizing:border-box;padding:12px 16px;border-radius:10px;background:#111827;border:1px solid #1E293B;color:#fff;font:500 14px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 10px 15px -3px rgba(0,0,0,.25);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
+.demo-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+@media (max-width:820px){.demo-toast{bottom:calc(72px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.demo-toast{transition:none}}
+</style>
+</head>
+<body style="margin:0">
+<div id="root"></div>
+<div id="demo-toast" class="demo-toast" role="status" aria-live="polite"></div>
+<script type="text/x-dc-template" id="dc-tpl">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --canvas: #F9FAFB;
+  --surface: #FFFFFF;
+  --surface-hover: #F3F4F6;
+  --border: #E5E7EB;
+  --border-subtle: #F3F4F6;
+  --border-focus: #2563EB;
+  --text-main: #111827;
+  --text-muted: #6B7280;
+  --text-subtle: #9CA3AF;
+  
+  --sidebar-bg: #0F172A;
+  --sidebar-border: #1E293B;
+  --sidebar-text: #E2E8F0;
+  --sidebar-muted: #94A3B8;
+  --sidebar-hover: #1E293B;
+  --sidebar-active: #2563EB;
+  
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --primary-subtle: #EFF6FF;
+  
+  --amber: #D97706;
+  --amber-subtle: #FEF3C7;
+  --amber-border: #FDE68A;
+  
+  --emerald: #059669;
+  --emerald-subtle: #ECFDF5;
+  --emerald-border: #A7F3D0;
+  
+  --rose: #DC2626;
+  --rose-subtle: #FEF2F2;
+  --rose-border: #FECACA;
+  
+  --teal: #0D9488;
+  --teal-subtle: #F0FDFA;
+  --teal-border: #99F6E4;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--canvas);
+  color:var(--text-main);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:13px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+.ic{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:14px;height:14px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12px;letter-spacing:-0.01em}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.mute{color:var(--text-muted)}
+.sm{font-size:12px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grow{flex:1 1 auto}
+.sp{justify-content:space-between}
+
+/* App Shell */
+.app{display:flex;min-height:100vh;background:var(--canvas)}
+.side{
+  flex:0 0 250px;
+  background:var(--sidebar-bg);
+  color:var(--sidebar-text);
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  padding:20px 14px 18px;
+  border-right:1px solid var(--sidebar-border);
+}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 8px;color:#fff}
+.brand-icon{
+  width:38px;
+  height:38px;
+  border-radius:9px;
+  background:linear-gradient(145deg,#1E293B 0%,#0F172A 100%);
+  border:1px solid rgba(56,189,248,0.35);
+  box-shadow:0 2px 8px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.1);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.brand b{font-size:15px;font-weight:700;display:block;line-height:1.15;color:#fff;letter-spacing:-0.015em}
+.brand span{font-size:11px;color:var(--sidebar-muted);display:block;margin-top:2px;letter-spacing:0.02em}
+.nav{display:flex;flex-direction:column;gap:2px}
+.navgrp{
+  font-size:11px;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  font-weight:600;
+  color:var(--sidebar-muted);
+  padding:14px 10px 4px;
+}
+.nav-i{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  text-align:left;
+  border-radius:6px;
+  padding:8px 10px;
+  color:var(--sidebar-text);
+  font-weight:500;
+  font-size:13px;
+  min-height:36px;
+  transition:background 0.12s ease, color 0.12s ease;
+}
+.nav-i:hover{background:var(--sidebar-hover);color:#fff}
+.nav-i.on{
+  background:var(--sidebar-active);
+  color:#fff;
+  font-weight:600;
+}
+.nav-i span{flex:1}
+.badge{
+  background:rgba(255,255,255,0.18);
+  color:#fff;
+  border-radius:10px;
+  font-size:11px;
+  font-weight:600;
+  padding:1px 6px;
+  min-width:18px;
+  text-align:center;
+}
+.sidefoot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:0 4px}
+.sample{
+  font-size:11.5px;
+  color:var(--sidebar-muted);
+  border:1px solid var(--sidebar-border);
+  border-radius:8px;
+  padding:8px 10px;
+  background:rgba(0,0,0,0.25);
+  line-height:1.4;
+}
+.who{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-radius:8px;
+  padding:8px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--sidebar-border);
+}
+.who b{color:#fff;display:block;font-size:12.5px;font-weight:600}
+.who small{color:var(--sidebar-muted);font-size:11px}
+.av{
+  width:30px;
+  height:30px;
+  border-radius:6px;
+  background:#334155;
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-weight:600;
+  font-size:12px;
+  flex:0 0 auto;
+}
+
+/* Header & Main */
+.credit{padding:0 28px 24px;font-size:13px;opacity:.8;color:var(--text-muted)}
+.credit a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.credit a:hover{color:var(--text-main)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:14px 28px;
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+  min-height:64px;
+}
+.top-t{flex:0 1 auto;min-width:0}
+.top-t h1{font-weight:600;font-size:18px;color:var(--text-main);letter-spacing:-0.015em}
+.top-t p{color:var(--text-muted);font-size:12px;margin-top:1px;white-space:nowrap}
+.top-r{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.page{padding:24px 28px 80px;display:flex;flex-direction:column;gap:20px}
+.dens-c .page{padding:16px 20px 60px;gap:14px}
+.dens-c .card{padding:14px}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:34px;
+  padding:0 12px;
+  border-radius:6px;
+  border:1px solid transparent;
+  font-weight:500;
+  font-size:12.5px;
+  white-space:nowrap;
+  text-decoration:none;
+  transition:all 0.12s ease;
+}
+.btn.sm{min-height:28px;padding:0 8px;font-size:11.5px}
+.btn-p{background:var(--primary);color:#fff}
+.btn-p:hover{background:var(--primary-hover)}
+.btn-y{background:var(--text-main);color:#fff}
+.btn-y:hover{background:#000}
+.btn-s{background:var(--surface);border-color:var(--border);color:var(--text-main)}
+.btn-s:hover{background:var(--surface-hover);border-color:#D1D5DB}
+.btn-d{background:var(--surface);border-color:var(--rose-border);color:var(--rose)}
+.btn-d:hover{background:var(--rose-subtle)}
+.btn-g{background:none;color:var(--text-muted)}
+.btn-g:hover{background:var(--surface-hover);color:var(--text-main)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.iconbtn{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border-radius:6px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text-muted);
+  transition:all 0.12s ease;
+}
+.iconbtn.sm{width:28px;height:28px}
+.iconbtn:hover{background:var(--surface-hover);color:var(--text-main);border-color:#D1D5DB}
+
+.find{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  height:36px;
+  width:220px;
+  max-width:100%;
+  padding:0 10px;
+  border-radius:6px;
+  border:1px solid var(--border);
+  background:var(--canvas);
+  color:var(--text-muted);
+  font-size:12.5px;
+  cursor:pointer;
+  transition:all 0.12s ease;
+  white-space:nowrap;
+  flex:0 0 auto;
+}
+.find:hover{border-color:#CBD5E1;background:var(--surface);color:var(--text-main)}
+.find .ic{flex:0 0 auto;color:var(--text-subtle);transition:color 0.12s ease}
+.find:hover .ic{color:var(--text-muted)}
+.find span{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit}
+.kbd-hint{flex:0 0 auto;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;border:1px solid var(--border);background:var(--surface);color:var(--text-subtle);padding:2px 6px;border-radius:4px;line-height:1.2}
+
+/* Cards & Surfaces */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:18px;
+}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.card-h h3{font-size:14px;font-weight:600;color:var(--text-main)}
+
+/* Status Chips - Quiet, dignified dot + label */
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  border-radius:5px;
+  padding:2px 7px;
+  font-size:11.5px;
+  font-weight:500;
+  white-space:nowrap;
+  background:var(--surface-hover);
+  color:var(--text-muted);
+  border:1px solid var(--border);
+}
+.chip::before{
+  content:'';
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:currentColor;
+  opacity:0.75;
+}
+.chip.ok{background:var(--emerald-subtle);border-color:var(--emerald-border);color:var(--emerald)}
+.chip.warn{background:var(--amber-subtle);border-color:var(--amber-border);color:var(--amber)}
+.chip.bad{background:var(--rose-subtle);border-color:var(--rose-border);color:var(--rose)}
+.chip.info{background:var(--primary-subtle);border-color:#BFDBFE;color:var(--primary)}
+.chip.lag{background:var(--teal-subtle);border-color:var(--teal-border);color:var(--teal)}
+.chip.acc{background:var(--primary-subtle);border-color:#BFDBFE;color:var(--primary)}
+
+/* Segmented tabs */
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:#F3F4F6;border-radius:6px;padding:2px}
+.seg button{
+  border:0;
+  background:none;
+  border-radius:5px;
+  padding:0 10px;
+  min-height:26px;
+  font-weight:500;
+  font-size:12px;
+  color:var(--text-muted);
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  transition:all 0.1s ease;
+}
+.seg button:hover{color:var(--text-main)}
+.seg button.on{
+  background:var(--surface);
+  color:var(--text-main);
+  font-weight:600;
+  box-shadow:0 1px 2px rgba(0,0,0,0.06);
+}
+.seg em{font-style:normal;font-size:11px;background:#E5E7EB;border-radius:4px;padding:0 4px;color:var(--text-main)}
+.seg button.on em{background:var(--primary-subtle);color:var(--primary)}
+
+/* Form controls */
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld>span{font-size:12px;font-weight:500;color:var(--text-main)}
+.fld input,.fld select,.fld textarea,.inp{
+  width:100%;
+  min-height:34px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:6px;
+  padding:0 10px;
+  color:var(--text-main);
+  font-size:13px;
+  transition:border-color 0.12s ease;
+}
+.fld textarea{padding:8px 10px;min-height:80px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus,.inp:focus{
+  border-color:var(--primary);
+  outline:2px solid var(--primary-subtle);
+}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.srch{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:34px;
+  padding:0 10px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:6px;
+  flex:1 1 220px;
+  max-width:360px;
+}
+.srch input{border:0;background:none;outline:0;width:100%;min-height:32px;font-size:12.5px}
+.srch:focus-within{border-color:var(--primary)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sel{min-height:34px;border:1px solid var(--border);background:var(--surface);border-radius:6px;padding:0 10px;font-size:12.5px}
+.chk{display:flex;align-items:center;gap:8px;min-height:32px;font-weight:500}
+.chk input{width:15px;height:15px;accent-color:var(--primary)}
+
+.sw{
+  position:relative;
+  width:36px;
+  height:20px;
+  border-radius:99px;
+  border:0;
+  background:#D1D5DB;
+  padding:0;
+  flex:0 0 auto;
+  cursor:pointer;
+  transition:background 0.12s ease;
+}
+.sw::after{
+  content:'';
+  position:absolute;
+  top:2px;
+  left:2px;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:#fff;
+  transition:left 0.12s ease;
+}
+.sw.on{background:var(--emerald)}
+.sw.on::after{left:18px}
+.bar{height:5px;border-radius:3px;background:#E5E7EB;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--primary);border-radius:3px}
+.bar.full i{background:var(--rose)}
+.bar.near i{background:var(--amber)}
+.bar.paid i{background:var(--emerald)}
+
+/* Tables */
+.tscroll{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.thead,.trow{display:grid;align-items:center;gap:12px;padding:9px 14px;min-width:var(--minw,900px)}
+.thead{
+  background:#F9FAFB;
+  border-bottom:1px solid var(--border);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  color:var(--text-muted);
+}
+.trow{border-bottom:1px solid var(--border-subtle);min-height:48px;font-size:13px}
+.trow:last-child{border-bottom:0}
+.trow.click{cursor:pointer;transition:background 0.1s ease}
+.trow.click:hover{background:#F9FAFB}
+.trow.on{background:var(--primary-subtle)}
+.trow b{font-weight:600}
+.trow .sub{display:block;color:var(--text-muted);font-size:11.5px;font-weight:400}
+.codebtn{background:none;border:0;padding:0;text-align:left;color:var(--text-main);font-weight:600;font-family:ui-monospace,monospace;font-size:12px}
+
+.g-ord{grid-template-columns:30px 95px minmax(140px,1.1fr) minmax(180px,1.5fr) 100px 90px 120px;--minw:940px}
+.g-prod{grid-template-columns:38px minmax(200px,1.6fr) 110px 90px 80px 140px 50px;--minw:840px}
+.g-inv{grid-template-columns:38px minmax(180px,1.5fr) 80px 70px 100px 140px;--minw:720px}
+.g-po{grid-template-columns:85px minmax(140px,1.2fr) minmax(130px,1fr) 100px 100px 100px 180px;--minw:880px}
+.g-cli{grid-template-columns:36px minmax(180px,1.4fr) 100px 120px 70px 100px;--minw:680px}
+.g-cup{grid-template-columns:minmax(120px,1fr) 90px 140px 110px 60px 40px;--minw:660px}
+.g-usr{grid-template-columns:minmax(190px,1.4fr) 160px 110px 120px 180px;--minw:840px}
+.g-mx{grid-template-columns:minmax(180px,1.4fr) repeat(4,minmax(90px,1fr));--minw:600px}
+.g-zone{grid-template-columns:minmax(160px,1.4fr) 120px 140px 60px;--minw:540px}
+
+.empty{padding:30px 20px;text-align:center;color:var(--text-muted)}
+.empty b{display:block;color:var(--text-main);font-size:15px;margin-bottom:3px;font-weight:600}
+.bulk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--text-main);color:#fff;border-radius:6px;padding:8px 12px}
+.bulk .btn-g{color:#fff}
+.bulk .btn-g:hover{background:rgba(255,255,255,0.1)}
+
+/* KPIs - Clean, quiet, executive */
+.hello{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  text-align:left;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:14px 16px;
+  transition:border-color 0.12s ease;
+}
+.kpi:hover{border-color:#CBD5E1}
+.kpi-l{font-size:11.5px;font-weight:500;color:var(--text-muted)}
+.kpi-v{font-size:24px;font-weight:700;letter-spacing:-0.02em;color:var(--text-main);line-height:1.2;margin:2px 0}
+.kpi-n{color:var(--text-muted);font-size:11.5px}
+.kpi.hot .kpi-v{color:var(--primary)}
+
+/* Clean Telemetry Chart (Minimalist & Smooth, 0% Noise) */
+.chart-card{
+  padding:18px;
+}
+.chart-header-metrics{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+.chart-val-group{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+}
+.chart-main-val{
+  font-size:28px;
+  font-weight:700;
+  letter-spacing:-0.025em;
+  color:var(--text-main);
+  line-height:1;
+}
+.chart-trend{
+  font-size:11.5px;
+  font-weight:600;
+  padding:2px 6px;
+  border-radius:4px;
+}
+.chart-trend.ok{background:var(--emerald-subtle);color:var(--emerald)}
+.chart-meta-sub{
+  font-size:12px;
+  color:var(--text-muted);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.chart-canvas-box{
+  position:relative;
+  width:100%;
+  height:180px;
+  background:#FFFFFF;
+  border:1px solid var(--border-subtle);
+  border-radius:6px;
+  overflow:visible;
+  cursor:crosshair;
+}
+.chart-canvas{
+  width:100%;
+  height:100%;
+  display:block;
+  border-radius:5px;
+}
+.chart-tooltip{
+  position:absolute;
+  pointer-events:none;
+  z-index:30;
+  background:#0F172A;
+  color:#FFFFFF;
+  border-radius:6px;
+  padding:8px 12px;
+  font-size:12px;
+  box-shadow:0 10px 25px -5px rgba(0,0,0,0.25), 0 8px 10px -6px rgba(0,0,0,0.2);
+  white-space:nowrap;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  border:1px solid rgba(255,255,255,0.12);
+}
+.chart-tooltip b{font-size:11.5px;font-weight:500;color:#94A3B8;letter-spacing:0.01em}
+.chart-tooltip .t-val{font-size:14px;color:#FFFFFF;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.chart-tooltip .t-sub{color:#CBD5E1;font-size:11px}
+.chart-labels-row{
+  display:flex;
+  justify-content:space-between;
+  padding:6px 4px 0;
+  font-size:11px;
+  color:var(--text-muted);
+}
+.chart-label-item.on{color:var(--primary);font-weight:600}
+
+/* Columns */
+.cols{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.col-main{flex:2 1 500px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.col-side{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:18px}
+
+/* Attention Task List - Clean row style, no 4px left-border */
+.task-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  background:var(--surface);
+  text-align:left;
+  transition:all 0.1s ease;
+}
+.task-row:hover{background:var(--surface-hover);border-color:#CBD5E1}
+.task-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.task-dot.warn{background:var(--amber)}
+.task-dot.bad{background:var(--rose)}
+.task-dot.lag{background:var(--teal)}
+.task-dot.info{background:var(--primary)}
+.task-text{flex:1;min-width:0}
+.task-text b{display:block;font-size:12.5px;font-weight:600;color:var(--text-main)}
+.task-text span{color:var(--text-muted);font-size:11.5px}
+
+/* Feed */
+.feed{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.feed li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--border-subtle);font-size:12px}
+.feed li:first-child{border-top:0}
+.feed time{flex:0 0 65px;color:var(--text-muted);font-size:11px}
+
+/* Product list items */
+.thumb{
+  width:32px;
+  height:32px;
+  border-radius:6px;
+  background:#F3F4F6;
+  border:1px solid var(--border);
+  color:var(--text-main);
+  display:grid;
+  place-items:center;
+  font-weight:600;
+  font-size:11px;
+  overflow:hidden;
+  position:relative;
+  flex:0 0 auto;
+}
+.thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.thumb.lg{width:100%;height:80px;border-radius:6px 6px 0 0;font-size:22px}
+
+/* Product Media / Photo Uploader */
+.prod-media-sec{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  background:var(--canvas);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:14px;
+  margin:4px 0 6px;
+}
+.media-sec-h{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.media-sec-h b{font-size:13px;font-weight:600;color:var(--text-main)}
+.cover-uploader{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.cover-label{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:12px;
+  font-weight:500;
+  color:var(--text-main);
+}
+.cover-dropzone{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border:1.5px dashed var(--border);
+  background:var(--surface);
+  border-radius:8px;
+  padding:20px 14px;
+  cursor:pointer;
+  text-align:center;
+  transition:all 0.15s ease;
+}
+.cover-dropzone:hover{
+  border-color:var(--primary);
+  background:var(--primary-subtle);
+}
+.cover-dropzone .drop-icon{
+  width:36px;
+  height:36px;
+  border-radius:8px;
+  background:var(--canvas);
+  color:var(--primary);
+  display:grid;
+  place-items:center;
+}
+.cover-dropzone b{font-size:12.5px;color:var(--text-main)}
+.cover-dropzone span{font-size:11px;color:var(--text-muted)}
+
+.cover-preview{
+  position:relative;
+  width:100%;
+  height:160px;
+  border-radius:8px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:#0F172A;
+}
+.cover-preview img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.cover-actions{
+  position:absolute;
+  bottom:8px;
+  right:8px;
+  display:flex;
+  gap:6px;
+  background:rgba(15,23,42,0.8);
+  backdrop-filter:blur(4px);
+  padding:4px;
+  border-radius:6px;
+}
+.cover-badge{
+  position:absolute;
+  top:8px;
+  left:8px;
+  background:rgba(15,23,42,0.85);
+  backdrop-filter:blur(4px);
+  color:#FFFFFF;
+  font-size:10.5px;
+  font-weight:600;
+  padding:2px 8px;
+  border-radius:4px;
+  letter-spacing:0.02em;
+}
+
+.gallery-sec{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  border-top:1px solid var(--border-subtle);
+  padding-top:12px;
+}
+.gallery-h{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:12px;
+  font-weight:500;
+  color:var(--text-main);
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.gallery-item{
+  position:relative;
+  aspect-ratio:1;
+  border-radius:6px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--surface);
+}
+.gallery-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.gallery-item .g-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(15,23,42,0.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  opacity:0;
+  transition:opacity 0.12s ease;
+}
+.gallery-item:hover .g-overlay{opacity:1}
+.btn-g-tool{
+  width:26px;
+  height:26px;
+  border-radius:5px;
+  background:#FFFFFF;
+  border:0;
+  color:var(--text-main);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:all 0.1s ease;
+}
+.btn-g-tool:hover{transform:scale(1.1);background:#F8FAFC}
+.btn-g-tool.del:hover{color:var(--rose)}
+.btn-g-tool.cov:hover{color:var(--primary)}
+
+.gallery-add-card{
+  aspect-ratio:1;
+  border:1.5px dashed var(--border);
+  background:var(--surface);
+  border-radius:6px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  cursor:pointer;
+  color:var(--text-muted);
+  font-size:11px;
+  text-align:center;
+  padding:4px;
+  transition:all 0.12s ease;
+}
+.gallery-add-card:hover{
+  border-color:var(--primary);
+  color:var(--primary);
+  background:var(--primary-subtle);
+}
+.tagp{
+  display:inline-block;
+  background:#F3F4F6;
+  color:var(--text-main);
+  font-weight:600;
+  padding:2px 6px;
+  border-radius:4px;
+  font-size:12px;
+}
+.stockc{display:flex;flex-direction:column;gap:4px}
+
+/* POS */
+.pos{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.pos-l{flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.pos-r{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pbtn{
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+  padding:0;
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:6px;
+  overflow:hidden;
+  transition:all 0.12s ease;
+}
+.pbtn:hover{border-color:var(--primary);box-shadow:0 2px 4px rgba(0,0,0,0.04)}
+.pbtn[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none}
+.pbtn .pb{padding:8px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pbtn b{font-weight:600;line-height:1.2;font-size:12.5px}
+.cartl{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--border-subtle)}
+.cartl:first-child{border-top:0}
+.cartl>div:first-child{flex:1;min-width:0}
+.step{display:flex;align-items:center;border:1px solid var(--border);border-radius:5px;background:var(--surface);width:max-content}
+.step button{width:28px;height:28px;font-size:14px;color:var(--text-main);display:grid;place-items:center}
+.step button:hover{background:var(--surface-hover)}
+.step b{min-width:26px;text-align:center;font-size:12px}
+.total{font-size:26px;font-weight:700;letter-spacing:-0.02em;color:var(--text-main)}
+
+/* Split lists */
+.split{display:flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:hidden;min-height:460px}
+.split>.l{flex:1 1 300px;max-width:100%;border-right:1px solid var(--border);min-width:0}
+.split>.r{flex:2 1 400px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px}
+.mrow{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border-bottom:1px solid var(--border-subtle);padding:11px 12px;transition:background 0.1s ease}
+.mrow:hover{background:#F9FAFB}
+.mrow.on{background:var(--primary-subtle)}
+.mrow b{display:block;font-weight:600}
+.mrow.unread b{font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--primary);margin-top:6px;flex:0 0 auto}
+.dot.read{background:transparent;border:1px solid var(--border)}
+.quote{border:1px solid var(--border);background:#F9FAFB;border-radius:6px;padding:12px 14px;white-space:pre-line;font-size:12.5px;line-height:1.6}
+.mx{display:grid;place-items:center}
+.mx input{width:15px;height:15px;accent-color:var(--primary)}
+
+/* Scrim & Drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,0.35);backdrop-filter:blur(2px);z-index:40;border:0;padding:0;cursor:default}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100vw);background:var(--surface);z-index:41;box-shadow:-8px 0 24px rgba(0,0,0,0.12);display:flex;flex-direction:column}
+.dr-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.dr-b{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:16px}
+.dr-f{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-top:1px solid var(--border);background:#F9FAFB}
+
+/* Ticket */
+.ticket{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.ticket .tk-top{padding:14px 16px;display:flex;flex-direction:column;gap:4px;color:#fff;background:var(--sidebar-bg)}
+.ticket .tk-bot{border-top:1px dashed var(--border);padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+.tk-bot small{display:block;color:var(--text-muted);font-size:10.5px;text-transform:uppercase;letter-spacing:0.04em}
+.tk-bot b{font-weight:600}
+.sec-t{font-size:11px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px}
+.tl{list-style:none;margin:0;padding:0 0 0 12px;border-left:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
+.tl li{position:relative}
+.tl li::before{content:'';position:absolute;left:-16px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--primary);border:2px solid var(--surface)}
+.tl time{display:block;color:var(--text-muted);font-size:11px}
+.rl{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--border-subtle)}
+.rl:first-child{border-top:0}
+.rl>div:nth-child(2){flex:1;min-width:0}
+
+/* Modals */
+.modal-w{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:8vh 14px 14px;overflow-y:auto;pointer-events:none}
+.modal{pointer-events:auto;background:var(--surface);border-radius:10px;width:min(640px,100%);box-shadow:0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);border:1px solid var(--border);overflow:hidden}
+.modal.sm{width:min(420px,100%)}
+.modal.pal{width:min(540px,100%)}
+.m-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.m-h h3{font-size:15px;font-weight:600}
+.m-b{display:flex;flex-direction:column;gap:12px;padding:18px}
+.m-f{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--border);background:#F9FAFB}
+.pal-i{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border-radius:6px;padding:8px 10px;min-height:38px}
+.pal-i:hover,.pal-i:focus-visible{background:var(--primary-subtle)}
+.pal-i span:first-child{flex:1;font-size:12.5px;font-weight:500}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:var(--text-main);color:#fff;border-radius:6px;padding:9px 14px;box-shadow:0 10px 15px -3px rgba(0,0,0,0.15);display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500}
+.dirty{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 8px 8px 14px;box-shadow:0 10px 15px -3px rgba(0,0,0,0.1);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.danger{border:1px solid var(--rose-border);background:var(--rose-subtle);border-radius:8px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.hbar{display:flex;align-items:center;gap:10px;margin:7px 0}
+.hbar>span:first-child{flex:0 0 140px;font-size:12px}
+.hbar>.bar{flex:1;height:6px}
+.hbar>span:last-child{flex:0 0 80px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;font-size:12px}
+.setrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border-subtle)}
+.setrow:first-child{border-top:0}
+.setrow>div{flex:1;min-width:0}
+.setrow b{display:block;font-weight:600;font-size:12.5px}
+.hrs{display:grid;grid-template-columns:100px 40px 1fr 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--border-subtle)}
+.hrs:first-child{border-top:0}
+.hrs .inp{min-height:32px}
+.hrs .off{color:var(--text-muted);grid-column:3 / span 2;font-size:12px}
+.supc{display:flex;flex-direction:column;gap:6px;padding:14px}
+.cashr{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-variant-numeric:tabular-nums}
+
+@media (max-width:820px){
+ .app{flex-direction:column}
+ .app>*{min-width:0}
+ .side{flex:0 0 auto;padding:12px;border-right:0;border-bottom:1px solid var(--sidebar-border)}
+ .nav{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}
+ .navgrp{display:none}
+ .nav-i{width:auto;white-space:nowrap}
+ .sidefoot{display:none}
+ .top{padding:12px 16px;flex-wrap:wrap;gap:10px}
+ .top-r{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+ .find{width:100%;order:3}
+ .page{padding:16px 14px 80px}
+ .split>.l{border-right:0;border-bottom:1px solid var(--border)}
+ .m-b{padding:14px}
+ .hrs{grid-template-columns:72px 40px minmax(0,1fr) minmax(0,1fr)}
+ .hrs .inp{min-width:0;width:100%}
+}
+</style>
+</helmet>
+<div class="app {{densCls}}">
+
+<aside class="side">
+ <div class="brand" style="justify-content:space-between;padding:4px 6px 6px;border-bottom:1px solid var(--sidebar-border)">
+  <img src="/images/demos/logo-tolva-light.webp" alt="Tolva · Tostadores de especialidad" width="416" height="150" style="height:44px;width:auto;display:block" />
+  <span style="font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;background:#1E293B;color:#94A3B8;border:1px solid #334155;border-radius:4px;padding:2px 6px;margin:0">ERP v2.4</span>
+ </div>
+ <nav class="nav" aria-label="Secciones del panel">
+  <div class="navgrp">Ventas</div>
+  <button class="{{nav.inicio.cls}}" aria-current="{{nav.inicio.cur}}" onClick="{{nav.inicio.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"></path></svg><span>Inicio</span></button>
+  <button class="{{nav.pedidos.cls}}" aria-current="{{nav.pedidos.cur}}" onClick="{{nav.pedidos.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3H8zM6 5H5v16h14V5h-1M9 12h6M9 16h4"></path></svg><span>Pedidos</span><sc-if value="{{nav.pedidos.hasBadge}}" hint-placeholder-val="{{ false }}"><em class="badge" style="font-style:normal">{{nav.pedidos.badge}}</em></sc-if></button>
+  <button class="{{nav.mostrador.cls}}" aria-current="{{nav.mostrador.cur}}" onClick="{{nav.mostrador.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2 12h10l2-8H7M9 20h.01M17 20h.01"></path></svg><span>Mostrador</span></button>
+  <div class="navgrp">Stock</div>
+  <button class="{{nav.productos.cls}}" aria-current="{{nav.productos.cur}}" onClick="{{nav.productos.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"></path></svg><span>Productos</span></button>
+  <button class="{{nav.inventario.cls}}" aria-current="{{nav.inventario.cur}}" onClick="{{nav.inventario.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg><span>Inventario</span><sc-if value="{{nav.inventario.hasBadge}}" hint-placeholder-val="{{ false }}"><em class="badge" style="font-style:normal">{{nav.inventario.badge}}</em></sc-if></button>
+  <button class="{{nav.compras.cls}}" aria-current="{{nav.compras.cur}}" onClick="{{nav.compras.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7M7 18a1.5 1.5 0 1 0 0-.01M17 18a1.5 1.5 0 1 0 0-.01"></path></svg><span>Compras</span></button>
+  <div class="navgrp">Clientes y web</div>
+  <button class="{{nav.clientes.cls}}" aria-current="{{nav.clientes.cur}}" onClick="{{nav.clientes.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.5M17 14.2c2.3.6 4 2.7 4 5.8"></path></svg><span>Clientes</span></button>
+  <button class="{{nav.mensajes.cls}}" aria-current="{{nav.mensajes.cur}}" onClick="{{nav.mensajes.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"></path></svg><span>Mensajes</span><sc-if value="{{nav.mensajes.hasBadge}}" hint-placeholder-val="{{ false }}"><em class="badge" style="font-style:normal">{{nav.mensajes.badge}}</em></sc-if></button>
+  <button class="{{nav.promos.cls}}" aria-current="{{nav.promos.cur}}" onClick="{{nav.promos.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l10-5v16L4 15zM18 8a5 5 0 0 1 0 8M7 15v5h3"></path></svg><span>Promociones</span></button>
+  <button class="{{nav.contenido.cls}}" aria-current="{{nav.contenido.cur}}" onClick="{{nav.contenido.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h6"></path></svg><span>Contenido web</span></button>
+  <div class="navgrp">Negocio</div>
+  <button class="{{nav.envios.cls}}" aria-current="{{nav.envios.cur}}" onClick="{{nav.envios.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h16v12H3zM3 7l12-3v3M15 13h4"></path></svg><span>Envíos y pagos</span></button>
+  <button class="{{nav.reportes.cls}}" aria-current="{{nav.reportes.cur}}" onClick="{{nav.reportes.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"></path></svg><span>Reportes</span></button>
+  <button class="{{nav.equipo.cls}}" aria-current="{{nav.equipo.cur}}" onClick="{{nav.equipo.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM9 12l2 2 4-4"></path></svg><span>Equipo y roles</span></button>
+  <button class="{{nav.ajustes.cls}}" aria-current="{{nav.ajustes.cur}}" onClick="{{nav.ajustes.go}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6"></path></svg><span>Ajustes</span></button>
+ </nav>
+ <div class="sidefoot">
+  <div class="sample">Tostaduría Hocquart 1745 sincronizada · Demo interactiva (negocio ficticio).</div>
+  <div class="who">
+   <div class="av">MD</div>
+   <div class="grow"><b>Mauro Díaz</b><small>Administrador · 2FA activo</small></div>
+  </div>
+  <div class="row" style="gap:6px">
+   <button class="btn btn-g sm" style="color:var(--sidebar-muted)" onClick="{{g.siteToast}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path></svg>Ver tienda</button>
+   <button class="btn btn-g sm" style="color:var(--sidebar-muted)" onClick="{{g.logoutToast}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9"></path></svg>Salir</button>
+  </div>
+ </div>
+</aside>
+
+<div class="main">
+ <header class="top">
+  <div class="top-t"><h1>{{title}}</h1><p>{{subtitle}}</p></div>
+  <div class="top-r">
+   <button class="find" onClick="{{pal.open}}" aria-label="Buscar"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"></path></svg><span>Buscar</span><span class="kbd-hint">⌘K</span></button>
+   <button class="iconbtn" aria-label="Notificaciones" onClick="{{g.bellToast}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"></path></svg></button>
+   <button class="btn btn-y" onClick="{{g.toPos}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2 12h10l2-8H7M9 20h.01M17 20h.01"></path></svg>Nueva venta</button>
+  </div>
+ </header>
+
+ <main class="page">
+
+ <sc-if value="{{sec.inicio}}" hint-placeholder-val="{{ true }}">
+  <div class="hello">
+   <div><h2 style="font-size:18px;font-weight:600">{{ink.hello}}</h2><p class="mute">{{ink.today}}</p></div>
+   <button class="btn btn-s" onClick="{{ink.exportAll}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"></path></svg>Exportar balance del día</button>
+  </div>
+  
+  <div class="kpis">
+   <sc-for list="{{ink.kpis}}" as="k" hint-placeholder-count="4">
+    <button class="kpi {{k.cls}}" onClick="{{k.go}}">
+     <span class="kpi-l">{{k.label}}</span>
+     <span class="kpi-v num">{{k.value}}</span>
+     <span class="kpi-n">{{k.note}}</span>
+    </button>
+   </sc-for>
+  </div>
+  
+  <div class="cols">
+   <div class="col-main">
+    
+    <!-- Clean High-Precision Telemetry Chart -->
+    <section class="card chart-card">
+     <div class="card-h">
+      <div>
+       <h3>Ventas netas</h3>
+       <span class="mute sm">{{ink.chartSub}}</span>
+      </div>
+      <div class="seg" role="tablist" aria-label="Rango de ventas">
+       <sc-for list="{{ink.chartRanges}}" as="r" hint-placeholder-count="4">
+        <button class="{{r.cls}}" onClick="{{r.pick}}">{{r.label}}</button>
+       </sc-for>
+      </div>
+     </div>
+
+     <div class="chart-header-metrics">
+      <div class="chart-val-group">
+       <span class="chart-main-val num" id="chart-main-val">{{ink.chartTotal}}</span>
+       <span class="chart-trend {{ink.chartTrendCls}} num" id="chart-trend">{{ink.chartTrend}}</span>
+      </div>
+      <div class="chart-meta-sub" id="chart-meta-sub">
+       <span>Ticket promedio: <b class="num" style="color:var(--text-main)">{{ink.chartAvg}}</b></span>
+       <span class="mute">·</span>
+       <span>{{ink.chartCount}}</span>
+      </div>
+     </div>
+
+     <div class="chart-canvas-box" id="mono-canvas-box">
+      <canvas id="mono-home-canvas" class="chart-canvas"></canvas>
+      <div id="mono-tooltip" class="chart-tooltip" style="display:none"></div>
+     </div>
+
+     <div class="chart-labels-row">
+      <sc-for list="{{ink.chartLabels}}" as="l" hint-placeholder-count="7">
+       <span class="chart-label-item {{l.cls}} num">{{l.text}}</span>
+      </sc-for>
+     </div>
+    </section>
+
+    <section class="card">
+     <div class="card-h"><h3>Productos con mayor facturación</h3><button class="btn btn-g sm" onClick="{{ink.allReports}}">Ver reporte completo</button></div>
+     <sc-for list="{{ink.top}}" as="t" hint-placeholder-count="5">
+      <div class="rl">
+       <div class="thumb"><sc-if value="{{t.hasCover}}" hint-placeholder-val="{{ true }}"><img src="{{t.cover}}" alt="{{t.name}}"></sc-if><sc-if value="{{t.noCover}}" hint-placeholder-val="{{ false }}"><span>{{t.ini}}</span></sc-if></div>
+       <div><b>{{t.name}}</b><div class="mute sm">{{t.units}} unidades · <span class="mono">{{t.sku}}</span></div></div>
+       <span class="num"><b>{{t.rev}}</b></span>
+      </div>
+     </sc-for>
+    </section>
+   </div>
+
+   <div class="col-side">
+    <section class="card">
+     <div class="card-h"><h3>Atención pendiente</h3></div>
+     <div style="display:flex;flex-direction:column;gap:8px">
+      <sc-for list="{{ink.tasks}}" as="t" hint-placeholder-count="3">
+       <button class="task-row" onClick="{{t.go}}">
+        <span class="task-dot {{t.cls}}"></span>
+        <div class="task-text"><b>{{t.text}}</b><span>{{t.sub}}</span></div>
+        <svg class="ic sm" style="color:var(--text-subtle)" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg>
+       </button>
+      </sc-for>
+      <sc-if value="{{ink.noTasks}}" hint-placeholder-val="{{ false }}"><div class="empty"><b>Todo al día</b>No hay tareas pendientes.</div></sc-if>
+     </div>
+    </section>
+
+    <section class="card">
+     <div class="card-h"><h3>Actividad de hoy</h3></div>
+     <ul class="feed">
+      <sc-for list="{{ink.feed}}" as="f" hint-placeholder-count="5"><li><time class="num">{{f.when}}</time><span>{{f.text}}</span></li></sc-for>
+     </ul>
+    </section>
+   </div>
+  </div>
+ </sc-if>
+
+ <sc-if value="{{sec.pedidos}}" hint-placeholder-val="{{ false }}">
+  <div class="row sp">
+   <div class="seg" role="tablist" aria-label="Vista de pedidos">
+    <sc-for list="{{od.tabs}}" as="t" hint-placeholder-count="4"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}} <em>{{t.n}}</em></button></sc-for>
+   </div>
+   <div class="row">
+    <button class="btn btn-s" onClick="{{od.exportCsv}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"></path></svg>Exportar CSV</button>
+    <button class="btn btn-p" onClick="{{g.toPos}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Pedido manual</button>
+   </div>
+  </div>
+  <div class="tools">
+   <label class="srch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"></path></svg><input type="search" placeholder="Buscar por código, cliente o producto…" aria-label="Buscar pedidos" value="{{od.q}}" onChange="{{od.setQ}}"></label>
+   <select class="sel" aria-label="Filtrar por estado" value="{{od.st}}" onChange="{{od.setSt}}">
+    <option value="todos">Todos los estados</option>
+    <option value="unpaid">Sin pagar</option>
+    <option value="paid">Pagado</option>
+    <option value="prep">Preparando</option>
+    <option value="ready">Listo</option>
+    <option value="done">Entregado</option>
+    <option value="cancelled">Cancelado</option>
+   </select>
+   <select class="sel" aria-label="Filtrar por canal" value="{{od.ch}}" onChange="{{od.setCh}}">
+    <option value="todos">Todos los canales</option>
+    <option value="Web">Tienda online</option>
+    <option value="WhatsApp">WhatsApp</option>
+    <option value="Mostrador">Mostrador</option>
+   </select>
+   <sc-if value="{{od.hasFilters}}" hint-placeholder-val="{{ false }}"><button class="btn btn-g sm" onClick="{{od.clear}}">Limpiar filtros</button></sc-if>
+   <span class="mute sm">{{od.count}}</span>
+  </div>
+  <sc-if value="{{od.hasSel}}" hint-placeholder-val="{{ false }}">
+   <div class="bulk" role="region" aria-label="Acciones sobre la selección">
+    <b>{{od.selCount}} seleccionados</b>
+    <span class="grow"></span>
+    <button class="btn btn-g sm" onClick="{{od.bulkPrint}}">Imprimir remitos</button>
+    <button class="btn btn-g sm" onClick="{{od.bulkArchive}}">Archivar</button>
+    <button class="btn btn-g sm" onClick="{{od.clearSel}}">Cancelar selección</button>
+   </div>
+  </sc-if>
+  <div class="tscroll">
+   <div class="thead g-ord">
+    <label class="mx"><input type="checkbox" aria-label="Seleccionar todas las filas" checked="{{od.allChecked}}" onChange="{{od.toggleAll}}"></label>
+    <span>Pedido</span><span>Cliente</span><span>Productos</span><span>Entrega</span><span>Total</span><span>Estado</span>
+   </div>
+   <sc-for list="{{od.rows}}" as="r" hint-placeholder-count="6">
+    <div class="trow click g-ord {{r.cls}}" onClick="{{r.open}}">
+     <div class="mx" onClick="{{r.stop}}"><input type="checkbox" aria-label="Seleccionar {{r.code}}" checked="{{r.checked}}" onChange="{{r.toggle}}"></div>
+     <div><button class="codebtn mono" onClick="{{r.open}}">{{r.code}}</button><span class="sub">{{r.ch}} · {{r.when}}</span></div>
+     <div><b>{{r.client}}</b><span class="sub">{{r.method}}</span></div>
+     <div><b>{{r.first}}</b><span class="sub">{{r.more}}</span></div>
+     <div>{{r.delivery}}</div>
+     <div class="num"><b>{{r.total}}</b></div>
+     <div><span class="chip {{r.stCls}}">{{r.stLabel}}</span></div>
+    </div>
+   </sc-for>
+   <sc-if value="{{od.empty}}" hint-placeholder-val="{{ false }}"><div class="empty"><b>No hay pedidos coincidentes</b>Probá con otros términos de búsqueda.</div></sc-if>
+  </div>
+ </sc-if>
+
+ <sc-if value="{{sec.mostrador}}" hint-placeholder-val="{{ false }}">
+  <div class="pos">
+   <div class="pos-l">
+    <div class="tools">
+     <label class="srch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"></path></svg><input type="search" placeholder="Escribí el producto o código…" aria-label="Buscar producto" value="{{ps.q}}" onChange="{{ps.setQ}}"></label>
+     <div class="seg" role="tablist" aria-label="Categoría">
+      <sc-for list="{{ps.cats}}" as="c" hint-placeholder-count="7"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+     </div>
+    </div>
+    <div class="pgrid">
+     <sc-for list="{{ps.items}}" as="p" hint-placeholder-count="8">
+      <button class="pbtn" disabled="{{p.out}}" onClick="{{p.add}}" aria-label="Agregar {{p.name}}">
+       <div class="thumb lg"><sc-if value="{{p.hasCover}}" hint-placeholder-val="{{ true }}"><img src="{{p.cover}}" alt="{{p.name}}"></sc-if><sc-if value="{{p.noCover}}" hint-placeholder-val="{{ false }}"><span>{{p.ini}}</span></sc-if></div>
+       <div class="pb"><b>{{p.name}}</b><div class="row sp"><span class="tagp num">{{p.price}}</span><span class="chip {{p.stCls}}">{{p.stLabel}}</span></div></div>
+      </button>
+     </sc-for>
+    </div>
+    <sc-if value="{{ps.empty}}" hint-placeholder-val="{{ false }}"><div class="card empty"><b>Sin resultados</b>Probá con otro término.</div></sc-if>
+   </div>
+   <div class="pos-r">
+    <section class="card">
+     <div class="card-h"><h3>Venta actual</h3><sc-if value="{{ps.hasCart}}" hint-placeholder-val="{{ false }}"><button class="btn btn-g sm" onClick="{{ps.empty0}}">Vaciar carrito</button></sc-if></div>
+     <div>
+      <sc-for list="{{ps.cart}}" as="l" hint-placeholder-count="2">
+       <div class="cartl">
+        <div><b>{{l.name}}</b><div class="mute sm num">{{l.unit}} c/u</div></div>
+        <div class="step"><button aria-label="Quitar uno de {{l.name}}" onClick="{{l.minus}}">−</button><b>{{l.qty}}</b><button aria-label="Agregar uno de {{l.name}}" onClick="{{l.plus}}">+</button></div>
+        <b class="num" style="min-width:60px;text-align:right">{{l.sub}}</b>
+       </div>
+      </sc-for>
+      <sc-if value="{{ps.noCart}}" hint-placeholder-val="{{ true }}"><div class="empty" style="padding:20px 0"><b>El carrito está vacío</b>Seleccioná productos para cobrar.</div></sc-if>
+     </div>
+     <div class="row sp" style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px"><span class="mute">{{ps.units}}</span><span class="total num">{{ps.total}}</span></div>
+     <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+      <div class="seg" role="tablist" aria-label="Medio de pago">
+       <sc-for list="{{ps.methods}}" as="m" hint-placeholder-count="4"><button class="{{m.cls}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for>
+      </div>
+      <sc-if value="{{ps.isCash}}" hint-placeholder-val="{{ true }}">
+       <label class="fld"><span>Efectivo recibido</span><input type="number" min="0" placeholder="Ej. 1000" value="{{ps.cash}}" onChange="{{ps.setCash}}"></label>
+       <sc-if value="{{ps.hasChange}}" hint-placeholder-val="{{ false }}"><div class="chip {{ps.changeCls}}" style="align-self:flex-start;font-size:12px;padding:3px 10px">{{ps.change}}</div></sc-if>
+      </sc-if>
+      <label class="fld"><span>Cliente asociado</span><select value="{{ps.client}}" onChange="{{ps.setClient}}"><sc-for list="{{ps.clientOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.v}}</option></sc-for></select></label>
+      <button class="btn btn-p" style="min-height:40px;font-size:14px;font-weight:600" disabled="{{ps.invalid}}" onClick="{{ps.charge}}">Confirmar cobro · {{ps.total}}</button>
+     </div>
+    </section>
+    <section class="card">
+     <div class="card-h"><h3>Caja de hoy</h3><span class="chip lag">{{ps.cajaN}}</span></div>
+     <sc-for list="{{ps.caja}}" as="c" hint-placeholder-count="4"><div class="cashr"><span class="mute">{{c.label}}</span><b class="num">{{c.val}}</b></div></sc-for>
+     <div class="cashr" style="border-top:1px solid var(--border);margin-top:6px;padding-top:6px"><b>Total en caja</b><b class="num">{{ps.cajaTotal}}</b></div>
+     <button class="btn btn-s" style="width:100%;margin-top:8px" onClick="{{ps.closeCash}}">Cerrar caja</button>
+    </section>
+   </div>
+  </div>
+ </sc-if>
+
+ <sc-if value="{{sec.productos}}" hint-placeholder-val="{{ false }}">
+  <div class="tools">
+   <label class="srch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"></path></svg><input type="search" placeholder="Nombre, código o proveedor…" aria-label="Buscar productos" value="{{pk.q}}" onChange="{{pk.setQ}}"></label>
+   <select class="sel" aria-label="Categoría" value="{{pk.cat}}" onChange="{{pk.setCat}}"><option value="todas">Todas las categorías</option><sc-for list="{{pk.catOpts}}" as="o" hint-placeholder-count="6"><option value="{{o.v}}">{{o.v}}</option></sc-for></select>
+   <select class="sel" aria-label="Estado de stock" value="{{pk.stock}}" onChange="{{pk.setStock}}"><option value="todos">Todo el stock</option><option value="bajo">Stock bajo</option><option value="agotado">Agotados</option><option value="oculto">Ocultos en la web</option></select>
+   <span class="grow"></span>
+   <span class="mute sm">{{pk.count}}</span>
+   <button class="btn btn-p" onClick="{{pk.add}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nuevo producto</button>
+  </div>
+  <div class="tscroll">
+   <div class="thead g-prod"><span></span><span>Producto</span><span>Categoría</span><span>Precio</span><span>Margen</span><span>Stock</span><span>Web</span></div>
+   <sc-for list="{{pk.rows}}" as="p" hint-placeholder-count="8">
+    <div class="trow click g-prod" onClick="{{p.open}}">
+     <div class="thumb"><sc-if value="{{p.hasCover}}" hint-placeholder-val="{{ true }}"><img src="{{p.cover}}" alt="{{p.name}}"></sc-if><sc-if value="{{p.noCover}}" hint-placeholder-val="{{ false }}"><span>{{p.ini}}</span></sc-if></div>
+     <div><button class="codebtn" onClick="{{p.open}}"><b>{{p.name}}</b></button><span class="sub mono">{{p.sku}} · {{p.sup}}</span></div>
+     <div><span class="chip">{{p.cat}}</span></div>
+     <div><span class="tagp num">{{p.price}}</span></div>
+     <div class="num">{{p.margin}}</div>
+     <div class="stockc"><div class="row" style="gap:6px"><b class="num">{{p.stock}}</b><span class="chip {{p.stCls}}">{{p.stLabel}}</span></div><div class="bar {{p.barCls}}"><i style="width: {{p.pct}}%"></i></div></div>
+     <div class="mx" onClick="{{p.stop}}"><button class="sw {{p.swCls}}" role="switch" aria-checked="{{p.visible}}" aria-label="{{p.name}} visible en la tienda" onClick="{{p.toggleVisible}}"></button></div>
+    </div>
+   </sc-for>
+   <sc-if value="{{pk.empty}}" hint-placeholder-val="{{ false }}"><div class="empty"><b>Ningún producto coincide</b>Cambiá los filtros para buscar de nuevo.</div></sc-if>
+  </div>
+ </sc-if>
+
+ <sc-if value="{{sec.inventario}}" hint-placeholder-val="{{ false }}">
+  <div class="kpis">
+   <sc-for list="{{iv.kpis}}" as="k" hint-placeholder-count="4"><button class="kpi {{k.cls}}" onClick="{{k.go}}"><span class="kpi-l">{{k.label}}</span><span class="kpi-v num">{{k.value}}</span><span class="kpi-n">{{k.note}}</span></button></sc-for>
+  </div>
+  <div class="cols">
+   <div class="col-main">
+    <div class="seg" role="tablist" aria-label="Filtrar inventario">
+     <sc-for list="{{iv.tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}} <em>{{t.n}}</em></button></sc-for>
+    </div>
+    <div class="tscroll">
+     <div class="thead g-inv"><span></span><span>Producto</span><span>Stock</span><span>Mínimo</span><span>Estado</span><span>Ajuste rápido</span></div>
+     <sc-for list="{{iv.rows}}" as="p" hint-placeholder-count="8">
+      <div class="trow g-inv">
+       <div class="thumb"><sc-if value="{{p.hasCover}}" hint-placeholder-val="{{ true }}"><img src="{{p.cover}}" alt="{{p.name}}"></sc-if><sc-if value="{{p.noCover}}" hint-placeholder-val="{{ false }}"><span>{{p.ini}}</span></sc-if></div>
+       <div><b>{{p.name}}</b><span class="sub mono">{{p.sku}}</span></div>
+       <div class="num"><b>{{p.stock}}</b></div>
+       <div class="num">{{p.min}}</div>
+       <div><span class="chip {{p.stCls}}">{{p.stLabel}}</span></div>
+       <div class="row" style="gap:4px;flex-wrap:nowrap"><button class="iconbtn sm" aria-label="Restar uno a {{p.name}}" onClick="{{p.minus}}">−</button><button class="iconbtn sm" aria-label="Sumar uno a {{p.name}}" onClick="{{p.plus}}">+</button><button class="btn btn-s sm" onClick="{{p.adjust}}">Contar</button></div>
+      </div>
+     </sc-for>
+     <sc-if value="{{iv.empty}}" hint-placeholder-val="{{ false }}"><div class="empty"><b>Todo en orden</b>No hay productos en esta vista.</div></sc-if>
+    </div>
+   </div>
+   <div class="col-side">
+    <section class="card">
+     <div class="card-h"><h3>Movimientos recientes</h3></div>
+     <sc-for list="{{iv.moves}}" as="m" hint-placeholder-count="6">
+      <div class="rl"><span class="chip {{m.cls}} num" style="min-width:40px;justify-content:center">{{m.delta}}</span><div><b>{{m.name}}</b><div class="mute sm">{{m.reason}}</div></div><span class="mute sm num">{{m.when}}</span></div>
+     </sc-for>
+    </section>
+   </div>
+  </div>
+ </sc-if>
+
+ <sc-if value="{{sec.compras}}" hint-placeholder-val="{{ false }}">
+  <div class="seg" role="tablist" aria-label="Compras">
+   <sc-for list="{{cp.tabs}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+  </div>
+  <sc-if value="{{cp.oc}}" hint-placeholder-val="{{ true }}">
+   <sc-if value="{{cp.hasSug}}" hint-placeholder-val="{{ true }}">
+    <section class="card">
+     <div class="card-h"><h3>Sugerencias de reposición automática</h3><span class="mute sm">Productos que alcanzaron su nivel mínimo</span></div>
+     <sc-for list="{{cp.sugs}}" as="s" hint-placeholder-count="2">
+      <div class="setrow"><div><b>{{s.sup}}</b><span class="mute sm">{{s.items}}</span></div><button class="btn btn-y sm" onClick="{{s.create}}">Crear orden · {{s.cost}}</button></div>
+     </sc-for>
+    </section>
+   </sc-if>
+   <div class="tscroll">
+    <div class="thead g-po"><span>Orden</span><span>Proveedor</span><span>Contenido</span><span>Costo</span><span>Entrega</span><span>Estado</span><span>Acciones</span></div>
+    <sc-for list="{{cp.orders}}" as="o" hint-placeholder-count="3">
+     <div class="trow g-po">
+      <b class="mono">{{o.code}}</b><div><b>{{o.sup}}</b></div><div class="sm">{{o.lines}}</div><div class="num">{{o.cost}}</div><div class="sm">{{o.eta}}</div><div><span class="chip {{o.stCls}}">{{o.stLabel}}</span></div>
+      <div class="row" style="gap:5px"><sc-if value="{{o.canSend}}" hint-placeholder-val="{{ false }}"><button class="btn btn-s sm" onClick="{{o.send}}">Enviar</button></sc-if><sc-if value="{{o.canReceive}}" hint-placeholder-val="{{ false }}"><button class="btn btn-p sm" onClick="{{o.receive}}">Recibir</button></sc-if><sc-if value="{{o.canDelete}}" hint-placeholder-val="{{ false }}"><button class="iconbtn sm" aria-label="Eliminar {{o.code}}" onClick="{{o.remove}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></sc-if></div>
+     </div>
+    </sc-for>
+    <sc-if value="{{cp.noOrders}}" hint-placeholder-val="{{ false }}"><div class="empty"><b>Sin órdenes activas</b>Podés generar una desde las sugerencias de compra.</div></sc-if>
+   </div>
+  </sc-if>
+  <sc-if value="{{cp.prov}}" hint-placeholder-val="{{ false }}">
+   <div class="two">
+    <sc-for list="{{cp.suppliers}}" as="p" hint-placeholder-count="4">
+     <article class="card supc">
+      <div class="row sp"><b style="font-size:15px">{{p.name}}</b><span class="chip lag">{{p.lead}}</span></div>
+      <div class="mute sm">{{p.contact}} · {{p.phone}}</div>
+      <div class="row" style="gap:5px"><sc-for list="{{p.cats}}" as="c" hint-placeholder-count="2"><span class="chip">{{c.t}}</span></sc-for></div>
+      <div class="sm">{{p.products}} productos asociados · {{p.low}}</div>
+      <div class="row" style="margin-top:6px"><a class="btn btn-s sm" href="{{p.mailto}}">Escribir correo</a><button class="btn btn-s sm" onClick="{{p.create}}">Orden sugerida</button></div>
+     </article>
+    </sc-for>
+   </div>
+  </sc-if>
+ </sc-if>
+
+ <sc-if value="{{sec.clientes}}" hint-placeholder-val="{{ false }}">
+  <div class="tools">
+   <label class="srch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"></path></svg><input type="search" placeholder="Nombre, correo o ciudad…" aria-label="Buscar clientes" value="{{cl.q}}" onChange="{{cl.setQ}}"></label>
+   <div class="seg" role="tablist" aria-label="Tipo de cliente">
+    <sc-for list="{{cl.types}}" as="t" hint-placeholder-count="4"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+   </div>
+   <span class="grow"></span>
+   <span class="mute sm">{{cl.count}}</span>
+   <button class="btn btn-s" onClick="{{cl.exportCsv}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"></path></svg>Exportar</button>
+  </div>
+  <div class="tscroll">
+   <div class="thead g-cli"><span></span><span>Cliente</span><span>Tipo</span><span>Ciudad</span><span>Pedidos</span><span>Total comprado</span></div>
+   <sc-for list="{{cl.rows}}" as="c" hint-placeholder-count="8">
+    <div class="trow click g-cli" onClick="{{c.open}}">
+     <div class="av" style="background:#475569">{{c.ini}}</div>
+     <div><button class="codebtn" onClick="{{c.open}}"><b>{{c.name}}</b></button><span class="sub">{{c.email}}</span></div>
+     <div><span class="chip {{c.typeCls}}">{{c.type}}</span></div>
+     <div>{{c.city}}</div>
+     <div class="num">{{c.orders}}</div>
+     <div class="num"><b>{{c.spent}}</b></div>
+    </div>
+   </sc-for>
+   <sc-if value="{{cl.empty}}" hint-placeholder-val="{{ false }}"><div class="empty"><b>Sin clientes registrados con ese filtro</b></div></sc-if>
+  </div>
+ </sc-if>
+
+ <sc-if value="{{sec.mensajes}}" hint-placeholder-val="{{ false }}">
+  <div class="seg" role="tablist" aria-label="Filtrar mensajes">
+   <sc-for list="{{iq.tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}} <em>{{t.n}}</em></button></sc-for>
+  </div>
+  <div class="split">
+   <div class="l">
+    <sc-for list="{{iq.list}}" as="m" hint-placeholder-count="5">
+     <button class="mrow {{m.cls}}" onClick="{{m.pick}}">
+      <span class="dot {{m.dot}}"></span>
+      <div class="grow" style="min-width:0"><b>{{m.name}}</b><span class="mute sm" style="display:block">{{m.subject}}</span></div>
+      <div style="text-align:right"><span class="mute sm num">{{m.when}}</span><div><span class="chip {{m.catCls}}">{{m.cat}}</span></div></div>
+     </button>
+    </sc-for>
+    <sc-if value="{{iq.empty}}" hint-placeholder-val="{{ false }}"><div class="empty"><b>No hay mensajes en esta bandeja</b></div></sc-if>
+   </div>
+   <div class="r">
+    <sc-if value="{{iq.has}}" hint-placeholder-val="{{ true }}">
+     <div class="row sp"><div><h2 style="font-size:16px;font-weight:600">{{iq.d.subject}}</h2><p class="mute sm">{{iq.d.name}} · <a href="{{iq.d.mailto}}">{{iq.d.email}}</a> · {{iq.d.when}}</p></div><span class="chip {{iq.d.catCls}}">{{iq.d.cat}}</span></div>
+     <p class="quote">{{iq.d.body}}</p>
+     <div class="row" style="margin-top:auto">
+      <a class="btn btn-p" href="{{iq.d.mailto}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L2 11l7 3 3 7zM9 14l13-11"></path></svg>Responder por correo</a>
+      <button class="btn btn-s" onClick="{{iq.d.toggleRead}}">{{iq.d.readLabel}}</button>
+      <button class="btn btn-g" onClick="{{iq.d.archive}}">{{iq.d.archLabel}}</button>
+     </div>
+    </sc-if>
+    <sc-if value="{{iq.none}}" hint-placeholder-val="{{ false }}"><div class="empty"><b>Seleccioná un mensaje</b></div></sc-if>
+   </div>
+  </div>
+ </sc-if>
+
+ <sc-if value="{{sec.promos}}" hint-placeholder-val="{{ false }}">
+  <div class="cols">
+   <div class="col-main">
+    <div class="tscroll">
+     <div class="thead g-cup"><span>Cupón</span><span>Descuento</span><span>Usos</span><span>Vigencia</span><span>Estado</span><span></span></div>
+     <sc-for list="{{pr.coupons}}" as="c" hint-placeholder-count="4">
+      <div class="trow g-cup">
+       <div><b class="mono">{{c.code}}</b></div><div class="num">{{c.value}}</div>
+       <div><span class="num sm">{{c.uses}}</span><div class="bar" style="margin-top:4px"><i style="width: {{c.pct}}%"></i></div></div>
+       <div class="sm">{{c.until}}</div>
+       <div><button class="sw {{c.swCls}}" role="switch" aria-checked="{{c.active}}" aria-label="Cupón {{c.code}} activo" onClick="{{c.toggle}}"></button></div>
+       <div><button class="iconbtn sm" aria-label="Eliminar cupón {{c.code}}" onClick="{{c.remove}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></div>
+      </div>
+     </sc-for>
+    </div>
+    <section class="card">
+     <div class="card-h"><h3>Reglas de descuento automáticas</h3><span class="mute sm">Aplicables en mostrador y tienda online</span></div>
+     <sc-for list="{{pr.rules}}" as="r" hint-placeholder-count="4">
+      <div class="setrow"><div><b>{{r.label}}</b><span class="mute sm">{{r.desc}}</span></div><button class="sw {{r.swCls}}" role="switch" aria-checked="{{r.on}}" aria-label="{{r.label}}" onClick="{{r.toggle}}"></button></div>
+     </sc-for>
+    </section>
+   </div>
+   <div class="col-side">
+    <section class="card">
+     <div class="card-h"><h3>Nuevo cupón promocional</h3></div>
+     <div style="display:flex;flex-direction:column;gap:10px">
+      <label class="fld"><span>Código</span><input type="text" class="mono" placeholder="PRIMAVERA10" value="{{pr.f.code}}" onChange="{{pr.set.code}}"></label>
+      <div class="fgrid" style="grid-template-columns:1fr 1fr">
+       <label class="fld"><span>Tipo</span><select value="{{pr.f.type}}" onChange="{{pr.set.type}}"><option value="pct">Porcentaje (%)</option><option value="fix">Monto fijo ($)</option></select></label>
+       <label class="fld"><span>Valor</span><input type="number" min="1" value="{{pr.f.value}}" onChange="{{pr.set.value}}"></label>
+       <label class="fld"><span>Límite usos</span><input type="number" min="1" value="{{pr.f.max}}" onChange="{{pr.set.max}}"></label>
+       <label class="fld"><span>Vence</span><input type="date" value="{{pr.f.until}}" onChange="{{pr.set.until}}"></label>
+      </div>
+      <button class="btn btn-p" disabled="{{pr.invalid}}" onClick="{{pr.create}}">Guardar cupón</button>
+     </div>
+    </section>
+   </div>
+  </div>
+ </sc-if>
+
+ <sc-if value="{{sec.contenido}}" hint-placeholder-val="{{ false }}">
+  <div class="seg" role="tablist" aria-label="Contenido de la tienda">
+   <sc-for list="{{ct.tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+  </div>
+  <sc-if value="{{ct.cats}}" hint-placeholder-val="{{ true }}">
+   <section class="card">
+    <div class="card-h"><h3>Categorías visibles en el menú</h3><span class="mute sm">Definí el orden en la tienda web</span></div>
+    <sc-for list="{{ct.catList}}" as="c" hint-placeholder-count="6">
+     <div class="setrow">
+      <div class="thumb" style="flex:0 0 32px"><span>{{c.ini}}</span></div>
+      <div><b>{{c.name}}</b><span class="mute sm">{{c.n}} productos</span></div>
+      <button class="sw {{c.swCls}}" role="switch" aria-checked="{{c.visible}}" aria-label="Mostrar {{c.name}}" onClick="{{c.toggle}}"></button>
+      <button class="iconbtn sm" aria-label="Subir" onClick="{{c.up}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+      <button class="iconbtn sm" aria-label="Bajar" onClick="{{c.down}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+     </div>
+    </sc-for>
+   </section>
+  </sc-if>
+  <sc-if value="{{ct.banners}}" hint-placeholder-val="{{ false }}">
+   <section class="card">
+    <div class="card-h"><h3>Banners destacados de portada</h3><span class="mute sm">{{ct.banNote}}</span></div>
+    <sc-for list="{{ct.banList}}" as="b" hint-placeholder-count="3">
+     <div class="setrow">
+      <div><b>{{b.title}}</b><span class="mute sm">{{b.sub}}</span></div>
+      <button class="sw {{b.swCls}}" role="switch" aria-checked="{{b.visible}}" aria-label="Mostrar {{b.title}}" onClick="{{b.toggle}}"></button>
+      <button class="iconbtn sm" aria-label="Subir" onClick="{{b.up}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+      <button class="iconbtn sm" aria-label="Bajar" onClick="{{b.down}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+     </div>
+    </sc-for>
+   </section>
+  </sc-if>
+  <sc-if value="{{ct.faq}}" hint-placeholder-val="{{ false }}">
+   <section class="card">
+    <div class="card-h"><h3>Preguntas frecuentes</h3><span class="mute sm">{{ct.faqNote}}</span></div>
+    <sc-for list="{{ct.faqs}}" as="f" hint-placeholder-count="4">
+     <div class="setrow">
+      <div><b>{{f.q}}</b><span class="mute sm">{{f.a}}</span></div>
+      <button class="sw {{f.swCls}}" role="switch" aria-checked="{{f.visible}}" aria-label="Mostrar: {{f.q}}" onClick="{{f.toggle}}"></button>
+      <button class="iconbtn sm" aria-label="Subir" onClick="{{f.up}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+      <button class="iconbtn sm" aria-label="Bajar" onClick="{{f.down}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+     </div>
+    </sc-for>
+   </section>
+  </sc-if>
+ </sc-if>
+
+ <sc-if value="{{sec.envios}}" hint-placeholder-val="{{ false }}">
+  <div class="cols">
+   <div class="col-main">
+    <section class="card">
+     <div class="card-h"><h3>Zonas de reparto</h3><span class="mute sm">Costos y umbrales de envío gratuito</span></div>
+     <div class="tscroll" style="border:0">
+      <div class="thead g-zone"><span>Zona</span><span>Costo ($)</span><span>Gratis desde ($)</span><span>Activa</span></div>
+      <sc-for list="{{sh.zones}}" as="z" hint-placeholder-count="3">
+       <div class="trow g-zone"><b>{{z.zone}}</b><input class="inp num" type="number" min="0" aria-label="Costo {{z.zone}}" value="{{z.cost}}" onChange="{{z.setCost}}"><input class="inp num" type="number" min="0" aria-label="Gratis desde {{z.zone}}" value="{{z.free}}" onChange="{{z.setFree}}"><div><button class="sw {{z.swCls}}" role="switch" aria-checked="{{z.active}}" aria-label="Zona {{z.zone}} activa" onClick="{{z.toggle}}"></button></div></div>
+      </sc-for>
+     </div>
+    </section>
+    <section class="card">
+     <div class="card-h"><h3>Medios de pago activos</h3></div>
+     <sc-for list="{{sh.methods}}" as="m" hint-placeholder-count="5">
+      <div class="setrow"><div><b>{{m.label}}</b><span class="mute sm">{{m.desc}}</span></div><button class="sw {{m.swCls}}" role="switch" aria-checked="{{m.on}}" aria-label="{{m.label}}" onClick="{{m.toggle}}"></button></div>
+     </sc-for>
+    </section>
+   </div>
+   <div class="col-side">
+    <section class="card">
+     <div class="card-h"><h3>Retiro en tienda física</h3></div>
+     <div class="setrow"><div><b>Habilitar retiro en local</b><span class="mute sm">Sin costo adicional.</span></div><button class="sw {{sh.pickCls}}" role="switch" aria-checked="{{sh.pick}}" aria-label="Permitir retiro en el local" onClick="{{sh.togglePick}}"></button></div>
+     <label class="fld" style="margin-top:10px"><span>Instrucciones para el cliente</span><textarea value="{{sh.pickMsg}}" onChange="{{sh.setPickMsg}}"></textarea></label>
+    </section>
+    <section class="card">
+     <div class="card-h"><h3>Mapa de cobertura logística</h3><span class="chip ok">Operativo</span></div>
+     <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;position:relative;height:215px;background:#E2E8F0">
+      <svg viewBox="0 0 420 215" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block" role="img" aria-label="Mapa de cobertura logística en Montevideo y área metropolitana">
+       <rect width="420" height="215" fill="#F1EFEA"/>
+       <path d="M0 150 Q120 140 240 165 Q330 182 420 155 L420 215 L0 215 Z" fill="#BAE6FD"/>
+       <path d="M0 150 Q120 140 240 165 Q330 182 420 155" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+       <!-- Zona 2: Canelones y Ciudad de la Costa -->
+       <ellipse cx="235" cy="98" rx="165" ry="72" fill="rgba(245,158,11,0.12)" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 4"/>
+       <!-- Zona 1: Montevideo -->
+       <ellipse cx="195" cy="118" rx="96" ry="44" fill="rgba(37,99,235,0.16)" stroke="#2563EB" stroke-width="2"/>
+       <!-- Arterias principales -->
+       <g stroke="#FFFFFF" stroke-width="4" fill="none">
+        <path d="M40 135 Q180 120 390 95"/>
+        <path d="M185 155 L175 18"/>
+        <path d="M195 148 L325 32"/>
+       </g>
+       <g font-family="Inter,system-ui,sans-serif" font-size="8.5" font-weight="600" fill="#475569">
+        <text x="88" y="42" fill="#B45309">ZONA 2 · CANELONES / COSTA ($ 250)</text>
+        <text x="125" y="102" fill="#1D4ED8">ZONA 1 · MONTEVIDEO 24H ($ 150)</text>
+        <text x="305" y="102">CIUDAD DE LA COSTA</text>
+        <text x="290" y="195" fill="#0369A1" font-weight="700">RÍO DE LA PLATA</text>
+       </g>
+       <!-- Pin Hub DAC Tres Cruces -->
+       <circle cx="208" cy="112" r="5" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/>
+       <text x="217" y="115" font-family="Inter,system-ui,sans-serif" font-size="8" font-weight="700" fill="#0F172A">HUB TRES CRUCES</text>
+       <!-- Pin tostaduría Tolva · Goes -->
+       <circle cx="188" cy="138" r="11" fill="rgba(37,99,235,0.22)"/>
+       <path d="M188 118 C181 118 176 123 176 129 C176 138 188 148 188 148 C188 148 200 138 200 129 C200 123 195 118 188 118 Z" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+       <circle cx="188" cy="129" r="3.5" fill="#FFFFFF"/>
+      </svg>
+      <div style="position:absolute;bottom:8px;left:8px;right:8px;background:rgba(15,23,42,0.9);color:#FFFFFF;padding:7px 10px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;font-size:11px">
+       <span><b>Tostaduría Hocquart 1745</b> · Goes</span>
+       <span style="color:#38BDF8;font-weight:600">3 zonas activas</span>
+      </div>
+     </div>
+    </section>
+   </div>
+  </div>
+ </sc-if>
+
+ <sc-if value="{{sec.reportes}}" hint-placeholder-val="{{ false }}">
+  <div class="row sp">
+   <div class="seg" role="tablist" aria-label="Rango de fechas">
+    <sc-for list="{{rp.ranges}}" as="r" hint-placeholder-count="4"><button class="{{r.cls}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for>
+   </div>
+   <button class="btn btn-s" onClick="{{rp.exportCsv}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"></path></svg>Exportar CSV</button>
+  </div>
+  <div class="kpis">
+   <sc-for list="{{rp.kpis}}" as="k" hint-placeholder-count="4"><div class="kpi"><span class="kpi-l">{{k.label}}</span><span class="kpi-v num">{{k.value}}</span><span class="kpi-n">{{k.note}}</span></div></sc-for>
+  </div>
+  <div class="two">
+   <section class="card"><div class="card-h"><h3>Ventas del período</h3></div>
+    <div style="height:180px;position:relative" id="rp-bars-box">
+      <canvas id="mono-rp-canvas" class="chart-canvas"></canvas>
+    </div>
+   </section>
+   <section class="card"><div class="card-h"><h3>Ventas por categoría</h3></div>
+    <sc-for list="{{rp.cats}}" as="f" hint-placeholder-count="6"><div class="hbar"><span>{{f.label}}</span><div class="bar"><i style="width: {{f.pct}}%"></i></div><span class="num">{{f.val}}</span></div></sc-for>
+   </section>
+   <section class="card"><div class="card-h"><h3>Canal de comercialización</h3></div>
+    <sc-for list="{{rp.chan}}" as="f" hint-placeholder-count="3"><div class="hbar"><span>{{f.label}}</span><div class="bar"><i style="width: {{f.pct}}%"></i></div><span class="num">{{f.val}}</span></div></sc-for>
+   </section>
+   <section class="card"><div class="card-h"><h3>Márgenes por producto</h3><span class="mute sm">Sobre pedidos facturados</span></div>
+    <sc-for list="{{rp.margin}}" as="f" hint-placeholder-count="5"><div class="hbar"><span>{{f.label}}</span><div class="bar paid"><i style="width: {{f.pct}}%"></i></div><span class="num">{{f.val}}</span></div></sc-for>
+   </section>
+  </div>
+ </sc-if>
+
+ <sc-if value="{{sec.equipo}}" hint-placeholder-val="{{ false }}">
+  <div class="tscroll">
+   <div class="thead g-usr"><span>Persona</span><span>Rol de acceso</span><span>2FA</span><span>Último acceso</span><span>Acciones</span></div>
+   <sc-for list="{{eq.users}}" as="u" hint-placeholder-count="4">
+    <div class="trow g-usr">
+     <div class="row" style="flex-wrap:nowrap"><div class="av">{{u.ini}}</div><div><b>{{u.name}}</b><span class="sub">{{u.email}}</span></div></div>
+     <select class="sel" aria-label="Rol de {{u.name}}" value="{{u.role}}" onChange="{{u.setRole}}"><sc-for list="{{eq.roleOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
+     <div><span class="chip {{u.mfaCls}}">{{u.mfa}}</span></div>
+     <div class="sm num">{{u.last}}</div>
+     <div class="row" style="gap:4px"><button class="btn btn-s sm" onClick="{{u.resetMfa}}">Resetear 2FA</button><button class="iconbtn sm" aria-label="Quitar a {{u.name}}" onClick="{{u.remove}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></div>
+    </div>
+   </sc-for>
+  </div>
+  <div class="cols">
+   <section class="card col-main">
+    <div class="card-h"><h3>Matriz de permisos por rol</h3><span class="mute sm">Administrador tiene acceso total por defecto</span></div>
+    <div class="tscroll" style="border:0">
+     <div class="thead g-mx"><span>Módulo</span><sc-for list="{{eq.roles}}" as="r" hint-placeholder-count="4"><span style="text-align:center">{{r.label}}</span></sc-for></div>
+     <sc-for list="{{eq.matrix}}" as="m" hint-placeholder-count="8">
+      <div class="trow g-mx"><span>{{m.label}}</span><sc-for list="{{m.cells}}" as="c" hint-placeholder-count="4"><label class="mx"><input type="checkbox" aria-label="{{c.aria}}" checked="{{c.on}}" disabled="{{c.locked}}" onChange="{{c.toggle}}"></label></sc-for></div>
+     </sc-for>
+    </div>
+   </section>
+   <section class="card col-side">
+    <div class="card-h"><h3>Invitar colaborador</h3></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+     <label class="fld"><span>Nombre completo</span><input type="text" value="{{eq.f.name}}" onChange="{{eq.set.name}}"></label>
+     <label class="fld"><span>Correo electrónico</span><input type="email" placeholder="nombre@tolvacafe.ejemplo" value="{{eq.f.email}}" onChange="{{eq.set.email}}"></label>
+     <label class="fld"><span>Rol asignado</span><select value="{{eq.f.role}}" onChange="{{eq.set.role}}"><sc-for list="{{eq.roleOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></label>
+     <button class="btn btn-p" disabled="{{eq.invalid}}" onClick="{{eq.invite}}">Enviar invitación</button>
+    </div>
+   </section>
+  </div>
+ </sc-if>
+
+ <sc-if value="{{sec.ajustes}}" hint-placeholder-val="{{ false }}">
+  <div class="cols">
+   <div class="col-main">
+    <section class="card">
+     <div class="card-h"><h3>Datos de la empresa</h3></div>
+     <div class="fgrid">
+      <label class="fld"><span>Nombre comercial</span><input type="text" value="{{aj.ag.name}}" onChange="{{aj.set.name}}"></label>
+      <label class="fld"><span>Razón social</span><input type="text" value="{{aj.ag.legal}}" onChange="{{aj.set.legal}}"></label>
+      <label class="fld"><span>RUT</span><input type="text" class="mono" value="{{aj.ag.rut}}" onChange="{{aj.set.rut}}"></label>
+      <label class="fld"><span>Teléfono / WhatsApp</span><input type="text" value="{{aj.ag.phone}}" onChange="{{aj.set.phone}}"></label>
+      <label class="fld"><span>Correo de contacto</span><input type="email" value="{{aj.ag.email}}" onChange="{{aj.set.email}}"></label>
+      <label class="fld"><span>Régimen de IVA</span><select value="{{aj.ag.iva}}" onChange="{{aj.set.iva}}"><option value="22">22% · IVA básico incluido</option><option value="10">10% · Tasa mínima</option><option value="0">Exento</option></select></label>
+      <label class="fld" style="grid-column:1 / -1"><span>Dirección de la tostaduría</span><input type="text" value="{{aj.ag.address}}" onChange="{{aj.set.address}}"></label>
+      <div style="grid-column:1 / -1; border:1px solid var(--border); border-radius:8px; overflow:hidden; position:relative; height:195px; background:#F1EFEA">
+       <svg viewBox="0 0 600 195" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block" role="img" aria-label="Mapa de la tostaduría Tolva en Hocquart 1745 esquina Arenal Grande, Goes, Montevideo">
+        <rect width="600" height="195" fill="#F1EFEA"/>
+        <g fill="#E4E0D6">
+         <rect x="14" y="10" width="140" height="58" rx="3"/><rect x="172" y="10" width="160" height="58" rx="3"/><rect x="350" y="10" width="236" height="58" rx="3"/>
+         <rect x="172" y="104" width="160" height="78" rx="3"/><rect x="350" y="104" width="236" height="78" rx="3"/>
+        </g>
+        <rect x="14" y="104" width="140" height="78" rx="3" fill="#D5E4C8" stroke="#BDD2AC" stroke-width="1"/>
+        <text x="84" y="146" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="700" fill="#466935">ESPACIO LIBRE</text>
+        <g stroke="#FFFFFF" stroke-width="11">
+         <line x1="163" y1="0" x2="163" y2="195"/><line x1="341" y1="0" x2="341" y2="195"/>
+        </g>
+        <line x1="0" y1="86" x2="600" y2="86" stroke="#FDE68A" stroke-width="15"/>
+        <line x1="0" y1="86" x2="600" y2="86" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.5"/>
+        <g font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="700" fill="#475569">
+         <text x="36" y="89" fill="#92400E">HOCQUART</text>
+         <text x="440" y="89" fill="#92400E">HOCQUART</text>
+         <text x="159" y="176" transform="rotate(-90 159 176)">ARENAL GRANDE</text>
+         <text x="337" y="64" transform="rotate(-90 337 64)">DEFENSA</text>
+        </g>
+        <circle cx="190" cy="86" r="16" fill="rgba(37,99,235,0.18)"/>
+        <path d="M190 52 C179 52 171 60 171 70 C171 84 190 98 190 98 C190 98 209 84 209 70 C209 60 201 52 190 52 Z" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"/>
+        <circle cx="190" cy="70" r="5" fill="#FFFFFF"/>
+       </svg>
+       <div style="position:absolute;top:10px;left:10px;background:#FFFFFF;border:1px solid var(--border);border-radius:7px;padding:8px 11px;box-shadow:0 4px 12px rgba(15,23,42,0.1);font-size:11.5px;line-height:1.35">
+        <b style="display:block;color:var(--text-main)">Tolva · Tostaduría y showroom</b>
+        <span style="color:var(--text-muted)">Hocquart 1745 esq. Arenal Grande · 4,9 ★ (212)</span>
+       </div>
+       <div style="position:absolute;bottom:10px;right:10px;display:flex;gap:8px">
+        <a href="https://www.google.com/maps/search/?api=1&query=Hocquart%201745%20esq.%20Arenal%20Grande%2C%20Montevideo%2C%20Uruguay" target="_blank" rel="noopener noreferrer" class="btn btn-s sm" style="background:#FFFFFF">Abrir en Google Maps ↗</a>
+        <a href="https://wa.me/?text=Hola%2C%20quiero%20consultar%20por%20el%20caf%C3%A9%20de%20Tolva." class="btn btn-p sm">WhatsApp comercial</a>
+       </div>
+      </div>
+      <label class="fld" style="grid-column:1 / -1"><span>Pie de página en comprobantes</span><input type="text" value="{{aj.ag.footer}}" onChange="{{aj.set.footer}}"></label>
+     </div>
+    </section>
+    <section class="card">
+     <div class="card-h"><h3>Horarios de atención</h3><button class="btn btn-s sm" onClick="{{aj.copyMon}}">Copiar lunes a días hábiles</button></div>
+     <sc-for list="{{aj.hours}}" as="h" hint-placeholder-count="7">
+      <div class="hrs">
+       <b>{{h.d}}</b>
+       <button class="sw {{h.swCls}}" role="switch" aria-checked="{{h.open}}" aria-label="{{h.d}} abierto" onClick="{{h.toggle}}"></button>
+       <sc-if value="{{h.open}}" hint-placeholder-val="{{ true }}"><input class="inp num" type="time" aria-label="Desde, {{h.d}}" value="{{h.from}}" onChange="{{h.setFrom}}"><input class="inp num" type="time" aria-label="Hasta, {{h.d}}" value="{{h.to}}" onChange="{{h.setTo}}"></sc-if>
+       <sc-if value="{{h.closed}}" hint-placeholder-val="{{ false }}"><span class="off">Cerrado</span></sc-if>
+      </div>
+     </sc-for>
+    </section>
+   </div>
+   <div class="col-side">
+    <section class="card">
+     <div class="card-h"><h3>Notificaciones por correo</h3></div>
+     <sc-for list="{{aj.notifs}}" as="n" hint-placeholder-count="5">
+      <div class="setrow"><div><b>{{n.label}}</b><span class="mute sm">{{n.desc}}</span></div><button class="sw {{n.swCls}}" role="switch" aria-checked="{{n.on}}" aria-label="{{n.label}}" onClick="{{n.toggle}}"></button></div>
+     </sc-for>
+    </section>
+    <section class="card">
+     <div class="card-h"><h3>Conservación y privacidad</h3></div>
+     <label class="fld"><span>Conservar historial de clientes y ventas</span><select value="{{aj.ret}}" onChange="{{aj.setRet}}"><option value="12">12 meses</option><option value="24">24 meses</option><option value="36">36 meses</option></select></label>
+     <div class="danger" style="margin-top:14px"><div style="flex:1 1 180px"><b>Depurar registros antiguos</b><div class="sm">Elimina permanentemente órdenes archivadas cumplidas.</div></div><button class="btn btn-d" onClick="{{aj.purge}}">Depurar ahora</button></div>
+    </section>
+   </div>
+  </div>
+ </sc-if>
+
+ </main>
+ <footer class="credit">Diseño y desarrollo: <a href="/" target="_top" rel="noopener">VentiscaDev ↗</a></footer>
+</div>
+
+<sc-if value="{{g.dirty}}" hint-placeholder-val="{{ false }}">
+ <div class="dirty" role="status"><b>Tenés cambios sin guardar</b><button class="btn btn-g sm" onClick="{{g.discard}}">Descartar</button><button class="btn btn-p sm" onClick="{{g.save}}">Guardar cambios</button></div>
+</sc-if>
+
+<sc-if value="{{g.hasToast}}" hint-placeholder-val="{{ false }}">
+ <div class="toast" role="status" aria-live="polite"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color:#34D399"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span>{{g.toast}}</span></div>
+</sc-if>
+
+<sc-if value="{{dr.order}}" hint-placeholder-val="{{ false }}">
+ <button class="scrim" aria-label="Cerrar panel" onClick="{{dr.close}}"></button>
+ <aside class="drawer" aria-label="Detalle de pedido">
+  <div class="dr-h">
+   <div class="grow"><b class="mono" style="font-size:14px">{{ob.code}}</b> <span class="chip {{ob.stCls}}">{{ob.stLabel}}</span></div>
+   <button class="iconbtn sm" aria-label="Cerrar" onClick="{{dr.close}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <div class="dr-b">
+   <div class="ticket">
+    <div class="tk-top"><span class="sm" style="opacity:.92;display:flex;justify-content:space-between;align-items:center"><img src="/images/demos/logo-tolva-light.webp" alt="Tolva" width="416" height="150" style="height:34px;width:auto;display:block" /><span>{{ob.ch}} · {{ob.when}}</span></span><span style="font-size:18px;font-weight:600;margin-top:2px">{{ob.client}}</span><span class="sm" style="opacity:.85">{{ob.method}} · RUT 21 773541 0012</span></div>
+    <div style="padding:6px 16px">
+     <sc-for list="{{ob.lines}}" as="l" hint-placeholder-count="3">
+      <div class="rl"><div class="thumb" style="width:28px;height:28px;font-size:10px"><span>{{l.ini}}</span></div><div><b>{{l.name}}</b><div class="mute sm num">{{l.qty}} × {{l.price}}</div></div><b class="num">{{l.sub}}</b></div>
+     </sc-for>
+    </div>
+    <div class="tk-bot" style="grid-template-columns:1fr 1fr 1fr">
+     <div><small>Subtotal</small><b class="num">{{ob.sub}}</b></div>
+     <div><small>Envío</small><b class="num">{{ob.ship}}</b></div>
+     <div><small>Total</small><b class="num" style="font-size:16px">{{ob.total}}</b></div>
+    </div>
+   </div>
+   <div>
+    <div class="sec-t">Entrega</div>
+    <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:3px"><b>{{ob.delivery}}</b><span class="mute">{{ob.addr}}</span><a href="{{ob.mailto}}" style="margin-top:2px">{{ob.email}}</a><button class="btn btn-g sm" style="align-self:flex-start;padding-left:0;margin-top:4px" onClick="{{ob.openClient}}">Ver ficha del cliente</button></div>
+   </div>
+   <sc-if value="{{ob.hasNote}}" hint-placeholder-val="{{ false }}"><div><div class="sec-t">Nota del pedido</div><p class="quote">{{ob.note}}</p></div></sc-if>
+   <div>
+    <div class="sec-t">Trazabilidad</div>
+    <ul class="tl"><sc-for list="{{ob.ev}}" as="e" hint-placeholder-count="3"><li><time class="num">{{e.date}}</time>{{e.text}}</li></sc-for></ul>
+   </div>
+  </div>
+  <div class="dr-f">
+   <sc-if value="{{ob.hasNext}}" hint-placeholder-val="{{ false }}"><button class="btn btn-p" onClick="{{ob.next}}">{{ob.nextLabel}}</button></sc-if>
+   <button class="btn btn-s" onClick="{{ob.print}}">Imprimir remito</button>
+   <button class="btn btn-g" onClick="{{ob.archive}}">{{ob.archLabel}}</button>
+   <sc-if value="{{ob.canCancel}}" hint-placeholder-val="{{ false }}"><button class="btn btn-d" onClick="{{ob.cancel}}">Cancelar pedido</button></sc-if>
+  </div>
+ </aside>
+</sc-if>
+
+<sc-if value="{{dr.client}}" hint-placeholder-val="{{ false }}">
+ <button class="scrim" aria-label="Cerrar panel" onClick="{{dr.close}}"></button>
+ <aside class="drawer" aria-label="Ficha de cliente">
+  <div class="dr-h">
+   <div class="av">{{cd.ini}}</div>
+   <div class="grow"><b>{{cd.name}}</b><div class="mute sm">{{cd.type}} · {{cd.city}}</div></div>
+   <button class="iconbtn sm" aria-label="Cerrar" onClick="{{dr.close}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <div class="dr-b">
+   <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <div class="kpi" style="padding:10px 12px"><span class="kpi-l">Pedidos</span><span class="kpi-v num" style="font-size:20px">{{cd.orders}}</span></div>
+    <div class="kpi" style="padding:10px 12px"><span class="kpi-l">Comprado</span><span class="kpi-v num" style="font-size:18px">{{cd.spent}}</span></div>
+    <div class="kpi" style="padding:10px 12px"><span class="kpi-l">Promedio</span><span class="kpi-v num" style="font-size:18px">{{cd.avg}}</span></div>
+   </div>
+   <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:3px"><a href="{{cd.mailto}}">{{cd.email}}</a><span class="mute">{{cd.phone}}</span></div>
+   <label class="fld"><span>Notas comerciales internas</span><textarea value="{{cd.note}}" onChange="{{cd.setNote}}"></textarea></label>
+   <div>
+    <div class="sec-t">Historial de órdenes</div>
+    <div class="card" style="padding:4px 10px">
+     <sc-for list="{{cd.orderList}}" as="b" hint-placeholder-count="2">
+      <button class="trow click" style="min-height:44px;display:flex;justify-content:space-between;width:100%" onClick="{{b.open}}"><div class="grow"><b class="mono sm">{{b.code}}</b> {{b.first}}<div class="mute sm num">{{b.date}} · {{b.total}}</div></div><span class="chip {{b.stCls}}">{{b.stLabel}}</span></button>
+     </sc-for>
+     <sc-if value="{{cd.noOrders}}" hint-placeholder-val="{{ false }}"><div class="empty" style="padding:14px">Sin pedidos aún.</div></sc-if>
+    </div>
+   </div>
+  </div>
+  <div class="dr-f">
+   <button class="btn btn-p" onClick="{{cd.sell}}">Nueva venta para {{cd.first}}</button>
+   <a class="btn btn-s" href="{{cd.mailto}}">Escribir correo</a>
+  </div>
+ </aside>
+</sc-if>
+
+<sc-if value="{{dr.product}}" hint-placeholder-val="{{ false }}">
+ <button class="scrim" aria-label="Cerrar panel" onClick="{{dr.close}}"></button>
+ <aside class="drawer" aria-label="Editor de producto">
+  <div class="dr-h">
+   <div class="grow"><b style="font-size:15px">{{pe.heading}}</b></div>
+   <button class="iconbtn sm" aria-label="Cerrar" onClick="{{dr.close}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <div class="dr-b">
+   <div class="row"><div class="thumb" style="width:48px;height:48px;font-size:16px"><sc-if value="{{pe.hasCover}}" hint-placeholder-val="{{ true }}"><img src="{{pe.coverSrc}}" alt="{{pe.f.name}}"></sc-if><sc-if value="{{pe.noCover}}" hint-placeholder-val="{{ false }}"><span>{{pe.ini}}</span></sc-if></div><div><span class="tagp num">{{pe.priceLabel}}</span><div class="mute sm" style="margin-top:3px">{{pe.marginLabel}}</div></div></div>
+   <label class="fld"><span>Nombre del artículo</span><input type="text" value="{{pe.f.name}}" onChange="{{pe.set.name}}"></label>
+
+   <!-- Fotos del producto (1 portada y hasta 4 de muestra) -->
+   <div class="prod-media-sec">
+    <div class="media-sec-h">
+     <b>Fotos del producto</b>
+     <span class="mute sm">Portada + hasta 4 de muestra</span>
+    </div>
+
+    <div class="cover-uploader">
+     <div class="cover-label">
+      <span>Foto de portada principal</span>
+      <span class="chip ok sm">Principal</span>
+     </div>
+
+     <sc-if value="{{pe.hasCover}}" hint-placeholder-val="{{ true }}">
+      <div class="cover-preview">
+       <img src="{{pe.coverSrc}}" alt="Foto de portada">
+       <span class="cover-badge">Portada</span>
+       <div class="cover-actions">
+        <label class="btn btn-s sm" style="cursor:pointer">
+         <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l4.586-4.586a2 2 0 0 1 2.828 0L16 16m-2-2l1.586-1.586a2 2 0 0 1 2.828 0L20 14m-6-6h.01M6 20h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"></path></svg>Cambiar
+         <input type="file" accept="image/*" onChange="{{pe.uploadCover}}" style="display:none">
+        </label>
+        <button class="btn btn-d sm" onClick="{{pe.removeCover}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Quitar</button>
+       </div>
+      </div>
+     </sc-if>
+     <sc-if value="{{pe.noCover}}" hint-placeholder-val="{{ false }}">
+      <label class="cover-dropzone">
+       <input type="file" accept="image/*" onChange="{{pe.uploadCover}}" style="display:none">
+       <div class="drop-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l4.586-4.586a2 2 0 0 1 2.828 0L16 16m-2-2l1.586-1.586a2 2 0 0 1 2.828 0L20 14m-6-6h.01M6 20h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"></path></svg></div>
+       <b>Cargar foto de portada</b>
+       <span>Hacé clic para seleccionar una imagen (PNG, JPG o WebP)</span>
+      </label>
+     </sc-if>
+    </div>
+
+    <div class="gallery-sec">
+     <div class="gallery-h">
+      <span>Fotos de muestra ({{pe.galleryCount}} de 4)</span>
+      <span class="mute sm">Detalles y ángulos</span>
+     </div>
+
+     <div class="gallery-grid">
+      <sc-for list="{{pe.galleryItems}}" as="g" hint-placeholder-count="2">
+       <div class="gallery-item">
+        <img src="{{g.src}}" alt="Foto de muestra">
+        <div class="g-overlay">
+         <button class="btn-g-tool cov" title="Fijar como portada" onClick="{{g.makeCover}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></button>
+         <button class="btn-g-tool del" title="Eliminar foto" onClick="{{g.remove}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>
+        </div>
+       </div>
+      </sc-for>
+
+      <sc-if value="{{pe.canAddGallery}}" hint-placeholder-val="{{ true }}">
+       <label class="gallery-add-card">
+        <input type="file" accept="image/*" multiple onChange="{{pe.uploadGallery}}" style="display:none">
+        <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        <span>+ Muestra</span>
+       </label>
+      </sc-if>
+     </div>
+    </div>
+   </div>
+   <div class="fgrid">
+    <label class="fld"><span>Código (SKU)</span><input type="text" class="mono" value="{{pe.f.sku}}" onChange="{{pe.set.sku}}"></label>
+    <label class="fld"><span>Categoría</span><select value="{{pe.f.cat}}" onChange="{{pe.set.cat}}"><sc-for list="{{pe.catOpts}}" as="o" hint-placeholder-count="6"><option value="{{o.v}}">{{o.v}}</option></sc-for></select></label>
+    <label class="fld"><span>Proveedor</span><select value="{{pe.f.sup}}" onChange="{{pe.set.sup}}"><sc-for list="{{pe.supOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></label>
+    <label class="fld"><span>Precio de venta ($)</span><input type="number" class="num" min="0" value="{{pe.f.price}}" onChange="{{pe.set.price}}"></label>
+    <label class="fld"><span>Costo unitario ($)</span><input type="number" class="num" min="0" value="{{pe.f.cost}}" onChange="{{pe.set.cost}}"></label>
+    <label class="fld"><span>Stock actual</span><input type="number" class="num" min="0" value="{{pe.f.stock}}" onChange="{{pe.set.stock}}"></label>
+    <label class="fld"><span>Stock mínimo</span><input type="number" class="num" min="0" value="{{pe.f.min}}" onChange="{{pe.set.min}}"><small class="mute">Alerta automática al llegar a este umbral.</small></label>
+   </div>
+   <div class="setrow" style="border-top:1px solid var(--border-subtle)"><div><b>Visible en catálogo online</b><span class="mute sm">Disponible en tienda web y mostrador.</span></div><button class="sw {{pe.swVis}}" role="switch" aria-checked="{{pe.f.visible}}" aria-label="Visible en la tienda" onClick="{{pe.toggleVisible}}"></button></div>
+   <div class="setrow"><div><b>Destacar en la portada</b></div><button class="sw {{pe.swFeat}}" role="switch" aria-checked="{{pe.f.featured}}" aria-label="Destacar en portada" onClick="{{pe.toggleFeatured}}"></button></div>
+  </div>
+  <div class="dr-f">
+   <button class="btn btn-p" disabled="{{pe.invalid}}" onClick="{{pe.save}}">Guardar producto</button>
+   <button class="btn btn-s" onClick="{{dr.close}}">Cancelar</button>
+   <sc-if value="{{pe.canDelete}}" hint-placeholder-val="{{ false }}"><button class="btn btn-d" style="margin-left:auto" onClick="{{pe.remove}}">Eliminar</button></sc-if>
+  </div>
+ </aside>
+</sc-if>
+
+<sc-if value="{{ad.isOpen}}" hint-placeholder-val="{{ false }}">
+ <button class="scrim" aria-label="Cerrar" onClick="{{ad.close}}"></button>
+ <div class="modal-w">
+  <div class="modal sm" role="dialog" aria-modal="true" aria-label="Contar stock">
+   <div class="m-h"><h3>Ajuste físico de stock</h3><button class="iconbtn sm" aria-label="Cerrar" onClick="{{ad.close}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+   <div class="m-b">
+    <div class="row"><div class="thumb"><sc-if value="{{ad.hasCover}}" hint-placeholder-val="{{ true }}"><img src="{{ad.cover}}" alt="{{ad.name}}"></sc-if><sc-if value="{{ad.noCover}}" hint-placeholder-val="{{ false }}"><span>{{ad.ini}}</span></sc-if></div><div><b>{{ad.name}}</b><div class="mute sm mono">{{ad.sku}} · registrado: {{ad.current}}</div></div></div>
+    <div class="fld"><span>Unidades reales contadas</span><div class="step"><button aria-label="Menos" onClick="{{ad.minus}}">−</button><b>{{ad.qty}}</b><button aria-label="Más" onClick="{{ad.plus}}">+</button></div></div>
+    <label class="fld"><span>Motivo del recuento</span><select value="{{ad.reason}}" onChange="{{ad.setReason}}"><option value="Conteo físico">Conteo físico periódico</option><option value="Merma o rotura">Merma o rotura</option><option value="Devolución de cliente">Devolución de cliente</option><option value="Corrección de carga">Corrección de carga previa</option></select></label>
+    <div class="chip {{ad.diffCls}}" style="align-self:flex-start;font-size:12px;padding:3px 10px">{{ad.diff}}</div>
+   </div>
+   <div class="m-f"><button class="btn btn-s" onClick="{{ad.close}}">Cancelar</button><button class="btn btn-p" disabled="{{ad.same}}" onClick="{{ad.save}}">Guardar ajuste</button></div>
+  </div>
+ </div>
+</sc-if>
+
+<sc-if value="{{cf.open}}" hint-placeholder-val="{{ false }}">
+ <button class="scrim" style="z-index:55" aria-label="Cancelar" onClick="{{cf.no}}"></button>
+ <div class="modal-w" style="z-index:56">
+  <div class="modal sm" role="alertdialog" aria-modal="true" aria-label="{{cf.title}}">
+   <div class="m-h"><h3>{{cf.title}}</h3></div>
+   <div style="padding:18px 20px"><p>{{cf.body}}</p></div>
+   <div class="m-f"><button class="btn btn-s" onClick="{{cf.no}}">Volver</button><button class="btn btn-d" onClick="{{cf.ok}}">{{cf.label}}</button></div>
+  </div>
+ </div>
+</sc-if>
+
+<sc-if value="{{pal.isOpen}}" hint-placeholder-val="{{ false }}">
+ <button class="scrim" style="z-index:57" aria-label="Cerrar búsqueda" onClick="{{pal.close}}"></button>
+ <div class="modal-w" style="z-index:58">
+  <div class="modal pal" role="dialog" aria-modal="true" aria-label="Buscar o ir a">
+   <div style="padding:12px 14px;border-bottom:1px solid var(--border)"><label class="srch" style="max-width:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"></path></svg><input type="text" placeholder="Escribí para buscar pedidos, productos o secciones…" aria-label="Buscar" value="{{pal.q}}" onChange="{{pal.setQ}}" onKeyDown="{{pal.key}}"></label></div>
+   <div style="padding:6px;max-height:50vh;overflow-y:auto">
+    <sc-for list="{{pal.items}}" as="i" hint-placeholder-count="6"><button class="pal-i" onClick="{{i.go}}"><span>{{i.label}}</span><span class="chip">{{i.hint}}</span></button></sc-for>
+    <sc-if value="{{pal.empty}}" hint-placeholder-val="{{ false }}"><div class="empty">Sin resultados para “{{pal.q}}”.</div></sc-if>
+   </div>
+  </div>
+ </div>
+</sc-if>
+
+</script>
+<script>
+/* dc-lite: mini runtime reactivo */
+(function (global) {
+  'use strict';
+  var XHTML = 'http://www.w3.org/1999/xhtml';
+  var BOOLS = { checked: 1, disabled: 1, selected: 1, hidden: 1, readonly: 1, required: 1, multiple: 1 };
+  var EVT_PROPS = ['onclick', 'oninput', 'onchange', 'onkeydown'];
+  var HOLE = /\{\{\s*([^}]*?)\s*\}\}/g;
+  var WHOLE = /^\s*\{\{\s*([^}]*?)\s*\}\}\s*$/;
+  var KEYED = /(^|\s)(scrim|modal-w|drawer|toast|dirty|chart-canvas-box)(\s|$)/;
+
+  function resolve(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (path === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    var parts = path.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++) {
+      if (v == null) return undefined;
+      v = v[parts[i]];
+    }
+    return v;
+  }
+  function interp(str, scope) {
+    return str.replace(HOLE, function (_, p) {
+      var v = resolve(p, scope);
+      return v == null || v === false ? '' : String(v);
+    });
+  }
+  function attrVal(node, name, scope) {
+    var raw = node.getAttribute(name);
+    if (raw == null) return undefined;
+    var m = WHOLE.exec(raw);
+    return m ? resolve(m[1], scope) : interp(raw, scope);
+  }
+  function renderKids(list, scope, out) {
+    for (var i = 0; i < list.length; i++) renderNode(list[i], scope, out);
+  }
+
+  function renderNode(node, scope, out) {
+    var t = node.nodeType;
+    if (t === 3) {
+      var tv = node.nodeValue;
+      out.push(document.createTextNode(tv.indexOf('{{') >= 0 ? interp(tv, scope) : tv));
+      return;
+    }
+    if (t !== 1) return;
+    var tag = node.localName;
+    var kind = tag === 'template' && node.getAttribute('data-t');
+    if (kind) {
+      var kids = node.content.childNodes;
+      if (kind === 'if') {
+        if (attrVal(node, 'value', scope)) renderKids(kids, scope, out);
+      } else {
+        var list = attrVal(node, 'list', scope) || [];
+        var as = node.getAttribute('as') || 'item';
+        for (var i = 0; i < list.length; i++) {
+          var sc = Object.create(scope);
+          sc[as] = list[i];
+          sc.$index = i;
+          renderKids(kids, sc, out);
+        }
+      }
+      return;
+    }
+    if (tag === 'helmet') return;
+
+    var el = node.namespaceURI === XHTML ? document.createElement(tag) : document.createElementNS(node.namespaceURI, tag);
+    var events = {}, hasValue = false, valueV;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var name = node.attributes[a].name, val = node.attributes[a].value;
+      if (name.indexOf('hint-') === 0) continue;
+      var whole = WHOLE.exec(val);
+      if (name.indexOf('on') === 0 && whole) { events[name] = resolve(whole[1], scope); continue; }
+      if (name === 'value' && (tag === 'input' || tag === 'textarea' || tag === 'select')) {
+        valueV = whole ? resolve(whole[1], scope) : interp(val, scope);
+        hasValue = true;
+        continue;
+      }
+      if (BOOLS[name]) {
+        var bv = whole ? resolve(whole[1], scope) : true;
+        if (bv) el.setAttribute(name, '');
+        try { if (name in el) el[name] = !!bv; } catch (e) { /* noop */ }
+        continue;
+      }
+      var s = whole ? resolve(whole[1], scope) : interp(val, scope);
+      if (s == null) continue;
+      el.setAttribute(name, String(s));
+    }
+    var cls = el.getAttribute('class');
+    if (cls && KEYED.test(cls)) el.setAttribute('data-k', cls + '|' + (el.getAttribute('style') || ''));
+    var kidsOut = [];
+    renderKids(node.childNodes, scope, kidsOut);
+    for (var k = 0; k < kidsOut.length; k++) el.appendChild(kidsOut[k]);
+    if (hasValue) el.value = valueV == null ? '' : String(valueV);
+    var type = (el.getAttribute('type') || '').toLowerCase();
+    for (var en in events) {
+      var fn = events[en];
+      if (typeof fn !== 'function') continue;
+      var prop = en;
+      if (en === 'onchange') prop = (tag === 'select' || type === 'checkbox' || type === 'radio' || type === 'file') ? 'onchange' : 'oninput';
+      el[prop] = fn;
+    }
+    out.push(el);
+  }
+
+  function syncAttrs(a, b) {
+    var i, n;
+    for (i = a.attributes.length - 1; i >= 0; i--) {
+      n = a.attributes[i].name;
+      if (!b.hasAttribute(n)) a.removeAttribute(n);
+    }
+    for (i = 0; i < b.attributes.length; i++) {
+      n = b.attributes[i].name;
+      if (a.getAttribute(n) !== b.attributes[i].value) a.setAttribute(n, b.attributes[i].value);
+    }
+  }
+  function morphEl(a, b) {
+    syncAttrs(a, b);
+    for (var i = 0; i < EVT_PROPS.length; i++) {
+      var p = EVT_PROPS[i];
+      if (a[p] !== b[p]) a[p] = b[p];
+    }
+    var ln = a.localName;
+    if ('disabled' in b && a.disabled !== b.disabled) a.disabled = b.disabled;
+    if (ln === 'input') {
+      if (b.type === 'checkbox' || b.type === 'radio') { if (a.checked !== b.checked) a.checked = b.checked; }
+      else if (document.activeElement !== a && a.value !== b.value) a.value = b.value;
+    } else if (ln === 'textarea') {
+      if (document.activeElement !== a && a.value !== b.value) a.value = b.value;
+    }
+    morphChildren(a, b);
+    if (ln === 'select' && a.value !== b.value) a.value = b.value;
+  }
+  function morphChildren(a, b) {
+    var bc = Array.prototype.slice.call(b.childNodes);
+    for (var i = 0; i < bc.length; i++) {
+      var x = a.childNodes[i], y = bc[i];
+      if (y.nodeType === 1 && y.hasAttribute('data-k')) {
+        var key = y.getAttribute('data-k'), found = null;
+        for (var j = i; j < a.childNodes.length; j++) {
+          var c = a.childNodes[j];
+          if (c.nodeType === 1 && c.getAttribute('data-k') === key) { found = c; break; }
+        }
+        if (found) {
+          if (found !== x) a.insertBefore(found, x || null);
+          morphEl(found, y);
+        } else if (x) a.insertBefore(y, x);
+        else a.appendChild(y);
+        continue;
+      }
+      if (!x) { a.appendChild(y); continue; }
+      if (x.nodeType === 1 && x.hasAttribute('data-k')) { a.insertBefore(y, x); continue; }
+      if (x.nodeType === 3 && y.nodeType === 3) {
+        if (x.nodeValue !== y.nodeValue) x.nodeValue = y.nodeValue;
+      } else if (x.nodeType === 1 && y.nodeType === 1 && x.localName === y.localName && x.namespaceURI === y.namespaceURI) {
+        morphEl(x, y);
+      } else a.replaceChild(y, x);
+    }
+    while (a.childNodes.length > bc.length) a.removeChild(a.lastChild);
+  }
+
+  function DCLogic(props) {
+    this.props = props || {};
+    this.state = {};
+    this._queued = false;
+  }
+  DCLogic.prototype.setState = function (p) {
+    if (typeof p === 'function') p = p(this.state, this.props);
+    if (p) this.state = Object.assign({}, this.state, p);
+    this.forceUpdate();
+  };
+  DCLogic.prototype.forceUpdate = function () {
+    var self = this;
+    if (self._queued || !self._doRender) return;
+    self._queued = true;
+    Promise.resolve().then(function () { self._queued = false; self._doRender(); });
+  };
+
+  function mount(Comp, props, root, tplText) {
+    var holder = document.createElement('div');
+    holder.innerHTML = tplText
+      .replace(/<sc-for(\s)/g, '<template data-t="for"$1')
+      .replace(/<sc-if(\s)/g, '<template data-t="if"$1')
+      .replace(/<\/sc-(for|if)>/g, '</template>');
+    var helm = holder.querySelectorAll('helmet');
+    for (var h = 0; h < helm.length; h++) {
+      var ch = Array.prototype.slice.call(helm[h].children);
+      for (var c = 0; c < ch.length; c++) document.head.appendChild(ch[c]);
+    }
+    var inst = new Comp(props);
+    var wasPal = false;
+    inst._doRender = function () {
+      var out = [];
+      try {
+        renderKids(holder.childNodes, inst.renderVals(), out);
+      } catch (err) {
+        console.error(err);
+        root.textContent = 'Error al dibujar el panel: ' + err.message;
+        return;
+      }
+      var tmp = document.createElement('div');
+      for (var i = 0; i < out.length; i++) tmp.appendChild(out[i]);
+      morphChildren(root, tmp);
+      var pal = root.querySelector('.modal.pal input');
+      if (pal && !wasPal) pal.focus();
+      wasPal = !!pal;
+
+      if (global.CleanTelemetryEngine) {
+        global.CleanTelemetryEngine.sync();
+      }
+    };
+    inst._doRender();
+    return inst;
+  }
+
+  global.DCLogic = DCLogic;
+  global.DC = { mount: mount };
+})(window);
+
+/* Clean Telemetry Engine: Minimalist Smooth Area Chart (Vercel / Linear / Amicro line style) */
+(function(global){
+  'use strict';
+
+  var hoverIndex = -1;
+  var hoverPos = null;
+  var activeChartData = null;
+
+  function initChart() {
+    var box = document.getElementById('mono-canvas-box');
+    var canvas = document.getElementById('mono-home-canvas');
+    var tooltip = document.getElementById('mono-tooltip');
+    if (!canvas || !box) return;
+
+    function updateHover(e) {
+      if (!activeChartData || !activeChartData.values || !activeChartData.values.length) return;
+      var rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var x = e.clientX - rect.left;
+      var count = activeChartData.values.length;
+      var step = rect.width / (count - 1 || 1);
+      var idx = Math.min(Math.max(0, Math.round(x / step)), count - 1);
+      hoverIndex = idx;
+
+      var data = activeChartData.values;
+      var maxVal = Math.max.apply(null, data) * 1.15 || 1;
+      var padTop = 20;
+      var padBottom = 20;
+      var plotH = rect.height - padTop - padBottom;
+      var px = idx * step;
+      var py = padTop + plotH - (data[idx] / maxVal) * plotH;
+      hoverPos = { x: px, y: py };
+
+      if (tooltip) {
+        tooltip.style.display = 'flex';
+        var d = activeChartData;
+        var val = d.values[idx];
+        var orders = d.orders ? d.orders[idx] : Math.round(val / 1400);
+
+        if (py < 75) {
+          tooltip.style.top = (py + 16) + 'px';
+          tooltip.style.transform = 'translate(-50%, 0)';
+        } else {
+          tooltip.style.top = (py - 12) + 'px';
+          tooltip.style.transform = 'translate(-50%, -100%)';
+        }
+
+        var tooltipW = 150;
+        var clampedX = Math.min(Math.max(tooltipW / 2 + 8, px), rect.width - tooltipW / 2 - 8);
+        tooltip.style.left = clampedX + 'px';
+
+        tooltip.innerHTML = '<b>' + (d.fullLabels[idx] || d.labels[idx]) + '</b>' +
+          '<div class="t-val">$ ' + Math.round(val).toLocaleString('es-UY') + '</div>' +
+          '<div class="t-sub">' + orders + ' operaciones</div>';
+      }
+
+      var hVal = document.getElementById('chart-main-val');
+      var hTrend = document.getElementById('chart-trend');
+      var hSub = document.getElementById('chart-meta-sub');
+      if (hVal && activeChartData) {
+        var d = activeChartData;
+        var val = d.values[idx];
+        var orders = d.orders ? d.orders[idx] : Math.round(val / 1400);
+        var avg = Math.round(val / (orders || 1));
+        hVal.textContent = '$ ' + Math.round(val).toLocaleString('es-UY');
+        if (hTrend) {
+          hTrend.textContent = d.labels[idx] || '';
+          hTrend.className = 'chart-trend ok num';
+        }
+        if (hSub) {
+          hSub.innerHTML = '<span>Ticket promedio: <b class="num" style="color:var(--text-main)">$ ' + avg.toLocaleString('es-UY') + '</b></span>' +
+            '<span class="mute">·</span><span>' + orders + ' ventas</span>';
+        }
+      }
+
+      render();
+    }
+
+    function clearHover() {
+      hoverIndex = -1;
+      hoverPos = null;
+      if (tooltip) tooltip.style.display = 'none';
+
+      var hVal = document.getElementById('chart-main-val');
+      var hTrend = document.getElementById('chart-trend');
+      var hSub = document.getElementById('chart-meta-sub');
+      if (hVal && activeChartData) {
+        var d = activeChartData;
+        hVal.textContent = '$ ' + Math.round(d.total).toLocaleString('es-UY');
+        if (hTrend) {
+          hTrend.textContent = d.trend || '';
+          hTrend.className = 'chart-trend ' + (d.trendCls || 'ok') + ' num';
+        }
+        if (hSub) {
+          hSub.innerHTML = '<span>Ticket promedio: <b class="num" style="color:var(--text-main)">' + (d.avg || '') + '</b></span>' +
+            '<span class="mute">·</span><span>' + (d.count || '') + '</span>';
+        }
+      }
+
+      render();
+    }
+
+    box.onpointermove = updateHover;
+    box.onpointerdown = updateHover;
+    box.onpointerleave = clearHover;
+
+    render();
+    if (typeof requestAnimationFrame !== 'undefined') requestAnimationFrame(render);
+  }
+
+  function render() {
+    var canvas = document.getElementById('mono-home-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+    }
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, rect.width, rect.height);
+
+    var w = rect.width;
+    var h = rect.height;
+    var padTop = 20;
+    var padBottom = 20;
+    var plotH = h - padTop - padBottom;
+
+    // Draw clean horizontal guide lines
+    ctx.save();
+    ctx.strokeStyle = '#F1F5F9';
+    ctx.lineWidth = 1;
+    for (var g = 0; g <= 4; g++) {
+      var gy = padTop + (g / 4) * plotH;
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.lineTo(w, gy);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    if (!activeChartData || !activeChartData.values || !activeChartData.values.length) {
+      ctx.restore();
+      return;
+    }
+
+    var data = activeChartData.values;
+    var count = data.length;
+    var maxVal = Math.max.apply(null, data) * 1.15 || 1;
+    var stepX = w / (count - 1 || 1);
+
+    var points = [];
+    for (var i = 0; i < count; i++) {
+      var px = i * stepX;
+      var py = padTop + plotH - (data[i] / maxVal) * plotH;
+      points.push({ x: px, y: py });
+    }
+
+    // Draw Smooth Area Gradient
+    var grad = ctx.createLinearGradient(0, padTop, 0, h);
+    grad.addColorStop(0, 'rgba(37, 99, 235, 0.16)');
+    grad.addColorStop(0.8, 'rgba(37, 99, 235, 0.02)');
+    grad.addColorStop(1, 'rgba(37, 99, 235, 0.0)');
+
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (var i = 0; i < points.length - 1; i++) {
+      var p0 = points[i];
+      var p1 = points[i + 1];
+      var mx = (p0.x + p1.x) / 2;
+      ctx.bezierCurveTo(mx, p0.y, mx, p1.y, p1.x, p1.y);
+    }
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Draw Smooth Line
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (var i = 0; i < points.length - 1; i++) {
+      var p0 = points[i];
+      var p1 = points[i + 1];
+      var mx = (p0.x + p1.x) / 2;
+      ctx.bezierCurveTo(mx, p0.y, mx, p1.y, p1.x, p1.y);
+    }
+    ctx.strokeStyle = '#2563EB';
+    ctx.lineWidth = 2.25;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+
+    // Points on the line
+    for (var i = 0; i < points.length; i++) {
+      var p = points[i];
+      var isHovered = (hoverIndex === i);
+      
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, isHovered ? 5 : 3, 0, Math.PI * 2);
+      ctx.fillStyle = isHovered ? '#1D4ED8' : '#FFFFFF';
+      ctx.fill();
+      ctx.strokeStyle = '#2563EB';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Vertical hover guide line
+    if (hoverIndex >= 0 && points[hoverIndex]) {
+      var hp = points[hoverIndex];
+      ctx.save();
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(hp.x, padTop);
+      ctx.lineTo(hp.x, h);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  global.CleanTelemetryEngine = {
+    setData: function(d) {
+      activeChartData = d;
+      render();
+      if (typeof requestAnimationFrame !== 'undefined') requestAnimationFrame(render);
+    },
+    sync: function() {
+      initChart();
+    }
+  };
+
+  window.addEventListener('resize', render);
+  window.addEventListener('keydown', function(e) {
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      var btn = document.querySelector('.find');
+      if (btn) btn.click();
+    }
+  });
+})(window);
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.seed();
+    this._tt = null;
+  }
+
+  meta() {
+    return {
+      mon: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+      monFull: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+      st: {
+        unpaid: { l: 'Sin pagar', c: 'warn' }, paid: { l: 'Pagado', c: 'info' }, prep: { l: 'Preparando', c: 'lag' },
+        ready: { l: 'Listo', c: 'acc' }, done: { l: 'Entregado', c: 'ok' }, cancelled: { l: 'Cancelado', c: '' }
+      },
+      mods: [['inicio', 'Inicio'], ['pedidos', 'Pedidos'], ['mostrador', 'Mostrador'], ['productos', 'Productos'], ['inventario', 'Inventario'], ['compras', 'Compras'], ['clientes', 'Clientes'], ['promos', 'Promociones'], ['contenido', 'Contenido web'], ['reportes', 'Reportes'], ['equipo', 'Equipo y roles'], ['ajustes', 'Ajustes']],
+      roles: [['admin', 'Administrador'], ['vendedor', 'Vendedor'], ['deposito', 'Depósito'], ['contable', 'Contable']]
+    };
+  }
+
+  money(n) { return '$ ' + Math.round(n).toLocaleString('es-UY'); }
+  dl(iso) { const p = iso.split('-').map(Number); return p[2] + ' ' + this.meta().mon[p[1] - 1] + ' ' + p[0]; }
+  daysTo(iso) { const p = iso.split('-').map(Number); return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(2026, 9, 13)) / 86400000); }
+  rel(iso) { const n = this.daysTo(iso); if (n === 0) return 'hoy'; if (n === 1) return 'mañana'; if (n > 1) return 'en ' + n + ' días'; if (n === -1) return 'ayer'; return 'hace ' + (-n) + ' días'; }
+  initials(name) { return name.split(' ').filter((x) => x).slice(0, 2).map((x) => x[0]).join('').toUpperCase(); }
+  stockSt(p) { return p.stock <= 0 ? { l: 'Agotado', c: 'bad' } : p.stock <= p.min ? { l: 'Bajo', c: 'warn' } : { l: 'OK', c: 'ok' }; }
+
+  seed() {
+    const cats = [{ name: 'Origen único', visible: true }, { name: 'Blends', visible: true }, { name: 'Formato 1 kg', visible: true }, { name: 'Métodos', visible: true }, { name: 'Accesorios', visible: true }, { name: 'Insumos', visible: true }];
+    const P = (sku, name, cat, price, cost, stock, min, sup, visible, featured, cover, gallery) => ({
+      sku, name, cat, price, cost, stock, min, sup, visible, featured,
+      cover: cover || '',
+      gallery: gallery || []
+    });
+    const products = [
+      P('OU-001', 'Etiopía Yirgacheffe · lavado 250 g', 'Origen único', 790, 430, 34, 12, 's1', true, true, 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=400&q=80', ['https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=400&q=80', 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=400&q=80']),
+      P('OU-002', 'Colombia Huila · lavado 250 g', 'Origen único', 690, 380, 41, 12, 's1', true, false, 'https://images.unsplash.com/photo-1525088553748-01d6e210e00b?auto=format&fit=crop&w=400&q=80'),
+      P('OU-003', 'Brasil Cerrado · natural 250 g', 'Origen único', 590, 310, 6, 12, 's2', true, false),
+      P('OU-004', 'Guatemala Huehuetenango 250 g', 'Origen único', 740, 400, 18, 10, 's1', true, false, 'https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=400&q=80'),
+      P('BL-001', 'Blend Montevideo · espresso 500 g', 'Blends', 980, 520, 27, 10, 's2', true, true, 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=400&q=80', ['https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=80', 'https://images.unsplash.com/photo-1608354580875-30bd4168b351?auto=format&fit=crop&w=400&q=80']),
+      P('BL-002', 'Blend Rambla · filtro 250 g', 'Blends', 620, 330, 3, 10, 's2', true, false),
+      P('BL-003', 'Descafeinado Colombia (agua) 250 g', 'Blends', 760, 420, 0, 6, 's1', true, false, 'https://images.unsplash.com/photo-1521302080334-4bebac2763a6?auto=format&fit=crop&w=400&q=80'),
+      P('KG-001', 'Blend Montevideo espresso · 1 kg', 'Formato 1 kg', 1890, 1050, 48, 20, 's2', true, false, 'https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=400&q=80'),
+      P('KG-002', 'Brasil Cerrado natural · 1 kg', 'Formato 1 kg', 1650, 920, 22, 15, 's2', true, false, 'https://images.unsplash.com/photo-1580933073521-dc49ac0d4e6a?auto=format&fit=crop&w=400&q=80'),
+      P('KG-003', 'Colombia Huila lavado · 1 kg', 'Formato 1 kg', 2150, 1200, 14, 10, 's1', true, false),
+      P('ME-001', 'Gotero V60 cerámico 02', 'Métodos', 1290, 720, 9, 4, 's3', true, false, 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=400&q=80'),
+      P('ME-002', 'Prensa francesa 600 ml', 'Métodos', 1490, 830, 11, 4, 's3', true, false),
+      P('ME-003', 'Cafetera moka 6 tazas', 'Métodos', 1650, 950, 4, 4, 's3', true, false),
+      P('AC-001', 'Molino manual de muelas cónicas', 'Accesorios', 2890, 1700, 5, 3, 's3', true, false, 'https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=400&q=80'),
+      P('AC-002', 'Balanza con temporizador 0,1 g', 'Accesorios', 1590, 900, 13, 4, 's3', true, false),
+      P('IN-001', 'Filtros de papel V60 02 x100', 'Insumos', 390, 210, 9, 12, 's4', true, false),
+      P('IN-002', 'Vasos compostables 8 oz x50', 'Insumos', 520, 300, 64, 20, 's4', true, false),
+      P('IN-003', 'Pastillas limpiadoras de máquina x10', 'Insumos', 680, 380, 25, 8, 's4', true, false)
+    ];
+    const suppliers = [
+      { id: 's1', name: 'Café Verde del Sur', contact: 'Gustavo Pi', phone: '+598 2 916 4410', email: 'ventas@cafeverdedelsur.ejemplo', lead: 'Entrega en 10 días' },
+      { id: 's2', name: 'Agroexport Cerrado', contact: 'Elisa Larrosa', phone: '+55 34 3229 7720', email: 'export@agroexportcerrado.ejemplo', lead: 'Entrega en 21 días' },
+      { id: 's3', name: 'Barra Equipamiento', contact: 'Hugo Barreto', phone: '+598 2 355 4096', email: 'comercial@barraequipamiento.ejemplo', lead: 'Entrega en 3 días' },
+      { id: 's4', name: 'Envases del Plata', contact: 'Mirta Sosa', phone: '+598 2 487 2210', email: 'pedidos@envasesdelplata.ejemplo', lead: 'Entrega en 4 días' }
+    ];
+    const pr = (sku) => products.find((p) => p.sku === sku);
+    const L = (sku, qty) => ({ sku, qty, price: pr(sku).price, name: pr(sku).name });
+    const chain = ['unpaid', 'paid', 'prep', 'ready', 'done'];
+    const O = (id, client, ch, delivery, addr, method, status, created, when, lines, note, archived) => {
+      const sub = lines.reduce((a, l) => a + l.qty * l.price, 0);
+      const ship = delivery === 'Envío' && sub < 3000 ? 150 : 0;
+      const ev = [[when, 'Pedido creado · ' + (ch === 'Web' ? 'tienda online' : ch)]];
+      const i = chain.indexOf(status);
+      if (status === 'cancelled') ev.push([when, 'Pedido cancelado · stock repuesto']);
+      if (i >= 1) ev.push([when, 'Pago confirmado · ' + method]);
+      if (i >= 2) ev.push([when, 'Pedido en preparación']);
+      if (i >= 3) ev.push([when, delivery === 'Envío' ? 'Envío despachado' : 'Listo para retirar']);
+      if (i >= 4) ev.push([when, 'Entregado al cliente']);
+      return { id, client, ch, delivery, addr, method, status, created, when, lines, note, archived: !!archived, ship, ev };
+    };
+    const orders = [
+      O('P-2051', 'Marta Gómez', 'Web', 'Envío', 'Av. Italia 3320, Montevideo', 'Mercado Pago', 'paid', '2026-10-13', 'Hoy 09:12', [L('OU-001', 1), L('IN-001', 1), L('ME-001', 1)], 'Molienda para filtro.'),
+      O('P-2050', 'Cafetería Lento', 'WhatsApp', 'Envío', 'Benito Blanco 1124, Pocitos', 'Transferencia', 'prep', '2026-10-12', 'Ayer 16:20', [L('KG-001', 6), L('KG-003', 2), L('IN-002', 4)], 'Factura a nombre de Lento Café S.R.L. En grano, sin moler.'),
+      O('P-2049', 'Luciano Pérez', 'Web', 'Envío', 'Bvar. Artigas 1520, Montevideo', 'Mercado Pago', 'unpaid', '2026-10-12', 'Ayer 12:05', [L('ME-002', 1), L('OU-002', 2)], ''),
+      O('P-2048', 'Hornera Cordón', 'WhatsApp', 'Envío', 'Gaboto 1402, Cordón', 'Transferencia', 'ready', '2026-10-11', 'Hace 2 días', [L('KG-001', 4), L('KG-002', 3), L('IN-003', 2)], 'Entregar antes de las 08:00; abren 08:30.'),
+      O('P-2047', 'Rosana Techera', 'Mostrador', 'Retiro', 'Mostrador', 'Efectivo', 'done', '2026-10-13', 'Hoy 08:40', [L('OU-004', 1), L('IN-001', 1)], ''),
+      O('P-2046', 'Julio Ferreira', 'Mostrador', 'Retiro', 'Mostrador', 'Tarjeta', 'done', '2026-10-13', 'Hoy 08:15', [L('BL-001', 1), L('AC-002', 1)], ''),
+      O('P-2045', 'Carolina Méndez', 'Web', 'Envío', 'Calle Rivera 845, Las Piedras', 'Tarjeta', 'done', '2026-10-10', 'Hace 3 días', [L('AC-001', 1), L('OU-002', 1)], ''),
+      O('P-2044', 'Hotel Rambla Mansa', 'WhatsApp', 'Envío', 'Rambla Mansa, Punta del Este', 'Transferencia', 'paid', '2026-10-12', 'Ayer 10:30', [L('KG-001', 10), L('KG-003', 4), L('IN-003', 3)], 'Pedido mayorista quincenal para el desayunador.'),
+      O('P-2043', 'Andrea Silva', 'Web', 'Envío', 'Camino Maldonado 2201, Montevideo', 'Mercado Pago', 'cancelled', '2026-10-09', 'Hace 4 días', [L('BL-002', 1)], 'Cancelado por solicitud del comprador.'),
+      O('P-2040', 'Daniel Rocha', 'Mostrador', 'Retiro', 'Mostrador', 'Efectivo', 'done', '2026-09-02', '2 sep', [L('OU-002', 2)], '', true)
+    ];
+    const C = (name, email, phone, type, city, note) => ({ name, email, phone, type, city, note });
+    const clients = [
+      C('Marta Gómez', 'marta.gomez@correo.ejemplo', '+598 99 100 200', 'Minorista', 'Montevideo', 'Suscripción mensual: Etiopía en grano.'),
+      C('Cafetería Lento', 'compras@lentocafe.ejemplo', '+598 2 710 4412', 'Cafetería', 'Montevideo', 'Cuenta corriente a 30 días. Molino en comodato desde marzo.'),
+      C('Luciano Pérez', 'luciano.perez@correo.ejemplo', '+598 98 300 400', 'Minorista', 'Montevideo', ''),
+      C('Hornera Cordón', 'pedidos@horneracordon.ejemplo', '+598 2 400 8817', 'Cafetería', 'Montevideo', 'Pedido fijo semanal: 4 kg de Blend Montevideo.'),
+      C('Rosana Techera', 'rosana.techera@correo.ejemplo', '+598 94 111 222', 'Minorista', 'Montevideo', ''),
+      C('Julio Ferreira', 'julio.ferreira@correo.ejemplo', '+598 99 777 888', 'Minorista', 'Canelones', ''),
+      C('Carolina Méndez', 'carolina.mendez@correo.ejemplo', '+598 98 222 333', 'Minorista', 'Las Piedras', ''),
+      C('Hotel Rambla Mansa', 'compras@hotelramblamansa.ejemplo', '+598 42 490 000', 'Empresa', 'Punta del Este', 'Requiere factura con RUT. Desayunador de 80 cubiertos.'),
+      C('Andrea Silva', 'andrea.silva@correo.ejemplo', '+598 91 888 999', 'Minorista', 'Montevideo', ''),
+      C('Daniel Rocha', 'daniel.rocha@correo.ejemplo', '+598 92 444 555', 'Minorista', 'Montevideo', '')
+    ];
+    const M = (id, cat, name, email, subject, body, when, read, archived) => ({ id, cat, name, email, subject, body, when, read, archived: !!archived });
+    const msgs = [
+      M('q1', 'Mayorista', 'Cafetería Lumbre', 'compras@cafelumbre.ejemplo', 'Precio por kilo y molino en comodato', 'Hola, estamos por abrir una cafetería en Punta Carretas y buscamos tostador.\n\n¿Qué precio por kilo manejan desde 10 kg al mes? ¿Dan molino en comodato y capacitación de barra? Gracias.', 'Hoy, 09:42', false),
+      M('q2', 'Consulta', 'Ignacio Duarte', 'ignacio.duarte@correo.ejemplo', 'Molienda para moka', 'Buenas, quiero el Colombia Huila pero uso cafetera moka. ¿Me lo pueden mandar molido a punto moka?', 'Hoy, 08:15', false),
+      M('q3', 'Reclamo', 'Tamara Olivera', 'tamara.olivera@correo.ejemplo', 'Faltaron los filtros en mi pedido', 'Recibí la caja pero faltaron los filtros V60. Les mando foto del remito para coordinar el envío.', 'Ayer, 19:30', false),
+      M('q4', 'Consulta', 'Federico Cabrera', 'federico.cabrera@correo.ejemplo', 'Retiro el sábado', '¿Abren el sábado de tarde para retirar compras online?', 'Ayer, 16:02', true),
+      M('q5', 'Mayorista', 'Natalia Pose', 'natalia.pose@correo.ejemplo', 'Alta de cuenta para oficina', 'Consulta resuelta por teléfono. Formulario de alta enviado.', 'Hace 5 días', true, true)
+    ];
+    const cu = (code, type, value, used, max, until, active) => ({ code, type, value, used, max, until, active });
+    const mt = (key, label, desc, on) => ({ key, label, desc, on });
+    const hr = (d, open, from, to) => ({ d, open, from, to });
+    const mv = (when, sku, delta, reason) => ({ when, sku, name: pr(sku).name, delta, reason });
+    return {
+      sec: 'inicio', palOpen: false, palQ: '', toast: '', dirty: false, cf: null, dr: { kind: null, id: null },
+      homeRange: '7d',
+      products, suppliers, orders, clients, msgs, cats,
+      moves: [mv('09:12', 'OU-001', -1, 'Venta P-2051'), mv('09:12', 'ME-001', -1, 'Venta P-2051'), mv('08:40', 'OU-004', -1, 'Venta P-2047'), mv('08:15', 'AC-002', -1, 'Venta P-2046'), mv('07:30', 'KG-001', 24, 'Tueste del día · lote 1029'), mv('Ayer', 'BL-003', -6, 'Venta P-2038'), mv('Ayer', 'KG-001', -10, 'Venta P-2044')],
+      oTab: 'curso', oQ: '', oSt: 'todos', oCh: 'todos', sel: [],
+      pos: { q: '', cat: 'todas', cart: [], method: 'Efectivo', cash: '', client: 'Consumidor final' },
+      pQ: '', pCat: 'todas', pStock: 'todos', pForm: {},
+      iTab: 'todos', adj: null,
+      cTab: 'oc',
+      pors: [
+        { id: 'OC-113', sup: 's2', status: 'draft', lines: [{ sku: 'OU-003', qty: 18 }, { sku: 'BL-002', qty: 24 }], eta: '' },
+        { id: 'OC-112', sup: 's1', status: 'sent', lines: [{ sku: 'BL-003', qty: 12 }, { sku: 'OU-001', qty: 20 }], eta: '2026-10-17' },
+        { id: 'OC-111', sup: 's4', status: 'received', lines: [{ sku: 'IN-002', qty: 60 }, { sku: 'IN-001', qty: 40 }], eta: '2026-10-08' }
+      ],
+      cliQ: '', cliType: 'todos',
+      mTab: 'sin', mSel: 'q1',
+      coupons: [cu('TOLVA10', 'pct', 10, 41, 200, '2026-12-31', true), cu('ENVIO150', 'fix', 150, 22, 100, '2026-11-30', true), cu('PRIMERKILO15', 'pct', 15, 6, 50, '2027-03-15', true), cu('SUSCRIPCION5', 'pct', 5, 12, 100, '2026-12-31', false)],
+      cpForm: { code: '', type: 'pct', value: 10, max: 50, until: '2026-12-31' },
+      rules: [mt('r1', '10% desde 5 kg en Formato 1 kg', 'Aplicación automática en carrito y mostrador.', true), mt('r2', 'Envío gratis desde $ 3.000', 'Bonificación automática en checkout.', true), mt('r3', 'Bolsa de 250 g de regalo en la suscripción trimestral', 'Promoción válida en la tienda online.', false), mt('r4', '15% a cafeterías con compras mayores a $ 10.000', 'Requiere cliente registrado tipo Cafetería.', true)],
+      ctTab: 'cats',
+      banners: [{ title: 'Nuevo lote: Etiopía Yirgacheffe', sub: 'Origen único · tueste claro para filtro', visible: true }, { title: 'Suscripción mensual de café', sub: 'Café recién tostado cada 30 días, con envío bonificado', visible: true }, { title: 'Café para cafeterías y oficinas', sub: 'Precio por kilo, molino en comodato y capacitación de barra', visible: false }],
+      faqs: [
+        { q: '¿Cuándo tuestan el café?', a: 'Tostamos de lunes a jueves y despachamos dentro de las 48 h del tueste.', visible: true },
+        { q: '¿Me lo muelen para mi método?', a: 'Sí: al comprar elegí grano, espresso, moka, filtro o prensa francesa.', visible: true },
+        { q: '¿Emiten e-Factura con RUT?', a: 'Sí, seleccionando cliente Empresa o indicando RUT al pagar.', visible: true },
+        { q: '¿Venden al por mayor a cafeterías?', a: 'Sí, desde 5 kg por mes, con precio por kilo y molino en comodato.', visible: false }
+      ],
+      zones: [{ zone: 'Montevideo', cost: 150, free: 3000, active: true }, { zone: 'Canelones y Ciudad de la Costa', cost: 250, free: 5000, active: true }, { zone: 'Resto del país (Agencia)', cost: 380, free: 6000, active: true }],
+      payMethods: [mt('cash', 'Efectivo', 'Disponible en mostrador y contra entrega en Montevideo.', true), mt('card', 'Tarjeta de débito y crédito (POS)', 'Cobro presencial en mostrador.', true), mt('transfer', 'Transferencia bancaria', 'Confirmación previa a despacho.', true), mt('mp', 'Mercado Pago', 'Pasarela digital en tienda online.', true), mt('cod', 'Cuenta corriente a 30 días', 'Solo para cafeterías con cuenta aprobada.', true)],
+      pick: true, pickMsg: 'Retiro en la tostaduría: lunes a viernes de 08:00 a 17:00 y sábados de 09:00 a 13:00.',
+      rRange: '30d',
+      users: [
+        { name: 'Mauro Díaz', email: 'mauro@tolvacafe.ejemplo', role: 'admin', mfa: true, last: 'Hoy, 07:55' },
+        { name: 'Silvia Cabrera', email: 'silvia@tolvacafe.ejemplo', role: 'vendedor', mfa: true, last: 'Hoy, 08:10' },
+        { name: 'Pablo Núñez', email: 'pablo@tolvacafe.ejemplo', role: 'deposito', mfa: false, last: 'Ayer, 17:30' },
+        { name: 'Estudio Contable Rey', email: 'contabilidad@estudiorey.ejemplo', role: 'contable', mfa: true, last: 'Hace 1 semana' }
+      ],
+      perms: {
+        vendedor: { inicio: true, pedidos: true, mostrador: true, productos: false, inventario: false, compras: false, clientes: true, promos: false, contenido: false, reportes: false, equipo: false, ajustes: false },
+        deposito: { inicio: true, pedidos: true, mostrador: false, productos: true, inventario: true, compras: true, clientes: false, promos: false, contenido: false, reportes: false, equipo: false, ajustes: false },
+        contable: { inicio: true, pedidos: true, mostrador: false, productos: false, inventario: false, compras: true, clientes: true, promos: false, contenido: false, reportes: true, equipo: false, ajustes: false }
+      },
+      inv: { name: '', email: '', role: 'vendedor' },
+      ag: { name: 'Tolva', legal: 'Tolva Tostadores S.R.L.', rut: '21 773541 0012', phone: '+598 2203 1745 · 099 203 174', email: 'hola@tolvacafe.ejemplo', iva: '22', address: 'Hocquart 1745 esq. Arenal Grande, Goes, Montevideo', footer: 'Gracias por elegir café de especialidad. Consumilo dentro de los 45 días del tueste.' },
+      hrs: [hr('Lunes', true, '08:00', '17:00'), hr('Martes', true, '08:00', '17:00'), hr('Miércoles', true, '08:00', '17:00'), hr('Jueves', true, '08:00', '17:00'), hr('Viernes', true, '08:00', '17:00'), hr('Sábado', true, '09:00', '13:00'), hr('Domingo', false, '09:00', '13:00')],
+      notifs: [mt('n1', 'Nuevo pedido online', 'Notificación inmediata por cada orden web.', true), mt('n2', 'Alerta de stock bajo', 'Aviso al alcanzar el umbral mínimo de reposición.', true), mt('n3', 'Órdenes pendientes de pago (>24h)', 'Recordatorio automático para seguimiento.', true), mt('n4', 'Mensaje de cliente web', 'Notificación de consultas ingresadas.', true), mt('n5', 'Reporte semanal ejecutivo', 'Resumen general cada lunes.', false)],
+      ret: '12'
+    };
+  }
+
+  toast(msg) {
+    clearTimeout(this._tt);
+    this.setState({ toast: msg });
+    this._tt = setTimeout(() => this.setState({ toast: '' }), 3000);
+  }
+  mk(slice, key, num, dirty) {
+    return (e) => {
+      const v = num ? Number(e.target.value) : e.target.value;
+      const o = {};
+      o[slice] = Object.assign({}, this.state[slice], { [key]: v });
+      if (dirty) o.dirty = true;
+      this.setState(o);
+    };
+  }
+  mkSet(slice, keys, nums, dirty) {
+    const o = {};
+    keys.forEach((k) => { o[k] = this.mk(slice, k, nums.indexOf(k) >= 0, dirty); });
+    return o;
+  }
+  tgl(key, i, f, dirty) {
+    return () => {
+      const o = {};
+      o[key] = this.state[key].map((x, j) => (j === i ? Object.assign({}, x, { [f]: !x[f] }) : x));
+      if (dirty) o.dirty = true;
+      this.setState(o);
+    };
+  }
+  setIdx(key, i, f, num, dirty) {
+    return (e) => {
+      const v = num ? Number(e.target.value) : e.target.value;
+      const o = {};
+      o[key] = this.state[key].map((x, j) => (j === i ? Object.assign({}, x, { [f]: v }) : x));
+      if (dirty) o.dirty = true;
+      this.setState(o);
+    };
+  }
+  mov(key, i, d) {
+    return () => {
+      const a = this.state[key].slice();
+      const j = i + d;
+      if (j < 0 || j >= a.length) return;
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+      const o = {}; o[key] = a;
+      this.setState(o);
+    };
+  }
+  stockPatch(changes, reason) {
+    const s = this.state;
+    const products = s.products.map((p) => {
+      const d = changes.filter((x) => x.sku === p.sku).reduce((a, x) => a + x.delta, 0);
+      return d ? Object.assign({}, p, { stock: Math.max(0, p.stock + d) }) : p;
+    });
+    const moves = changes.map((c) => ({ when: 'Ahora', sku: c.sku, name: (s.products.find((p) => p.sku === c.sku) || { name: c.sku }).name, delta: c.delta, reason: reason })).concat(s.moves).slice(0, 40);
+    return { products: products, moves: moves };
+  }
+  updOrder(id, fn) {
+    this.setState({ orders: this.state.orders.map((o) => (o.id === id ? fn(Object.assign({}, o, { ev: o.ev.slice() })) : o)) });
+  }
+  nextOf(o) {
+    const m = { unpaid: ['paid', 'Marcar como pagado'], paid: ['prep', 'Iniciar preparación'], prep: ['ready', o.delivery === 'Envío' ? 'Despachar orden' : 'Listo para retirar'], ready: ['done', 'Marcar entregado'] };
+    return m[o.status] || null;
+  }
+  advance(id) {
+    const o = this.state.orders.find((x) => x.id === id);
+    const n = o && this.nextOf(o);
+    if (!n) return;
+    const txt = { paid: 'Pago confirmado · ' + o.method, prep: 'Preparación iniciada', ready: o.delivery === 'Envío' ? 'Envío despachado' : 'Listo para retiro', done: 'Orden entregada al cliente' };
+    this.updOrder(id, (x) => { x.status = n[0]; x.ev.push(['Ahora', txt[n[0]]]); return x; });
+    this.toast(id + ': estado actualizado a ' + this.meta().st[n[0]].l.toLowerCase());
+  }
+  cancelOrder(id) {
+    const o = this.state.orders.find((x) => x.id === id);
+    if (!o) return;
+    const patch = this.stockPatch(o.lines.map((l) => ({ sku: l.sku, delta: l.qty })), 'Cancelación ' + id);
+    this.updOrder(id, (x) => { x.status = 'cancelled'; x.ev.push(['Ahora', 'Cancelado · Unidades reincorporadas a stock']); return x; });
+    this.setState(patch);
+    this.toast(id + ' cancelado. Stock restituido.');
+  }
+  runConfirm() {
+    const s = this.state, cf = s.cf;
+    if (!cf) return;
+    this.setState({ cf: null });
+    if (cf.act === 'cancel') this.cancelOrder(cf.id);
+    else if (cf.act === 'delProd') { this.setState({ products: s.products.filter((p) => p.sku !== cf.id), dr: { kind: null, id: null } }); this.toast('Producto eliminado'); }
+    else if (cf.act === 'delCoupon') { this.setState({ coupons: s.coupons.filter((c) => c.code !== cf.id) }); this.toast('Cupón eliminado'); }
+    else if (cf.act === 'delUser') { this.setState({ users: s.users.filter((u) => u.email !== cf.id) }); this.toast('Acceso revocado'); }
+    else if (cf.act === 'delPo') { this.setState({ pors: s.pors.filter((p) => p.id !== cf.id) }); this.toast('Orden eliminada'); }
+    else if (cf.act === 'closeCash') this.toast('Caja cerrada con éxito.');
+    else if (cf.act === 'purge') {
+      const keep = s.orders.filter((o) => !(o.archived && o.created < '2026-10-13'));
+      this.setState({ orders: keep });
+      this.toast((s.orders.length - keep.length) + ' registros antiguos depurados');
+    }
+  }
+  chargePos() {
+    const s = this.state, ps = s.pos;
+    const lines = ps.cart.map((c) => { const p = s.products.find((x) => x.sku === c.sku); return { sku: c.sku, qty: c.qty, price: p.price, name: p.name }; });
+    if (!lines.length) return;
+    const n = Math.max.apply(null, s.orders.map((o) => Number(o.id.slice(2)))) + 1;
+    const id = 'P-' + n;
+    const total = lines.reduce((a, l) => a + l.qty * l.price, 0);
+    const order = { id, client: ps.client, ch: 'Mostrador', delivery: 'Retiro', addr: 'Mostrador', method: ps.method, status: 'done', created: '2026-10-13', when: 'Ahora', lines, note: '', archived: false, ship: 0, ev: [['Ahora', 'Venta en mostrador · ' + ps.method], ['Ahora', 'Entregado al cliente']] };
+    const patch = this.stockPatch(lines.map((l) => ({ sku: l.sku, delta: -l.qty })), 'Venta ' + id);
+    this.setState(Object.assign({ orders: [order].concat(s.orders), pos: Object.assign({}, ps, { cart: [], cash: '' }) }, patch));
+    this.toast('Venta ' + id + ' cobrada · ' + this.money(total));
+  }
+  openProd(sku) {
+    const s = this.state;
+    if (sku === 'new') {
+      this.setState({
+        dr: { kind: 'product', id: 'new' },
+        pForm: { sku: '', name: '', cat: 'Origen único', sup: 's1', price: 0, cost: 0, stock: 0, min: 5, visible: true, featured: false, cover: '', gallery: [] }
+      });
+    } else {
+      const p = s.products.find((x) => x.sku === sku);
+      this.setState({
+        dr: { kind: 'product', id: sku },
+        pForm: Object.assign({ cover: '', gallery: [] }, p, {
+          gallery: (p && Array.isArray(p.gallery)) ? p.gallery.slice(0, 4) : []
+        })
+      });
+    }
+  }
+  handleCoverUpload(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      this.setState({
+        pForm: Object.assign({}, this.state.pForm, { cover: ev.target.result })
+      });
+      this.toast('Foto de portada cargada');
+    };
+    reader.readAsDataURL(file);
+  }
+  removeCoverImage() {
+    this.setState({
+      pForm: Object.assign({}, this.state.pForm, { cover: '' })
+    });
+    this.toast('Foto de portada quitada');
+  }
+  handleGalleryUpload(e) {
+    const files = Array.prototype.slice.call(e.target.files || []);
+    if (!files.length) return;
+    const current = (this.state.pForm && Array.isArray(this.state.pForm.gallery)) ? this.state.pForm.gallery.slice() : [];
+    const remaining = 4 - current.length;
+    if (remaining <= 0) {
+      this.toast('Máximo 4 fotos de muestra alcanzado');
+      return;
+    }
+    const toLoad = files.slice(0, remaining);
+    let loaded = 0;
+    const newItems = [];
+    toLoad.forEach((f) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        newItems.push(ev.target.result);
+        loaded++;
+        if (loaded === toLoad.length) {
+          const updated = current.concat(newItems).slice(0, 4);
+          this.setState({
+            pForm: Object.assign({}, this.state.pForm, { gallery: updated })
+          });
+          this.toast(loaded === 1 ? 'Foto de muestra agregada' : loaded + ' fotos agregadas');
+        }
+      };
+      reader.readAsDataURL(f);
+    });
+  }
+  removeSampleImage(idx) {
+    const current = (this.state.pForm && Array.isArray(this.state.pForm.gallery)) ? this.state.pForm.gallery.slice() : [];
+    const updated = current.filter((_, i) => i !== idx);
+    this.setState({
+      pForm: Object.assign({}, this.state.pForm, { gallery: updated })
+    });
+    this.toast('Foto de muestra eliminada');
+  }
+  promoteSampleToCover(idx) {
+    const s = this.state;
+    const current = (s.pForm && Array.isArray(s.pForm.gallery)) ? s.pForm.gallery.slice() : [];
+    const chosen = current[idx];
+    if (!chosen) return;
+    const oldCover = s.pForm.cover || '';
+    let updatedGallery = current.filter((_, i) => i !== idx);
+    if (oldCover) {
+      updatedGallery.unshift(oldCover);
+      updatedGallery = updatedGallery.slice(0, 4);
+    }
+    this.setState({
+      pForm: Object.assign({}, s.pForm, { cover: chosen, gallery: updatedGallery })
+    });
+    this.toast('Foto fijada como portada');
+  }
+  saveProd() {
+    const s = this.state;
+    const f = Object.assign({}, s.pForm, {
+      sku: (s.pForm.sku || '').trim().toUpperCase(),
+      cover: s.pForm.cover || '',
+      gallery: Array.isArray(s.pForm.gallery) ? s.pForm.gallery.slice(0, 4) : []
+    });
+    if (s.dr.id === 'new') this.setState({ products: s.products.concat([f]), dr: { kind: null, id: null } });
+    else this.setState({ products: s.products.map((p) => (p.sku === s.dr.id ? f : p)), dr: { kind: null, id: null } });
+    this.toast('Artículo guardado correctamente');
+  }
+  createPo(supId) {
+    const s = this.state;
+    const lines = s.products.filter((p) => p.sup === supId && p.stock <= p.min).map((p) => ({ sku: p.sku, qty: Math.max(p.min * 2 - p.stock, 1) }));
+    if (!lines.length) { this.toast('El proveedor no presenta faltantes'); return; }
+    const n = Math.max.apply(null, s.pors.map((o) => Number(o.id.slice(3)))) + 1;
+    this.setState({ pors: [{ id: 'OC-' + n, sup: supId, status: 'draft', lines: lines, eta: '' }].concat(s.pors), sec: 'compras', cTab: 'oc' });
+    this.toast('Orden OC-' + n + ' creada como borrador');
+  }
+  receivePo(id) {
+    const s = this.state, po = s.pors.find((p) => p.id === id);
+    if (!po) return;
+    const patch = this.stockPatch(po.lines.map((l) => ({ sku: l.sku, delta: l.qty })), 'Recepción ' + id);
+    this.setState(Object.assign({ pors: s.pors.map((p) => (p.id === id ? Object.assign({}, p, { status: 'received' }) : p)) }, patch));
+    this.toast('Mercadería recibida: inventario actualizado');
+  }
+
+  renderVals() {
+    const s = this.state, M = this.meta(), TODAY = '2026-10-13';
+    const money = (n) => this.money(n);
+    const pl = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+    const prOf = (sku) => s.products.find((p) => p.sku === sku) || { sku: sku, name: 'Producto eliminado', cat: '', price: 0, cost: 0, stock: 0, min: 0, sup: '' };
+    const ini = (p) => p.sku.slice(0, 2);
+    const supOf = (id) => s.suppliers.find((x) => x.id === id) || { id: '', name: '—' };
+    const sub = (o) => o.lines.reduce((a, l) => a + l.qty * l.price, 0);
+    const tot = (o) => sub(o) + o.ship;
+    const units = (o) => o.lines.reduce((a, l) => a + l.qty, 0);
+    const noDr = { kind: null, id: null };
+    const goSec = (k, extra) => () => this.setState(Object.assign({ sec: k, dr: noDr }, extra || {}));
+    const exportToast = (what) => () => this.toast('Exportando ' + what + '…');
+    const keys = ['inicio', 'pedidos', 'mostrador', 'productos', 'inventario', 'compras', 'clientes', 'mensajes', 'promos', 'contenido', 'envios', 'reportes', 'equipo', 'ajustes'];
+    const unread = s.msgs.filter((m) => !m.read && !m.archived).length;
+    const enCurso = s.orders.filter((o) => !o.archived && (o.status === 'paid' || o.status === 'prep' || o.status === 'ready'));
+    const lowN = s.products.filter((p) => p.stock <= p.min).length;
+    const outN = s.products.filter((p) => p.stock <= 0).length;
+    const nav = {}, secF = {};
+    keys.forEach((k) => { nav[k] = { cls: 'nav-i' + (s.sec === k ? ' on' : ''), cur: s.sec === k ? 'page' : 'false', go: goSec(k) }; secF[k] = s.sec === k; });
+    nav.pedidos.hasBadge = enCurso.length > 0; nav.pedidos.badge = enCurso.length;
+    nav.inventario.hasBadge = lowN > 0; nav.inventario.badge = lowN;
+    nav.mensajes.hasBadge = unread > 0; nav.mensajes.badge = unread;
+    const titles = {
+      inicio: ['Inicio', 'Resumen ejecutivo de ventas y operaciones'], pedidos: ['Pedidos', 'Gestión unificada de ventas online, mostrador y WhatsApp'], mostrador: ['Mostrador', 'Terminal de cobro y punto de venta'],
+      productos: ['Catálogo', 'Inventario maestro, márgenes y disponibilidad'], inventario: ['Inventario', 'Control de existencias y arqueo de stock'], compras: ['Compras', 'Gestión de proveedores y órdenes de reposición'],
+      clientes: ['Clientes', 'Base de datos comercial y cuentas corporativas'], mensajes: ['Mensajes', 'Bandeja de consultas web y pedidos mayoristas'], promos: ['Promociones', 'Cupones de descuento y reglas dinámicas'],
+      contenido: ['Contenido web', 'Estructura de catálogo online y banners'], envios: ['Envíos y pagos', 'Logística de entrega y pasarelas activas'], reportes: ['Reportes', 'Análisis de rentabilidad, márgenes y canales'],
+      equipo: ['Equipo', 'Control de accesos y verificación 2FA'], ajustes: ['Ajustes', 'Parámetros fiscales, horarios y notificaciones']
+    };
+
+    const closePal = () => this.setState({ palOpen: false, palQ: '' });
+    const jump = (k) => () => this.setState({ sec: k, palOpen: false, palQ: '', dr: noDr });
+    const pq = s.palQ.trim().toLowerCase();
+    let pitems = [
+      { label: 'Nueva venta en mostrador', hint: 'Acción', go: jump('mostrador') },
+      { label: 'Crear nuevo producto', hint: 'Acción', go: () => { this.setState({ sec: 'productos', palOpen: false, palQ: '' }); this.openProd('new'); } }
+    ];
+    keys.forEach((k) => { pitems.push({ label: 'Ir a ' + titles[k][0], hint: 'Sección', go: jump(k) }); });
+    pitems = pitems.filter((i) => !pq || i.label.toLowerCase().indexOf(pq) >= 0);
+    if (pq.length >= 2) {
+      s.orders.filter((o) => (o.id + ' ' + o.client).toLowerCase().indexOf(pq) >= 0).slice(0, 3).forEach((o) => { pitems.unshift({ label: o.id + ' · ' + o.client, hint: 'Pedido', go: () => this.setState({ sec: 'pedidos', palOpen: false, palQ: '', dr: { kind: 'order', id: o.id } }) }); });
+      s.products.filter((p) => (p.sku + ' ' + p.name).toLowerCase().indexOf(pq) >= 0).slice(0, 3).forEach((p) => { pitems.push({ label: p.name, hint: 'Producto', go: () => this.setState({ sec: 'productos', palOpen: false, palQ: '', dr: { kind: 'product', id: p.sku }, pForm: Object.assign({}, p) }) }); });
+    }
+    pitems = pitems.slice(0, 8);
+    const pal = { isOpen: s.palOpen, q: s.palQ, items: pitems, empty: pitems.length === 0, open: () => this.setState({ palOpen: true, palQ: '' }), close: closePal, setQ: (e) => this.setState({ palQ: e.target.value }), key: (e) => { if (e.key === 'Escape') closePal(); else if (e.key === 'Enter' && pitems[0]) pitems[0].go(); } };
+
+    const st = (k) => M.st[k] || { l: k, c: '' };
+    const closeDr = () => this.setState({ dr: noDr });
+    const live = s.orders.filter((o) => o.status !== 'cancelled');
+    const sold = (o) => o.status !== 'unpaid';
+    const ventasHoy = live.filter((o) => o.created === TODAY && sold(o)).reduce((a, o) => a + tot(o), 0);
+    const ordersHoy = live.filter((o) => o.created === TODAY && sold(o)).length;
+    const porCobrar = s.orders.filter((o) => !o.archived && o.status === 'unpaid').reduce((a, o) => a + tot(o), 0);
+    const nUnpaid = s.orders.filter((o) => !o.archived && o.status === 'unpaid').length;
+    const topMap = {};
+    live.forEach((o) => o.lines.forEach((l) => { const t = topMap[l.sku] || { units: 0, rev: 0, margin: 0 }; t.units += l.qty; t.rev += l.qty * l.price; t.margin += l.qty * (l.price - prOf(l.sku).cost); topMap[l.sku] = t; }));
+    const topArr = Object.keys(topMap).map((k) => ({ sku: k, units: topMap[k].units, rev: topMap[k].rev, margin: topMap[k].margin })).sort((a, b) => b.rev - a.rev);
+    const tp = TODAY.split('-').map(Number);
+    const wk = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'][new Date(tp[0], tp[1] - 1, tp[2]).getDay()];
+
+    // Clean Telemetry Ranges Configuration
+    const chartRangesConfig = {
+      '7d': {
+        sub: 'Facturación diaria de los últimos 7 días',
+        values: [32200, 47900, 40500, 20400, 0, 28400, ventasHoy],
+        labels: ['Mié 07', 'Jue 08', 'Vie 09', 'Sáb 10', 'Dom 11', 'Lun 12', 'Hoy'],
+        fullLabels: ['Miércoles 07 Oct', 'Jueves 08 Oct', 'Viernes 09 Oct', 'Sábado 10 Oct', 'Domingo 11 Oct', 'Lunes 12 Oct', 'Hoy (Martes 13 Oct)'],
+        orders: [12, 17, 14, 7, 0, 10, ordersHoy],
+        total: 169400 + ventasHoy,
+        trend: '+14.8% vs período anterior',
+        trendCls: 'ok',
+        count: (60 + ordersHoy) + ' ventas',
+        avg: money(Math.round((169400 + ventasHoy) / Math.max(1, 60 + ordersHoy)))
+      },
+      '30d': {
+        sub: 'Totales semanales acumulados del mes',
+        values: [118600, 136200, 128300, 168100],
+        labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+        fullLabels: ['Semana 1 (1–7 Oct)', 'Semana 2 (8–14 Oct)', 'Semana 3 (15–21 Oct)', 'Semana 4 (22–28 Oct)'],
+        orders: [41, 49, 45, 58],
+        total: 551200,
+        trend: '+8.2% vs mes anterior',
+        trendCls: 'ok',
+        count: '193 ventas',
+        avg: money(Math.round(551200 / 193))
+      },
+      '90d': {
+        sub: 'Facturación consolidada del trimestre',
+        values: [489300, 512700, 551200],
+        labels: ['Agosto', 'Septiembre', 'Octubre'],
+        fullLabels: ['Agosto 2026', 'Septiembre 2026', 'Octubre 2026'],
+        orders: [168, 181, 193],
+        total: 1553200,
+        trend: '+6.5% vs anterior',
+        trendCls: 'ok',
+        count: '542 ventas',
+        avg: money(Math.round(1553200 / 542))
+      },
+      '12m': {
+        sub: 'Facturación trimestral del ejercicio anual',
+        values: [1365000, 1544000, 1452000, 1497000],
+        labels: ['T4 25', 'T1 26', 'T2 26', 'T3 26'],
+        fullLabels: ['Trimestre 4 2025', 'Trimestre 1 2026', 'Trimestre 2 2026', 'Trimestre 3 2026'],
+        orders: [490, 560, 512, 528],
+        total: 5858000,
+        trend: '+11.3% anualizado',
+        trendCls: 'ok',
+        count: '2.090 ventas',
+        avg: money(Math.round(5858000 / 2090))
+      }
+    };
+
+    const currentRangeData = chartRangesConfig[s.homeRange] || chartRangesConfig['7d'];
+    if (window.CleanTelemetryEngine) {
+      window.CleanTelemetryEngine.setData(currentRangeData);
+    }
+
+    const chartRanges = [['7d', '7D'], ['30d', '30D'], ['90d', '90D'], ['12m', '1A']].map((r) => ({
+      label: r[1],
+      cls: s.homeRange === r[0] ? 'on' : '',
+      pick: () => this.setState({ homeRange: r[0] })
+    }));
+
+    const chartLabels = currentRangeData.labels.map((l, i) => ({
+      text: l,
+      cls: (s.homeRange === '7d' && i === currentRangeData.labels.length - 1) ? 'on' : ''
+    }));
+
+    const ink = {
+      hello: 'Buen día, Mauro',
+      today: wk + ', ' + tp[2] + ' de ' + M.monFull[tp[1] - 1] + ' de ' + tp[0],
+      exportAll: exportToast('resumen-del-dia.pdf'),
+      allReports: goSec('reportes'),
+      chartSub: currentRangeData.sub,
+      chartTotal: money(currentRangeData.total),
+      chartTrend: currentRangeData.trend,
+      chartTrendCls: currentRangeData.trendCls,
+      chartAvg: currentRangeData.avg,
+      chartCount: currentRangeData.count,
+      chartRanges: chartRanges,
+      chartLabels: chartLabels,
+      kpis: [
+        { label: 'Ventas de hoy', value: money(ventasHoy), note: ordersHoy + ' cobradas en mostrador y web', cls: '', go: goSec('pedidos', { oTab: 'todos', oQ: '', oSt: 'todos', oCh: 'todos' }) },
+        { label: 'Pedidos en curso', value: String(enCurso.length), note: 'En preparación o listos para retiro', cls: enCurso.length ? 'hot' : '', go: goSec('pedidos', { oTab: 'curso', oQ: '', oSt: 'todos', oCh: 'todos' }) },
+        { label: 'Stock bajo', value: String(lowN), note: pl(outN, 'producto agotado', 'productos agotados'), cls: lowN ? 'hot' : '', go: goSec('inventario', { iTab: 'bajo' }) },
+        { label: 'Por cobrar', value: money(porCobrar), note: pl(nUnpaid, 'orden pendiente', 'órdenes pendientes'), cls: '', go: goSec('pedidos', { oTab: 'sinpagar', oQ: '', oSt: 'todos', oCh: 'todos' }) }
+      ],
+      top: topArr.slice(0, 5).map((t) => { const p = prOf(t.sku); return { name: p.name, sku: t.sku, units: t.units, rev: money(t.rev), ini: ini(p), hasCover: !!p.cover, noCover: !p.cover, cover: p.cover || '' }; }),
+      tasks: [],
+      feed: [
+        { when: '09:12', text: 'Pedido P-2051 cobrado por Mercado Pago' },
+        { when: '08:40', text: 'Venta presencial en mostrador P-2047 · $ 1.130' },
+        { when: '08:15', text: 'Consulta mayorista por precio por kilo recibida' },
+        { when: '07:30', text: 'Tueste del día: 24 kg de Blend Montevideo (lote 1029)' },
+        { when: 'Ayer', text: 'Hornera Cordón confirmó su pedido semanal' },
+        { when: 'Ayer', text: 'Orden OC-112 enviada a Café Verde del Sur' }
+      ]
+    };
+
+    if (nUnpaid > 0) ink.tasks.push({ cls: 'warn', text: pl(nUnpaid, 'pedido esperando pago', 'pedidos esperando pago'), sub: 'Seguimiento pendiente con Luciano Pérez', go: goSec('pedidos', { oTab: 'sinpagar', oQ: '', oSt: 'todos', oCh: 'todos' }) });
+    if (outN > 0) ink.tasks.push({ cls: 'bad', text: pl(outN, 'producto agotado', 'productos agotados'), sub: (s.products.find((p) => p.stock <= 0) || { name: 'Un producto' }).name + ' requiere reposición urgente', go: goSec('inventario', { iTab: 'agotado' }) });
+    if (lowN - outN > 0) ink.tasks.push({ cls: 'lag', text: pl(lowN - outN, 'producto en o bajo stock mínimo', 'productos en o bajo stock mínimo'), sub: 'Sugerencias listas para emitir orden', go: goSec('compras', { cTab: 'oc' }) });
+    if (unread > 0) ink.tasks.push({ cls: 'info', text: pl(unread, 'mensaje sin responder', 'mensajes sin responder'), sub: 'Incluye cotización de Cafetería Lumbre', go: goSec('mensajes', { mTab: 'sin' }) });
+    const noMfa = s.users.filter((u) => !u.mfa).length;
+    if (noMfa > 0) ink.tasks.push({ cls: 'warn', text: pl(noMfa, 'usuario con 2FA pendiente', 'usuarios con 2FA pendiente'), sub: 'Pablo Núñez (Depósito)', go: goSec('equipo') });
+    ink.noTasks = ink.tasks.length === 0;
+
+    const oq = s.oQ.trim().toLowerCase();
+    const inTab = (o) => (s.oTab === 'curso' ? (!o.archived && (o.status === 'paid' || o.status === 'prep' || o.status === 'ready')) : s.oTab === 'sinpagar' ? (!o.archived && o.status === 'unpaid') : s.oTab === 'todos' ? !o.archived : o.archived);
+    const ofilt = s.orders.filter((o) => {
+      if (!inTab(o)) return false;
+      if (s.oSt !== 'todos' && o.status !== s.oSt) return false;
+      if (s.oCh !== 'todos' && o.ch !== s.oCh) return false;
+      if (oq && (o.id + ' ' + o.client + ' ' + o.lines.map((l) => l.name).join(' ')).toLowerCase().indexOf(oq) < 0) return false;
+      return true;
+    });
+    const selIds = s.sel.filter((id) => s.orders.some((o) => o.id === id));
+    const od = {
+      tabs: [['curso', 'En curso', enCurso.length], ['sinpagar', 'Sin pagar', nUnpaid], ['todos', 'Todos', s.orders.filter((o) => !o.archived).length], ['archivo', 'Archivados', s.orders.filter((o) => o.archived).length]].map((t) => ({ label: t[1], n: t[2], cls: s.oTab === t[0] ? 'on' : '', pick: () => this.setState({ oTab: t[0], sel: [] }) })),
+      q: s.oQ, st: s.oSt, ch: s.oCh, setQ: (e) => this.setState({ oQ: e.target.value }), setSt: (e) => this.setState({ oSt: e.target.value }), setCh: (e) => this.setState({ oCh: e.target.value }),
+      hasFilters: !!(s.oQ || s.oSt !== 'todos' || s.oCh !== 'todos'), clear: () => this.setState({ oQ: '', oSt: 'todos', oCh: 'todos' }),
+      count: ofilt.length + (ofilt.length === 1 ? ' pedido' : ' pedidos'), empty: ofilt.length === 0,
+      exportCsv: () => this.toast('Exportando pedidos a CSV'),
+      hasSel: selIds.length > 0, selCount: selIds.length, clearSel: () => this.setState({ sel: [] }),
+      bulkPrint: () => this.toast('Imprimiendo remitos seleccionados…'),
+      bulkArchive: () => { this.setState({ orders: s.orders.map((o) => (selIds.indexOf(o.id) >= 0 ? Object.assign({}, o, { archived: true }) : o)), sel: [] }); this.toast(selIds.length + ' pedidos archivados'); },
+      allChecked: ofilt.length > 0 && ofilt.every((o) => selIds.indexOf(o.id) >= 0),
+      toggleAll: () => { const all = ofilt.length > 0 && ofilt.every((o) => selIds.indexOf(o.id) >= 0); this.setState({ sel: all ? [] : ofilt.map((o) => o.id) }); },
+      rows: ofilt.map((o) => {
+        const m = st(o.status), checked = selIds.indexOf(o.id) >= 0;
+        return {
+          code: o.id, ch: o.ch === 'Web' ? 'Tienda online' : o.ch, when: o.when, client: o.client, method: o.method, first: o.lines[0].name, more: o.lines.length > 1 ? '+ ' + (o.lines.length - 1) + ' más · ' + units(o) + ' u.' : units(o) + ' u.',
+          delivery: o.delivery, total: money(tot(o)), stLabel: m.l, stCls: m.c, checked: checked, cls: checked ? 'on' : '', stop: (e) => e.stopPropagation(),
+          toggle: () => this.setState({ sel: checked ? selIds.filter((x) => x !== o.id) : selIds.concat([o.id]) }), open: () => this.setState({ dr: { kind: 'order', id: o.id } })
+        };
+      })
+    };
+
+    const dk = s.dr.kind;
+    const dr = { order: dk === 'order', client: dk === 'client', product: dk === 'product', close: closeDr };
+    const osel = dk === 'order' ? s.orders.find((o) => o.id === s.dr.id) : null;
+    let ob = {};
+    if (osel) {
+      const o = osel, m = st(o.status), nx = this.nextOf(o), cli = s.clients.find((c) => c.name === o.client);
+      ob = {
+        code: o.id, stLabel: m.l, stCls: m.c, ch: o.ch === 'Web' ? 'Tienda online' : o.ch, when: o.when, client: o.client, method: o.method,
+        lines: o.lines.map((l) => { const p = prOf(l.sku); return { name: l.name, qty: l.qty, price: money(l.price), sub: money(l.qty * l.price), ini: ini(p) }; }),
+        sub: money(sub(o)), ship: o.ship ? money(o.ship) : 'Gratis', total: money(tot(o)), delivery: o.delivery, addr: o.addr,
+        email: cli ? cli.email : '', mailto: 'mailto:' + (cli ? cli.email : '') + '?subject=' + encodeURIComponent('Tu pedido ' + o.id),
+        openClient: () => { if (cli) this.setState({ dr: { kind: 'client', id: cli.name } }); else this.toast('Este cliente no tiene ficha asociada'); },
+        hasNote: !!o.note, note: o.note, ev: o.ev.map((e) => ({ date: e[0], text: e[1] })),
+        hasNext: !!nx, nextLabel: nx ? nx[1] : '', next: () => this.advance(o.id),
+        print: exportToast('remito-' + o.id + '.pdf'),
+        archLabel: o.archived ? 'Restaurar' : 'Archivar',
+        archive: () => { this.updOrder(o.id, (x) => { x.archived = !x.archived; return x; }); this.toast(o.archived ? 'Pedido restaurado' : 'Pedido archivado'); },
+        canCancel: o.status !== 'done' && o.status !== 'cancelled',
+        cancel: () => this.setState({ cf: { act: 'cancel', id: o.id, title: 'Cancelar ' + o.id, body: 'Se cancelará el pedido y las ' + units(o) + ' unidades volverán al stock.', label: 'Cancelar pedido' } })
+      };
+    }
+
+    const ps = s.pos;
+    const cart = ps.cart.map((c) => ({ c: c, p: prOf(c.sku) }));
+    const cartTotal = cart.reduce((a, x) => a + x.c.qty * x.p.price, 0);
+    const cartUnits = cart.reduce((a, x) => a + x.c.qty, 0);
+    const setPos = (o) => this.setState({ pos: Object.assign({}, ps, o) });
+    const pqq = ps.q.trim().toLowerCase();
+    const pitemsAll = s.products.filter((p) => (ps.cat === 'todas' || p.cat === ps.cat) && (!pqq || (p.name + ' ' + p.sku).toLowerCase().indexOf(pqq) >= 0));
+    const inCart = (sku) => { const x = ps.cart.find((c) => c.sku === sku); return x ? x.qty : 0; };
+    const changeQty = (sku, d) => { const p = prOf(sku); const cur = inCart(sku); const nq = Math.min(p.stock, cur + d); let nc; if (nq <= 0) nc = ps.cart.filter((c) => c.sku !== sku); else if (cur === 0) nc = ps.cart.concat([{ sku: sku, qty: nq }]); else nc = ps.cart.map((c) => (c.sku === sku ? { sku: sku, qty: nq } : c)); if (d > 0 && cur >= p.stock) this.toast('No hay más stock de ' + p.name); setPos({ cart: nc }); };
+    const cash = Number(ps.cash);
+    const isCash = ps.method === 'Efectivo';
+    const caja = ['Efectivo', 'Tarjeta', 'Transferencia', 'Mercado Pago'].map((m) => ({ label: m, val: money(live.filter((o) => o.ch === 'Mostrador' && o.created === TODAY && o.method === m).reduce((a, o) => a + tot(o), 0)) }));
+    const cajaOrders = live.filter((o) => o.ch === 'Mostrador' && o.created === TODAY);
+    const psv = {
+      q: ps.q, setQ: (e) => setPos({ q: e.target.value }),
+      cats: ['todas'].concat(s.cats.map((c) => c.name)).map((c) => ({ label: c === 'todas' ? 'Todas' : c, cls: ps.cat === c ? 'on' : '', pick: () => setPos({ cat: c }) })),
+      items: pitemsAll.map((p) => { const q = inCart(p.sku); const stt = this.stockSt(p); return { name: p.name, price: money(p.price), ini: ini(p), hasCover: !!p.cover, noCover: !p.cover, cover: p.cover || '', out: p.stock <= 0 || q >= p.stock, stLabel: p.stock <= 0 ? 'Agotado' : (p.stock - q) + ' disp.', stCls: stt.c, add: () => changeQty(p.sku, 1) }; }),
+      empty: pitemsAll.length === 0,
+      cart: cart.map((x) => ({ name: x.p.name, unit: money(x.p.price), qty: x.c.qty, sub: money(x.c.qty * x.p.price), minus: () => changeQty(x.c.sku, -1), plus: () => changeQty(x.c.sku, 1) })),
+      hasCart: cart.length > 0, noCart: cart.length === 0, empty0: () => setPos({ cart: [], cash: '' }),
+      units: cartUnits + (cartUnits === 1 ? ' unidad' : ' unidades'), total: money(cartTotal),
+      methods: ['Efectivo', 'Tarjeta', 'Transferencia', 'Mercado Pago'].map((m) => ({ label: m, cls: ps.method === m ? 'on' : '', pick: () => setPos({ method: m }) })),
+      isCash: isCash, cash: ps.cash, setCash: (e) => setPos({ cash: e.target.value }),
+      hasChange: isCash && ps.cash !== '' && cart.length > 0, changeCls: cash >= cartTotal ? 'ok' : 'bad', change: cash >= cartTotal ? 'Vuelto: ' + money(cash - cartTotal) : 'Faltan ' + money(cartTotal - cash),
+      client: ps.client, clientOpts: [{ v: 'Consumidor final' }].concat(s.clients.map((c) => ({ v: c.name }))), setClient: (e) => setPos({ client: e.target.value }),
+      invalid: cart.length === 0 || (isCash && ps.cash !== '' && cash < cartTotal), charge: () => this.chargePos(),
+      caja: caja, cajaTotal: money(cajaOrders.reduce((a, o) => a + tot(o), 0)), cajaN: cajaOrders.length + ' ventas',
+      closeCash: () => this.setState({ cf: { act: 'closeCash', title: 'Cierre de caja', body: 'Se registrará el cierre con ' + cajaOrders.length + ' transacciones por ' + money(cajaOrders.reduce((a, o) => a + tot(o), 0)) + '.', label: 'Confirmar cierre' } })
+    };
+
+    const pkq = s.pQ.trim().toLowerCase();
+    const prods = s.products.filter((p) => (s.pCat === 'todas' || p.cat === s.pCat) && (s.pStock === 'todos' || (s.pStock === 'bajo' && p.stock <= p.min) || (s.pStock === 'agotado' && p.stock <= 0) || (s.pStock === 'oculto' && !p.visible)) && (!pkq || (p.name + ' ' + p.sku + ' ' + supOf(p.sup).name).toLowerCase().indexOf(pkq) >= 0));
+    const pk = {
+      q: s.pQ, setQ: (e) => this.setState({ pQ: e.target.value }), cat: s.pCat, setCat: (e) => this.setState({ pCat: e.target.value }), stock: s.pStock, setStock: (e) => this.setState({ pStock: e.target.value }),
+      catOpts: s.cats.map((c) => ({ v: c.name })), count: prods.length + ' artículos', empty: prods.length === 0, add: () => this.openProd('new'),
+      rows: prods.map((p) => {
+        const stt = this.stockSt(p), idx = s.products.indexOf(p), cap = Math.max(p.min * 3, p.stock, 1), pct = Math.min(100, Math.round(p.stock / cap * 100));
+        return {
+          sku: p.sku, name: p.name, cat: p.cat, ini: ini(p),
+          hasCover: !!p.cover, noCover: !p.cover, cover: p.cover || '',
+          sup: supOf(p.sup).name, price: money(p.price), margin: p.price ? Math.round((p.price - p.cost) / p.price * 100) + '%' : '—',
+          stock: p.stock, stLabel: stt.l, stCls: stt.c, barCls: p.stock <= 0 ? 'full' : p.stock <= p.min ? 'near' : 'paid', pct: pct, visible: p.visible, swCls: p.visible ? 'on' : '',
+          toggleVisible: this.tgl('products', idx, 'visible'), stop: (e) => e.stopPropagation(), open: () => this.openProd(p.sku)
+        };
+      })
+    };
+    const pf = s.pForm || {};
+    const coverSrc = pf.cover || '';
+    const gallery = (pf.gallery && Array.isArray(pf.gallery)) ? pf.gallery.slice(0, 4) : [];
+    const pe = {
+      heading: s.dr.id === 'new' ? 'Nuevo producto' : 'Editar producto', f: pf, set: this.mkSet('pForm', ['name', 'sku', 'cat', 'sup', 'price', 'cost', 'stock', 'min'], ['price', 'cost', 'stock', 'min']),
+      ini: (pf.sku || pf.name || '··').slice(0, 2).toUpperCase(), priceLabel: money(pf.price || 0),
+      marginLabel: pf.price > 0 ? 'Margen: ' + Math.round((pf.price - pf.cost) / pf.price * 100) + '% · ganancia: ' + money(pf.price - pf.cost) + ' / u.' : 'Definí el precio para calcular el margen',
+      catOpts: s.cats.map((c) => ({ v: c.name })), supOpts: s.suppliers.map((x) => ({ v: x.id, l: x.name })),
+      swVis: pf.visible ? 'on' : '', swFeat: pf.featured ? 'on' : '',
+      toggleVisible: () => this.setState({ pForm: Object.assign({}, pf, { visible: !pf.visible }) }), toggleFeatured: () => this.setState({ pForm: Object.assign({}, pf, { featured: !pf.featured }) }),
+      invalid: !(pf.name && pf.name.trim().length > 2) || !(pf.sku && pf.sku.trim().length >= 3) || !(pf.price > 0) || (s.dr.id === 'new' && s.products.some((p) => p.sku === (pf.sku || '').trim().toUpperCase())),
+      save: () => this.saveProd(), canDelete: s.dr.id !== 'new',
+      remove: () => this.setState({ cf: { act: 'delProd', id: s.dr.id, title: 'Eliminar producto', body: 'Se eliminará el producto del catálogo.', label: 'Eliminar' } }),
+
+      hasCover: !!coverSrc, noCover: !coverSrc, coverSrc: coverSrc,
+      uploadCover: (e) => this.handleCoverUpload(e),
+      removeCover: () => this.removeCoverImage(),
+      galleryItems: gallery.map((src, gidx) => ({
+        src: src,
+        makeCover: () => this.promoteSampleToCover(gidx),
+        remove: () => this.removeSampleImage(gidx)
+      })),
+      galleryCount: gallery.length,
+      canAddGallery: gallery.length < 4,
+      uploadGallery: (e) => this.handleGalleryUpload(e)
+    };
+
+    const tabOk = (p) => (s.iTab === 'bajo' ? p.stock <= p.min : s.iTab === 'agotado' ? p.stock <= 0 : true);
+    const invRows = s.products.filter(tabOk).sort((a, b) => (a.stock / (a.min || 1)) - (b.stock / (b.min || 1)));
+    const adjP = s.adj ? prOf(s.adj.sku) : null;
+    const iv = {
+      kpis: [
+        { label: 'Valoración total', value: money(s.products.reduce((a, p) => a + p.stock * p.cost, 0)), note: 'A precio de costo', cls: '', go: goSec('inventario', { iTab: 'todos' }) },
+        { label: 'Unidades en depósito', value: s.products.reduce((a, p) => a + p.stock, 0).toLocaleString('es-UY'), note: s.products.length + ' artículos en catálogo', cls: '', go: goSec('productos') },
+        { label: 'Stock bajo', value: String(lowN), note: 'En o por debajo del mínimo', cls: lowN ? 'hot' : '', go: goSec('inventario', { iTab: 'bajo' }) },
+        { label: 'Agotados', value: String(outN), note: 'Artículos sin existencia', cls: outN ? 'hot' : '', go: goSec('inventario', { iTab: 'agotado' }) }
+      ],
+      tabs: [['todos', 'Todos', s.products.length], ['bajo', 'Stock bajo', lowN], ['agotado', 'Agotados', outN]].map((t) => ({ label: t[1], n: t[2], cls: s.iTab === t[0] ? 'on' : '', pick: () => this.setState({ iTab: t[0] }) })),
+      empty: invRows.length === 0,
+      rows: invRows.map((p) => {
+        const stt = this.stockSt(p);
+        return { sku: p.sku, name: p.name, ini: ini(p), hasCover: !!p.cover, noCover: !p.cover, cover: p.cover || '', stock: p.stock, min: p.min, stLabel: stt.l, stCls: stt.c,
+          minus: () => this.setState(this.stockPatch([{ sku: p.sku, delta: -1 }], 'Ajuste manual')), plus: () => this.setState(this.stockPatch([{ sku: p.sku, delta: 1 }], 'Ajuste manual')),
+          adjust: () => this.setState({ adj: { sku: p.sku, qty: p.stock, reason: 'Conteo físico' } }) };
+      }),
+      moves: s.moves.slice(0, 8).map((m) => ({ name: m.name, reason: m.reason, when: m.when, delta: (m.delta > 0 ? '+' : '') + m.delta, cls: m.delta > 0 ? 'ok' : 'warn' }))
+    };
+    const ad = {
+      isOpen: !!s.adj, close: () => this.setState({ adj: null }), name: adjP ? adjP.name : '', sku: adjP ? adjP.sku : '', ini: adjP ? ini(adjP) : '', hasCover: !!(adjP && adjP.cover), noCover: !(adjP && adjP.cover), cover: (adjP && adjP.cover) || '',
+      current: adjP ? adjP.stock : 0, qty: s.adj ? s.adj.qty : 0, reason: s.adj ? s.adj.reason : '',
+      minus: () => this.setState({ adj: Object.assign({}, s.adj, { qty: Math.max(0, s.adj.qty - 1) }) }), plus: () => this.setState({ adj: Object.assign({}, s.adj, { qty: s.adj.qty + 1 }) }),
+      setReason: (e) => this.setState({ adj: Object.assign({}, s.adj, { reason: e.target.value }) }),
+      same: !s.adj || !adjP || s.adj.qty === adjP.stock,
+      diff: s.adj && adjP ? (s.adj.qty === adjP.stock ? 'Sin variación' : (s.adj.qty > adjP.stock ? '+' : '') + (s.adj.qty - adjP.stock) + ' unidades') : '', diffCls: s.adj && adjP && s.adj.qty < adjP.stock ? 'warn' : 'ok',
+      save: () => { const d = s.adj.qty - adjP.stock; this.setState(Object.assign({ adj: null }, this.stockPatch([{ sku: adjP.sku, delta: d }], s.adj.reason))); this.toast('Stock de ' + adjP.name + ' actualizado'); }
+    };
+
+    const sugBy = s.suppliers.map((x) => ({ x: x, items: s.products.filter((p) => p.sup === x.id && p.stock <= p.min) })).filter((g) => g.items.length > 0);
+    const poCost = (po) => po.lines.reduce((a, l) => a + l.qty * prOf(l.sku).cost, 0);
+    const poSt = { draft: { l: 'Borrador', c: '' }, sent: { l: 'Enviada', c: 'info' }, received: { l: 'Recibida', c: 'ok' } };
+    const cpv = {
+      tabs: [['oc', 'Órdenes de compra'], ['prov', 'Proveedores']].map((t) => ({ label: t[1], cls: s.cTab === t[0] ? 'on' : '', pick: () => this.setState({ cTab: t[0] }) })),
+      oc: s.cTab === 'oc', prov: s.cTab === 'prov', hasSug: sugBy.length > 0,
+      sugs: sugBy.map((g) => { const lines = g.items.map((p) => ({ qty: Math.max(p.min * 2 - p.stock, 1), p: p })); return { sup: g.x.name, items: g.items.map((p) => p.name + ' (' + p.stock + '/' + p.min + ')').join(' · '), cost: money(lines.reduce((a, l) => a + l.qty * l.p.cost, 0)), create: () => this.createPo(g.x.id) }; }),
+      noOrders: s.pors.length === 0,
+      orders: s.pors.map((po) => ({
+        code: po.id, sup: supOf(po.sup).name, lines: po.lines.length + ' artículos · ' + po.lines.reduce((a, l) => a + l.qty, 0) + ' u.', cost: money(poCost(po)), eta: po.eta ? this.dl(po.eta) : 'Borrador',
+        stLabel: poSt[po.status].l, stCls: poSt[po.status].c, canSend: po.status === 'draft', canReceive: po.status === 'sent', canDelete: po.status === 'draft',
+        send: () => { this.setState({ pors: s.pors.map((p) => (p.id === po.id ? Object.assign({}, p, { status: 'sent', eta: '2026-10-20' }) : p)) }); this.toast(po.id + ' enviada a ' + supOf(po.sup).name); },
+        receive: () => this.receivePo(po.id),
+        remove: () => this.setState({ cf: { act: 'delPo', id: po.id, title: 'Eliminar ' + po.id, body: 'Se descartará este borrador.', label: 'Eliminar' } })
+      })),
+      suppliers: s.suppliers.map((x) => { const ps2 = s.products.filter((p) => p.sup === x.id); const low = ps2.filter((p) => p.stock <= p.min).length; const cs = []; ps2.forEach((p) => { if (cs.indexOf(p.cat) < 0) cs.push(p.cat); }); return { name: x.name, lead: x.lead, contact: x.contact, phone: x.phone, mailto: 'mailto:' + x.email, cats: cs.map((t) => ({ t: t })), products: ps2.length, low: low ? low + ' bajo mínimo' : 'sin faltantes', create: () => this.createPo(x.id) }; })
+    };
+
+    const clq = s.cliQ.trim().toLowerCase();
+    const cstat = (c) => { const os = live.filter((o) => o.client === c.name && sold(o)); const spent = os.reduce((a, o) => a + tot(o), 0); return { n: os.length, spent: spent, avg: os.length ? spent / os.length : 0 }; };
+    const crows = s.clients.filter((c) => (s.cliType === 'todos' || c.type === s.cliType) && (!clq || (c.name + ' ' + c.email + ' ' + c.city).toLowerCase().indexOf(clq) >= 0));
+    const typeCls = (t) => (t === 'Cafetería' ? 'lag' : t === 'Empresa' ? 'acc' : '');
+    const cl = {
+      q: s.cliQ, setQ: (e) => this.setState({ cliQ: e.target.value }), count: crows.length + ' clientes', empty: crows.length === 0, exportCsv: exportToast('clientes.csv'),
+      types: ['todos', 'Minorista', 'Cafetería', 'Empresa'].map((t) => ({ label: t === 'todos' ? 'Todos' : t, cls: s.cliType === t ? 'on' : '', pick: () => this.setState({ cliType: t }) })),
+      rows: crows.map((c) => { const t = cstat(c); return { name: c.name, ini: this.initials(c.name), email: c.email, type: c.type, typeCls: typeCls(c.type), city: c.city, orders: t.n, spent: t.spent ? money(t.spent) : '—', open: () => this.setState({ dr: { kind: 'client', id: c.name } }) }; })
+    };
+    const csel = dk === 'client' ? s.clients.find((c) => c.name === s.dr.id) : null;
+    let cd = {};
+    if (csel) {
+      const t = cstat(csel);
+      cd = {
+        name: csel.name, ini: this.initials(csel.name), type: csel.type, city: csel.city, first: csel.name.split(' ')[0],
+        orders: t.n, spent: t.spent ? money(t.spent) : '—', avg: t.avg ? money(t.avg) : '—', email: csel.email, phone: csel.phone, mailto: 'mailto:' + csel.email, note: csel.note,
+        setNote: (e) => { const v = e.target.value; this.setState({ clients: s.clients.map((c) => (c.name === csel.name ? Object.assign({}, c, { note: v }) : c)) }); },
+        orderList: s.orders.filter((o) => o.client === csel.name).map((o) => ({ code: o.id, first: o.lines[0].name, date: o.when, total: money(tot(o)), stLabel: st(o.status).l, stCls: st(o.status).c, open: () => this.setState({ dr: { kind: 'order', id: o.id } }) })),
+        noOrders: !s.orders.some((o) => o.client === csel.name),
+        sell: () => { this.setState({ sec: 'mostrador', dr: noDr, pos: Object.assign({}, ps, { client: csel.name }) }); }
+      };
+    }
+
+    const mList = s.msgs.filter((i) => (s.mTab === 'sin' ? (!i.read && !i.archived) : s.mTab === 'todas' ? !i.archived : i.archived));
+    const mCat = (c) => (c === 'Mayorista' ? 'lag' : c === 'Reclamo' ? 'bad' : '');
+    const mdet = s.msgs.find((i) => i.id === s.mSel);
+    const iq = {
+      tabs: [['sin', 'Sin leer', s.msgs.filter((i) => !i.read && !i.archived).length], ['todas', 'Todos', s.msgs.filter((i) => !i.archived).length], ['arch', 'Archivados', s.msgs.filter((i) => i.archived).length]].map((t) => ({ label: t[1], n: t[2], cls: s.mTab === t[0] ? 'on' : '', pick: () => this.setState({ mTab: t[0] }) })),
+      list: mList.map((m) => ({ name: m.name, subject: m.subject, when: m.when, cat: m.cat, catCls: mCat(m.cat), cls: (m.read ? '' : 'unread ') + (m.id === s.mSel ? 'on' : ''), dot: m.read ? 'read' : '', pick: () => this.setState({ mSel: m.id, msgs: s.msgs.map((x) => (x.id === m.id ? Object.assign({}, x, { read: true }) : x)) }) })),
+      empty: mList.length === 0, has: !!mdet, none: !mdet, d: {}
+    };
+    if (mdet) {
+      iq.d = {
+        subject: mdet.subject, name: mdet.name, email: mdet.email, when: mdet.when, cat: mdet.cat, catCls: mCat(mdet.cat), body: mdet.body, mailto: 'mailto:' + mdet.email + '?subject=' + encodeURIComponent('Re: ' + mdet.subject),
+        readLabel: mdet.read ? 'Marcar no leído' : 'Marcar leído', toggleRead: () => this.setState({ msgs: s.msgs.map((x) => (x.id === mdet.id ? Object.assign({}, x, { read: !x.read }) : x)) }),
+        archLabel: mdet.archived ? 'Desarchivar' : 'Archivar', archive: () => { this.setState({ msgs: s.msgs.map((x) => (x.id === mdet.id ? Object.assign({}, x, { archived: !x.archived }) : x)) }); this.toast(mdet.archived ? 'Mensaje restaurado' : 'Mensaje archivado'); }
+      };
+    }
+
+    const cpf = s.cpForm;
+    const pr = {
+      coupons: s.coupons.map((c, i) => ({ code: c.code, value: c.type === 'pct' ? c.value + '%' : money(c.value), uses: c.used + ' / ' + c.max, pct: Math.round(c.used / c.max * 100), until: 'hasta ' + this.dl(c.until), active: c.active, swCls: c.active ? 'on' : '', toggle: this.tgl('coupons', i, 'active'), remove: () => this.setState({ cf: { act: 'delCoupon', id: c.code, title: 'Eliminar cupón', body: 'El código dejará de estar vigente.', label: 'Eliminar' } }) })),
+      rules: s.rules.map((r, i) => ({ label: r.label, desc: r.desc, on: r.on, swCls: r.on ? 'on' : '', toggle: this.tgl('rules', i, 'on') })),
+      f: cpf, set: this.mkSet('cpForm', ['code', 'type', 'value', 'max', 'until'], ['value', 'max']),
+      invalid: cpf.code.trim().length < 3 || !(cpf.value > 0) || !(cpf.max > 0) || s.coupons.some((c) => c.code === cpf.code.trim().toUpperCase()),
+      create: () => { this.setState({ coupons: s.coupons.concat([{ code: cpf.code.trim().toUpperCase(), type: cpf.type, value: cpf.value, used: 0, max: cpf.max, until: cpf.until, active: true }]), cpForm: { code: '', type: 'pct', value: 10, max: 50, until: '2026-12-31' } }); this.toast('Cupón activado'); }
+    };
+
+    const banVis = s.banners.filter((b) => b.visible).length, faqVis = s.faqs.filter((f) => f.visible).length;
+    const ct = {
+      tabs: [['cats', 'Categorías'], ['banners', 'Banners'], ['faq', 'Preguntas frecuentes']].map((t) => ({ label: t[1], cls: s.ctTab === t[0] ? 'on' : '', pick: () => this.setState({ ctTab: t[0] }) })),
+      cats: s.ctTab === 'cats', banners: s.ctTab === 'banners', faq: s.ctTab === 'faq',
+      catList: s.cats.map((c, i) => ({ name: c.name, ini: c.name.slice(0, 2), n: s.products.filter((p) => p.cat === c.name).length, visible: c.visible, swCls: c.visible ? 'on' : '', toggle: this.tgl('cats', i, 'visible'), up: this.mov('cats', i, -1), down: this.mov('cats', i, 1) })),
+      banNote: banVis + ' banners activos en la web', banList: s.banners.map((b, i) => ({ title: b.title, sub: b.sub, visible: b.visible, swCls: b.visible ? 'on' : '', toggle: this.tgl('banners', i, 'visible'), up: this.mov('banners', i, -1), down: this.mov('banners', i, 1) })),
+      faqNote: faqVis > 0 ? faqVis + ' preguntas publicadas' : 'Sección oculta por falta de preguntas activas', faqs: s.faqs.map((f, i) => ({ q: f.q, a: f.a, visible: f.visible, swCls: f.visible ? 'on' : '', toggle: this.tgl('faqs', i, 'visible'), up: this.mov('faqs', i, -1), down: this.mov('faqs', i, 1) }))
+    };
+
+    const sh = {
+      zones: s.zones.map((z, i) => ({ zone: z.zone, cost: z.cost, free: z.free, active: z.active, swCls: z.active ? 'on' : '', toggle: this.tgl('zones', i, 'active', true), setCost: this.setIdx('zones', i, 'cost', true, true), setFree: this.setIdx('zones', i, 'free', true, true) })),
+      methods: s.payMethods.map((m, i) => ({ label: m.label, desc: m.desc, on: m.on, swCls: m.on ? 'on' : '', toggle: this.tgl('payMethods', i, 'on', true) })),
+      pick: s.pick, pickCls: s.pick ? 'on' : '', togglePick: () => this.setState({ pick: !s.pick, dirty: true }), pickMsg: s.pickMsg, setPickMsg: (e) => this.setState({ pickMsg: e.target.value, dirty: true })
+    };
+
+    const RD = {
+      '7d': { rev: 190300, n: 66, bars: [['Mié', 32200], ['Jue', 47900], ['Vie', 40500], ['Sáb', 20400], ['Dom', 0], ['Lun', 28400], ['Mar', 20900]] },
+      '30d': { rev: 551200, n: 193, bars: [['Sem 1', 118600], ['Sem 2', 136200], ['Sem 3', 128300], ['Sem 4', 168100]] },
+      '90d': { rev: 1553200, n: 542, bars: [['Ago', 489300], ['Sep', 512700], ['Oct*', 551200]] },
+      '12m': { rev: 5858000, n: 2090, bars: [['T4', 1365000], ['T1', 1544000], ['T2', 1452000], ['T3', 1497000]] }
+    };
+    const rd = RD[s.rRange];
+    const barsOf = (arr, fmt) => { const mx = Math.max.apply(null, arr.map((x) => x[1])) || 1; return arr.map((x) => ({ label: x[0], val: fmt(x[1]), pct: Math.round(x[1] / mx * 100), h: Math.max(4, Math.round(x[1] / mx * 150)) })); };
+    const kfmt = (n) => (n >= 1000 ? '$ ' + (n / 1000).toFixed(1) + 'k' : '$ ' + n);
+    const mTot = topArr.reduce((a, t) => a + t.margin, 0), rTot = topArr.reduce((a, t) => a + t.rev, 0);
+    const rp = {
+      ranges: [['7d', '7 días'], ['30d', '30 días'], ['90d', '90 días'], ['12m', '12 meses']].map((r) => ({ label: r[1], cls: s.rRange === r[0] ? 'on' : '', pick: () => this.setState({ rRange: r[0] }) })),
+      exportCsv: exportToast('reporte-ventas.csv'),
+      kpis: [{ label: 'Ventas brutas', value: money(rd.rev), note: 'Facturación del período' }, { label: 'Órdenes', value: String(rd.n), note: 'Todos los canales' }, { label: 'Ticket promedio', value: money(rd.rev / rd.n), note: 'Por transacción' }, { label: 'Margen global', value: rTot ? Math.round(mTot / rTot * 100) + '%' : '—', note: 'Rentabilidad comercial' }],
+      bars: barsOf(rd.bars, kfmt),
+      cats: barsOf([['Formato 1 kg', rd.rev * 0.34], ['Blends', rd.rev * 0.21], ['Origen único', rd.rev * 0.2], ['Métodos', rd.rev * 0.1], ['Accesorios', rd.rev * 0.08], ['Insumos', rd.rev * 0.07]], (v) => money(v)),
+      chan: barsOf([['Mayorista · WhatsApp', 46], ['Tienda online', 36], ['Mostrador', 18]], (v) => v + '%'),
+      margin: barsOf(topArr.slice().sort((a, b) => b.margin - a.margin).slice(0, 5).map((t) => [prOf(t.sku).name, t.margin]), (v) => money(v))
+    };
+
+    const roleName = (r) => (M.roles.find((x) => x[0] === r) || [r, r])[1];
+    const eqf = s.inv;
+    const eq = {
+      roleOpts: M.roles.map((r) => ({ v: r[0], l: r[1] })),
+      users: s.users.map((u, i) => ({
+        name: u.name, email: u.email, ini: this.initials(u.name), role: u.role, last: u.last, mfa: u.mfa ? 'Activo' : 'Pendiente', mfaCls: u.mfa ? 'ok' : 'warn',
+        setRole: (e) => { const v = e.target.value; this.setState({ users: s.users.map((x, j) => (j === i ? Object.assign({}, x, { role: v }) : x)) }); this.toast('Rol actualizado para ' + u.name); },
+        resetMfa: () => { this.setState({ users: s.users.map((x, j) => (j === i ? Object.assign({}, x, { mfa: false }) : x)) }); this.toast('2FA reiniciado para ' + u.name); },
+        remove: () => this.setState({ cf: { act: 'delUser', id: u.email, title: 'Revocar acceso', body: 'Se revocará el acceso de ' + u.name + '.', label: 'Revocar acceso' } })
+      })),
+      roles: M.roles.map((r) => ({ label: r[1] })),
+      matrix: M.mods.map((m) => ({ label: m[1], cells: M.roles.map((r) => { const locked = r[0] === 'admin'; const on = locked ? true : !!(s.perms[r[0]] || {})[m[0]]; return { on: on, locked: locked, aria: r[1] + ': ' + m[1], toggle: () => { const p = Object.assign({}, s.perms); p[r[0]] = Object.assign({}, p[r[0]], { [m[0]]: !on }); this.setState({ perms: p, dirty: true }); } }; }) })),
+      f: eqf, set: this.mkSet('inv', ['name', 'email', 'role'], []), invalid: eqf.name.trim().length < 2 || eqf.email.indexOf('@') < 1,
+      invite: () => { this.setState({ users: s.users.concat([{ name: eqf.name.trim(), email: eqf.email.trim(), role: eqf.role, mfa: false, last: 'Invitación enviada' }]), inv: { name: '', email: '', role: 'vendedor' } }); this.toast('Invitación enviada'); }
+    };
+
+    const aj = {
+      ag: s.ag, set: this.mkSet('ag', ['name', 'legal', 'rut', 'phone', 'email', 'iva', 'address', 'footer'], [], true),
+      hours: s.hrs.map((h, i) => ({ d: h.d, open: h.open, closed: !h.open, from: h.from, to: h.to, swCls: h.open ? 'on' : '', toggle: this.tgl('hrs', i, 'open', true), setFrom: this.setIdx('hrs', i, 'from', false, true), setTo: this.setIdx('hrs', i, 'to', false, true) })),
+      copyMon: () => { const m = s.hrs[0]; this.setState({ hrs: s.hrs.map((x, j) => (j >= 1 && j <= 4 ? Object.assign({}, x, { open: m.open, from: m.from, to: m.to }) : x)), dirty: true }); this.toast('Horario replicado de lunes a viernes'); },
+      notifs: s.notifs.map((n, i) => ({ label: n.label, desc: n.desc, on: n.on, swCls: n.on ? 'on' : '', toggle: this.tgl('notifs', i, 'on', true) })),
+      ret: s.ret, setRet: (e) => this.setState({ ret: e.target.value, dirty: true }),
+      purge: () => this.setState({ cf: { act: 'purge', title: 'Depurar base histórica', body: 'Se eliminarán pedidos archivados anteriores a ' + s.ret + ' meses.', label: 'Confirmar depuración' } })
+    };
+
+    const g = {
+      dirty: s.dirty, save: () => { this.setState({ dirty: false }); this.toast('Cambios guardados'); }, discard: () => { this.setState({ dirty: false }); this.toast('Cambios descartados'); },
+      hasToast: !!s.toast, toast: s.toast, toPos: goSec('mostrador'),
+      siteToast: () => this.toast('Abriendo catálogo público…'), logoutToast: () => this.toast('Sesión cerrada'), bellToast: () => this.toast('Bandeja de avisos al día')
+    };
+    const cfo = s.cf || {};
+    const cf = { open: !!s.cf, title: cfo.title || '', body: cfo.body || '', label: cfo.label || '', ok: () => this.runConfirm(), no: () => this.setState({ cf: null }) };
+
+    return {
+      densCls: this.props.density === 'Compacta' ? 'dens-c' : '',
+      nav, sec: secF, title: titles[s.sec][0], subtitle: titles[s.sec][1],
+      g, cf, pal, dr, ink, od, ob, ps: psv, pk, pe, iv, ad, cp: cpv, cl, cd, iq, pr, ct, sh, rp, eq, aj
+    };
+  }
+}
+
+</script>
+<script>
+DC.mount(Component, { density: 'Cómoda' }, document.getElementById('root'), document.getElementById('dc-tpl').textContent);
+</script>
+<script>
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    e.preventDefault();
+    demoToast('Demo: en el panel real esto abre tu correo para responder. Acá no se envía nada.');
+  }, true);
+
+  var demoToastTimer;
+  function demoToast(msg) {
+    var t = document.getElementById('demo-toast');
+    if (!t) return;
+    clearTimeout(demoToastTimer);
+    t.textContent = msg;
+    t.classList.add('show');
+    demoToastTimer = setTimeout(function () { t.classList.remove('show'); }, 4000);
+  }
+</script>
+<script>
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const what = href.includes('wa.me') ? 'abre WhatsApp' : href.includes('instagram.com') ? 'abre Instagram' : '';
+    if (!what) return;
+    e.preventDefault();
+    demoToast('Demo: en la web real esto ' + what + '. Acá no se envía nada.');
+  }, true);
+</script>
+</body>
+</html>

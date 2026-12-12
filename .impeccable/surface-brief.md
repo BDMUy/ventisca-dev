@@ -1,0 +1,31 @@
+# Ventisca · landing y demos
+
+Expresión del sistema Ventisca documentado en `DESIGN.md`, siguiendo la estructura del manual de marca. Implementada en `app/(site)/page.tsx`, sus componentes y `app/site.css`.
+
+## Recorrido de la landing
+
+1. **Hero (01)**: "Webs que se mueven.", bajada, "Contame tu idea" y "Ver proyectos". Mockup ilustrativo de navegador y teléfono con alternancia "Por fuera / Por dentro", sin datos reales. Línea de degradé de marca al pie.
+2. **Servicios (02)**: cuatro tarjetas (tiendas y reservas, webs institucionales, sistemas a medida, páginas para campañas), cada una con enlace a una prueba; franja punteada de mantenimiento opcional.
+3. **Proceso (03)**: banda de superficie con cuatro pasos numerados.
+4. **Proyectos (04)**: "Proyectos reales, por dentro y por fuera." Uno publicado (Beta Stroller), dos en construcción (Somos Mente y Alma, GR Rehab) y uno propio (Frasco). Tarjetas seleccionables con ese estado y enlaces hash; galería en marco de navegador, miniaturas y visor. Beta Stroller solo con pantallas públicas.
+5. **Demos (05)**: cuatro demos de negocios ficticios en dos columnas, con insignia DEMO y captura.
+6. **Sobre mí (06)**: "Hablás con quien la construye.", datos del estudio, entregables (accesos, mantenimiento, código) y tecnologías en un detalle.
+7. **Preguntas (07)**: cuatro dudas en acordeón.
+8. **Contacto (08)**: "Contame tu idea." Intención proyecto/colaboración, cinco tipos de proyecto, descripción opcional conservada al alternar; WhatsApp con mensaje preparado y email directo.
+
+Pie siempre oscuro con logo, columnas y CTA final. CTA móvil fijo cuando el CTA del hero sale de pantalla.
+
+## Demos y tareas implementadas
+
+| Demo | Tarea local | Límite explícito |
+| --- | --- | --- |
+| Brasa 27 | Recorrer la carta, elegir corte y punto, y completar la reserva de mesa paso a paso | HTML propio en iframe; no envía ni guarda la reserva |
+| Clínica Dental Albor / Filo Sur | Elegir rubro con el selector y reservar en tres pasos: servicio, profesional y horario, y datos | HTML propio en iframe; WhatsApp, Instagram y mapa sólo avisan; no envía ni guarda la reserva |
+| Andén Viajes | Recorrer salidas, paquetes, carrito, checkout, cuenta y backoffice | HTML propio en iframe; precios de ejemplo, no cobra |
+| Tolva | Recorrer ventas, pedidos, stock, clientes y mensajes del panel | HTML propio en iframe; cifras de ejemplo, no guarda ni envía correos |
+
+Las demos conservan CSS y arquitecturas propios; solo la barra superior lleva la estética Ventisca. Estado local, sin backend y sin indexación.
+
+## Evidencia de revisión
+
+Las capturas de revisión van en `.impeccable/review/`, que no se sube al repositorio.

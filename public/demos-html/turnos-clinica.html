@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Dental Albor · Demo de Ventisca</title>
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F5F8F6}
+*{box-sizing:border-box}
+::selection{background:#0E7C74;color:#fff}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#F0F4F2}
+::-webkit-scrollbar-thumb{background:#BDD5CD;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#0E7C74}
+a{color:inherit}
+button{font-family:inherit}
+.btn{transition:transform .15s ease, filter .15s ease, background .15s ease, border-color .15s ease;cursor:pointer;text-decoration:none}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-primary:active{transform:none}
+.btn[disabled]{opacity:.4;cursor:not-allowed;filter:none;transform:none}
+.opt:hover{border-color:var(--accent) !important}
+.card-hover{transition:transform .2s ease, box-shadow .2s ease}
+.card-hover:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,38,36,.10)}
+.navlink{text-decoration:none;color:#4B605D;font-size:15px;font-weight:500;padding:10px 4px}
+.navlink:hover{color:#0F2624}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input:focus-visible{outline-offset:0}
+details summary{list-style:none;cursor:pointer}
+details summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(180deg)}
+.chev{transition:transform .2s ease}
+.nav-links{display:flex}
+.mbar{display:none}
+.odo-mask{fill:var(--accent);fill-opacity:0;stroke:var(--accent);stroke-opacity:0;stroke-width:2;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .2s ease,stroke-opacity .2s ease}
+.odo-mask:hover{fill-opacity:.14;stroke-opacity:.45}
+.odo-mask[data-on="true"]{fill-opacity:.36;stroke-opacity:.8}
+path.odo-mask[data-on="true"]{fill-opacity:.22;stroke-opacity:.6}
+.odo-ortho{pointer-events:none}
+.odo-ortho .odo-mask[data-on="true"]{fill-opacity:.2;stroke-opacity:.55}
+.odo-wire{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
+.odo-bracket{fill:#fff;stroke:var(--accent);stroke-width:2}
+.dental-zone-btn{transition:all .15s ease;cursor:pointer}
+.dental-zone-btn:hover{border-color:var(--accent) !important;background:#F0F7F5 !important}
+.odo-toggle{display:none}
+.team-grid{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.team-grid > article{position:relative}
+.team-photo{width:100%;aspect-ratio:1 / 1;background-size:cover;background-position:center 25%;background-repeat:no-repeat;background-color:#EAF2EF}
+.team-name{font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.team-badge{display:none;position:absolute;top:14px;left:14px;z-index:1;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--accent);padding:5px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(15,38,36,.25)}
+.team-grid > article:first-child .team-badge{display:inline-flex}
+.hero-bullet{width:36px;height:36px;border-radius:10px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.map-link{position:absolute;inset:0;display:block;cursor:pointer;border-radius:22px}
+.map-link:focus-visible{outline-offset:-5px}
+#toast{position:fixed;left:50%;bottom:calc(var(--toast-b, 16px) + env(safe-area-inset-bottom, 0px));transform:translate(-50%,8px);z-index:60;box-sizing:border-box;width:max-content;max-width:92vw;background:#0F2624;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:14px;line-height:1.45;padding:12px 16px;border-radius:12px;box-shadow:0 12px 32px rgba(15,38,36,.3);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:821px){
+  .hero-copy{position:sticky;top:104px}
+}
+@media (max-width:820px){
+  .nav-links{display:none}
+  .hide-sm{display:none !important}
+  .odo-toggle{display:flex}
+  .odo[data-open="false"]{display:none}
+  .team-grid{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}
+  .team-name{font-size:24px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30}
+  .page-end{padding-bottom:84px}
+}
+@media (min-width:821px) and (max-width:1040px){
+  .team-name{font-size:19px}
+  .team-grid > article > div:last-child{padding:18px 18px 20px !important}
+}
+@media (max-width:640px){
+  .team-photo{aspect-ratio:4 / 5}
+  .hero-rating{display:none !important}
+  .odo-toggle,.odo{display:none !important}
+}
+@media (prefers-reduced-motion:reduce){
+  #toast{transition:none}
+  html{scroll-behavior:auto}
+  .btn,.card-hover,.chev,.odo-mask{transition:none}
+}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+
+<div class="page-end" style="--accent: {{accent}}; background:#F5F8F6; color:#0F2624; font-family:'Plus Jakarta Sans',system-ui,sans-serif; line-height:1.5">
+
+<header style="position:sticky; top:0; z-index:20; background:rgba(245,248,246,.94); backdrop-filter:blur(10px); border-bottom:1px solid #DCE6E2">
+<div style="max-width:1200px; margin:0 auto; padding:0 24px; height:72px; display:flex; align-items:center; justify-content:space-between; gap:16px">
+<a href="#inicio" style="display:inline-flex; align-items:center; text-decoration:none">
+<img src="/images/demos/logo-albor.webp" alt="{{brand}} · Odontología Integral" width="391" height="150" style="height:46px; width:auto; display:block" />
+</a>
+<nav class="nav-links" aria-label="Principal" style="gap:24px; align-items:center">
+<a class="navlink" href="#reservar">Tratamientos</a>
+<a class="navlink" href="#equipo">Especialistas</a>
+<a class="navlink" href="#resenas">Pacientes</a>
+<a class="navlink" href="#ubicacion">Dónde estamos</a>
+</nav>
+<a class="btn btn-primary" href="#reservar" style="background:var(--accent); color:#fff; font-weight:700; font-size:15px; min-height:44px; padding:0 22px; border-radius:999px; display:inline-flex; align-items:center">Agendar cita</a>
+</div>
+</header>
+
+<section id="inicio" style="padding:56px 24px 88px; background:radial-gradient(900px 500px at 12% 0%, #DDEEE9 0%, rgba(245,248,246,0) 70%)">
+<div style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap:48px; align-items:start">
+
+<div class="hero-copy" style="padding-top:12px">
+<h1 style="margin:0; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:clamp(42px, 6.4vw, 76px); line-height:1.02; letter-spacing:-.02em; text-wrap:balance">Cuidá tu sonrisa <span style="color:var(--accent)">sin llamadas ni esperas.</span></h1>
+<p style="margin:24px 0 0; font-size:19px; color:#4B605D; max-width:500px; text-wrap:pretty">Elegí el motivo de tu visita, buscá un horario y conocé al equipo antes de venir. La primera consulta incluye una evaluación y un plan claro para seguir.</p>
+
+<ul style="list-style:none; padding:0; margin:32px 0 0; display:flex; flex-direction:column; gap:16px">
+<li style="display:flex; align-items:center; gap:14px; font-size:18px; font-weight:600; color:#0F2624">
+<span class="hero-bullet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11h6M9 15h4"/><path d="M15 3H9a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1Z"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></span>
+Primera consulta con evaluación y plan de tratamiento
+</li>
+<li style="display:flex; align-items:center; gap:14px; font-size:18px; font-weight:600; color:#0F2624">
+<span class="hero-bullet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg></span>
+Cambios de turno por WhatsApp, sin llamadas
+</li>
+<li style="display:flex; align-items:center; gap:14px; font-size:18px; font-weight:600; color:#0F2624">
+<span class="hero-bullet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+Horarios y valores de referencia a la vista
+</li>
+</ul>
+
+<div class="hero-rating" style="margin-top:36px; padding-top:28px; border-top:1px solid #D5E1DC; display:flex; align-items:center; gap:16px; flex-wrap:wrap">
+<div style="display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid #D5E1DC; padding:6px 14px; border-radius:999px">
+<span style="color:#0F2624; font-weight:800; font-size:22px; line-height:1">4,9</span>
+<div role="img" aria-label="4,9 de 5 estrellas" style="display:flex; gap:2px; color:#F4B400">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+</div>
+</div>
+<span style="font-size:14px; color:#4B605D">Según <strong style="color:#0F2624">128 reseñas</strong> en Google</span>
+</div>
+</div>
+
+<div id="reservar" style="scroll-margin-top:96px; background:#fff; border:1px solid #DCE6E2; border-radius:28px; padding:28px; box-shadow:0 30px 80px rgba(15,38,36,.14)">
+
+<div style="display:flex; align-items:center; justify-content:space-between; gap:12px">
+<span style="font-size:14px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--accent)">{{stepLabel}}</span>
+<span class="hide-sm" style="font-size:14px; color:#4B605D">Toma menos de 1 minuto</span>
+</div>
+<div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-top:12px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="3">
+<div style="height:5px; border-radius:3px; background:{{b.bg}}"></div>
+</sc-for>
+</div>
+
+<sc-if value="{{isStep1}}" hint-placeholder-val="{{ true }}">
+<div>
+<h2 style="margin:24px 0 4px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:28px; line-height:1.1; letter-spacing:-.02em">¿Qué necesitás hoy?</h2>
+
+<!-- En móvil el odontograma va plegado: repite la lista de tratamientos de abajo. -->
+<button type="button" class="odo-toggle" onClick="{{toggleZone}}" aria-expanded="{{zoneOpenAttr}}" style="margin-top:14px; width:100%; min-height:48px; padding:0 16px; border-radius:12px; border:2px solid #CADCD6; background:#F0F7F4; color:#0F2624; align-items:center; justify-content:space-between; gap:10px; font-size:15px; font-weight:700; cursor:pointer">
+<span>Elegí por zona de la boca</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{zoneChev}}"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<!-- Odontograma Interactivo -->
+<div class="odo" data-open="{{zoneOpenAttr}}" style="margin-top:16px; padding:14px; background:#F0F7F4; border:1px solid #D1E5DE; border-radius:16px">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px 12px; margin-bottom:8px">
+    <span style="font-size:18px; font-weight:700; color:#27413E; display:flex; align-items:center; gap:8px">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7.5c-1.6-1-3.1-1.5-5-1.5C7.6 6 6 8.6 6 11.8c0 5 1.8 9.6 3.4 13 .7 1.5 2.4 1.4 2.9-.2l1.3-4c.5-1.5 2.3-1.5 2.8 0l1.3 4c.5 1.6 2.2 1.7 2.9.2 1.6-3.4 3.4-8 3.4-13C26 8.6 24.4 6 21 6c-1.9 0-3.4.5-5 1.5Z"/></svg>
+      Odontograma rápido
+    </span>
+    <span style="font-size:14px; color:var(--accent); font-weight:700">{{dentalZoneLabel}}</span>
+  </div>
+
+  <div style="position:relative; width:100%; max-width:280px; aspect-ratio:1/1; margin:6px auto 14px; border-radius:18px; overflow:hidden; background:#E5EEEB; border:1px solid #C4D9D3; box-shadow:0 4px 18px rgba(15,38,36,0.06)">
+    <!-- Escaneo 3D realista de arcadas dentales oclusales -->
+    <img src="/images/demos/arcada_realista_card.webp" alt="Odontograma 3D de arcadas dentales oclusales" width="280" height="280" style="width:100%; height:100%; object-fit:contain; display:block; pointer-events:none" />
+
+    <!-- Capa interactiva: máscaras por diente y franja de encía trazadas sobre la imagen (mismo viewBox 600×600) -->
+    <svg viewBox="0 0 600 600" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%">
+      <!-- Encía marginal alrededor de los dientes (sin el paladar) -->
+      <path class="odo-mask" data-on="{{gumsOn}}" onClick="{{pickGums}}" fill-rule="evenodd" d="M286 23 327 24 346 29 358 34 374 39 387 45 396 51 417 62 430 73 447 100 458 113 469 133 470 137 476 144 486 164 487 168 491 173 495 182 503 207 504 219 509 225 510 230 511 239 509 252 506 263 502 269 501 267 501 252 499 240 496 237 489 235 487 233 490 223 490 214 485 193 479 185 473 184 472 183 473 166 470 160 463 154 455 153 453 152 456 134 455 127 452 122 447 118 442 117 434 117 431 115 433 109 433 90 432 85 428 79 423 74 416 72 410 72 400 78 399 77 397 68 391 57 383 50 377 48 374 48 359 56 357 56 354 48 348 39 343 34 336 30 321 29 314 30 309 33 304 39 301 44 299 45 294 38 286 30 269 30 262 31 256 34 249 41 244 50 243 55 242 57 240 57 237 54 228 49 221 48 214 51 207 58 203 65 199 77 197 77 189 73 181 72 178 73 170 80 166 92 166 115 162 117 152 118 144 127 143 137 147 152 145 153 134 155 129 160 126 168 128 180 127 183 119 186 112 197 109 217 109 222 112 233 111 234 104 236 101 239 98 248 97 266 96 268 94 265 90 252 89 231 90 224 95 219 96 207 106 177 112 168 113 164 122 146 129 137 130 133 141 113 152 101 153 98 167 75 181 63 220 41 241 34 264 25ZM298 58 300 58 310 71 322 81 330 81 337 79 354 67 356 70 359 83 363 88 367 91 377 91 388 88 390 89 388 109 393 118 402 122 416 123 416 125 406 135 404 144 404 150 410 156 417 160 423 161 430 161 431 162 422 170 420 175 421 180 425 186 438 196 426 207 425 216 430 230 433 234 435 239 446 250 438 261 441 274 451 287 461 294 459 296 446 295 433 289 427 283 425 277 424 255 417 243 412 228 411 200 408 193 406 176 396 168 391 163 390 138 386 134 381 132 378 129 375 122 374 110 373 108 370 106 354 104 344 95 314 95 308 94 301 89 299 89 291 94 281 95 255 95 248 102 243 105 229 106 226 108 225 110 224 124 223 127 218 132 213 135 210 138 209 157 207 163 200 171 195 174 192 177 190 195 188 200 187 227 184 238 175 254 174 278 173 282 166 289 153 295 139 296 136 295 151 284 159 272 161 263 160 258 152 250 160 243 168 231 171 225 174 213 173 208 169 203 160 196 162 194 167 192 177 183 177 170 170 164 170 162 186 159 193 152 196 145 193 135 188 130 185 125 185 123 202 121 207 117 211 112 210 96 208 91 208 88 211 88 225 92 229 92 234 90 241 79 243 68 245 66 250 71 254 73 265 81 279 81 286 75 292 68ZM481 284 484 286 483 288 475 292 472 293 472 291ZM117 287 127 290 131 293 126 293 117 289ZM126 318 139 318 147 320 153 324 163 335 175 360 186 398 194 422 205 449 206 454 221 476 222 479 223 488 226 491 234 492 239 494 246 500 247 507 251 510 268 511 275 515 323 516 331 511 349 510 352 507 353 502 355 498 360 494 365 492 374 490 376 487 377 478 393 454 394 449 405 423 421 370 423 365 424 360 427 353 439 331 447 323 453 320 463 318 472 318 479 320 494 329 500 335 505 342 510 356 510 380 507 389 500 396 494 400 493 402 492 429 484 447 478 456 471 459 468 462 467 472 453 492 447 497 446 502 434 519 427 527 422 529 420 531 417 536 402 553 386 561 374 564 353 571 315 577 292 577 281 577 265 574 248 571 208 559 200 555 194 550 182 536 179 532 174 528 166 520 153 501 152 496 149 493 145 491 134 475 132 470 131 461 128 458 120 455 112 441 107 428 106 401 94 391 91 387 89 380 89 355 94 342 100 334 112 324ZM457 326 448 329 445 332 440 346 437 350 437 367 443 378 441 379 435 380 429 383 416 409 416 423 423 435 411 442 407 449 408 461 411 465 412 468 410 469 400 471 392 478 390 489 393 503 388 505 377 505 370 509 366 515 365 527 364 529 351 524 343 524 337 532 335 539 332 542 321 531 313 530 308 534 304 541 299 545 296 542 290 533 286 529 284 529 281 529 278 531 269 540 267 541 264 538 260 528 256 524 247 524 235 529 234 527 233 513 229 508 221 505 213 505 207 504 206 502 209 493 208 480 201 472 194 470 187 469 187 467 191 462 191 459 192 455 191 446 183 438 176 435 183 422 183 414 179 399 177 396 174 388 169 382 163 380 155 379 160 373 163 365 160 345 158 342 154 332 151 329 145 327 117 328 111 333 104 344 102 351 102 364 104 374 111 382 120 385 126 386 128 388 129 389 126 394 125 398 121 405 120 410 122 425 126 434 128 438 133 443 147 445 148 446 145 465 145 470 152 479 166 480 168 481 166 494 166 502 167 506 172 513 174 515 182 516 188 514 193 513 194 514 194 533 197 542 200 546 205 549 212 550 215 549 228 539 236 555 241 560 245 561 250 561 254 559 263 548 268 558 273 564 276 567 280 568 285 568 287 567 295 557 299 550 301 551 302 555 310 566 315 568 319 568 324 565 330 558 336 547 340 553 346 559 353 562 359 559 362 556 371 540 373 540 385 549 389 550 394 550 400 544 405 533 406 513 420 515 428 512 433 501 433 494 430 481 432 480 443 480 447 479 450 476 453 472 454 466 451 447 453 446 466 443 470 439 474 433 479 417 479 408 471 388 475 386 487 383 495 375 497 367 497 350 489 334 484 329 476 327 467 328Z"/>
+
+      <!-- Premolares y molares -->
+      <g class="odo-mask" data-on="{{molarsOn}}" onClick="{{pickMolars}}">
+        <path d="M429 116 431 116 434 117 442 117 447 118 451 121 455 127 456 134 455 143 452 151 450 153 432 160 424 161 417 160 409 155 404 149 404 144 406 135 411 131 419 122Z"/>
+        <path d="M165 116 168 115 181 122 193 135 196 144 193 152 186 159 180 161 173 162 168 162 149 153 146 150 144 142 143 136 144 128 148 122 152 118 162 117Z"/>
+        <path d="M147 153 148 153 167 162 177 170 178 176 176 184 166 193 158 194 145 193 134 189 128 185 126 168 128 161 134 155Z"/>
+        <path d="M451 153 463 154 471 161 473 166 472 184 470 186 462 190 451 193 443 194 437 194 431 191 425 186 421 181 420 175 423 169 434 160Z"/>
+        <path d="M472 185 479 185 485 193 489 206 490 214 490 223 488 231 485 234 468 239 444 248 436 240 433 234 430 230 425 215 426 207 440 195 456 192Z"/>
+        <path d="M120 185 126 185 136 190 145 193 157 195 168 202 173 208 174 214 171 225 159 244 155 248 153 248 135 241 114 234 111 231 109 222 109 216 111 204 112 198Z"/>
+        <path d="M482 235 487 234 494 236 499 240 501 252 501 267 503 272 494 284 487 286 481 284 475 289 467 293 464 293 457 291 452 288 447 283 441 274 438 264 438 260 446 251 447 248 448 247 459 242Z"/>
+        <path d="M107 235 112 234 116 235 150 247 153 252 160 258 161 263 159 272 152 283 145 289 138 293 134 293 119 287 113 288 110 286 105 284 102 281 100 276 97 271 98 248 101 239 104 236Z"/>
+        <path d="M136 327 147 327 150 328 154 332 158 342 160 345 163 365 160 373 152 381 130 388 126 386 113 383 106 377 104 374 102 366 102 351 106 340 114 330 118 328 130 328Z"/>
+        <path d="M457 326 464 327 467 328 476 327 484 329 489 334 497 349 497 367 495 375 487 383 476 386 468 388 447 381 440 374 439 371 437 368 437 351 440 346 444 333 448 329Z"/>
+        <path d="M435 380 444 380 470 389 472 391 479 407 479 417 473 435 466 443 459 445 450 445 440 440 428 436 422 432 416 423 416 409 419 402 422 397 424 391 428 384 430 382Z"/>
+        <path d="M157 380 163 380 168 381 174 388 182 408 183 414 183 422 179 430 173 436 163 439 150 445 147 445 133 443 128 438 122 425 120 415 120 410 121 405 125 398 126 394 129 390Z"/>
+        <path d="M170 437 176 436 183 438 191 446 192 455 191 459 191 462 184 470 169 479 152 479 145 470 145 466 147 454 150 447 156 442Z"/>
+        <path d="M423 436 430 437 440 440 446 443 450 447 454 464 453 472 447 479 438 480 429 479 417 472 408 461 407 455 407 449 410 443 415 439Z"/>
+        <path d="M186 470 194 470 201 472 207 478 209 486 209 493 205 505 195 513 188 514 183 516 174 515 167 506 166 502 166 494 169 481 175 476Z"/>
+        <path d="M404 470 412 470 415 471 426 478 431 485 433 494 433 502 428 512 425 514 420 515 404 513 393 504 390 490 390 484 393 477 398 472Z"/>
+      </g>
+
+      <!-- Incisivos y caninos -->
+      <g class="odo-mask" data-on="{{frontOn}}" onClick="{{pickFront}}">
+        <path d="M266 30 286 30 295 39 299 47 299 56 293 67 286 75 280 80 277 81 266 81 260 78 254 73 249 70 245 65 243 59 244 50 249 41 256 34Z"/>
+        <path d="M320 29 328 29 335 30 343 34 349 40 355 50 357 57 354 65 349 71 336 79 330 81 321 81 310 71 304 64 300 57 300 47 304 39 308 34 312 31Z"/>
+        <path d="M221 48 225 48 234 52 238 55 244 63 241 79 238 85 234 90 229 92 225 92 210 87 205 82 201 75 203 65 207 58 214 51Z"/>
+        <path d="M374 48 376 48 383 50 387 53 391 57 398 72 398 76 390 86 379 91 368 91 363 88 358 81 356 70 354 66 356 60 361 55Z"/>
+        <path d="M180 72 188 73 197 77 201 78 208 86 208 90 210 96 211 112 204 120 198 122 183 122 170 116 166 111 166 92 169 81Z"/>
+        <path d="M412 72 417 72 423 74 431 83 433 90 433 109 432 112 429 115 418 122 409 122 402 122 393 118 388 110 388 104 389 95 390 91 390 87 392 84 397 78 401 78Z"/>
+        <path d="M206 505 222 505 228 507 233 513 234 530 230 537 226 540 219 546 215 549 211 550 205 549 198 544 194 534 194 515Z"/>
+        <path d="M377 505 393 505 401 511 405 515 405 534 401 543 394 550 389 550 385 549 370 538 365 530 366 515 370 509Z"/>
+        <path d="M247 524 255 524 257 525 260 528 266 541 265 545 257 556 254 559 249 561 244 561 240 559 236 555 230 543 230 539 235 530Z"/>
+        <path d="M343 524 351 524 363 529 365 531 369 539 369 543 365 552 358 560 353 562 347 560 340 553 337 548 334 544 336 534 340 527Z"/>
+        <path d="M281 529 285 529 287 530 291 534 298 546 297 554 295 557 287 567 283 568 276 567 274 565 268 558 265 550 266 544 277 532Z"/>
+        <path d="M312 530 318 530 321 531 332 543 334 547 333 553 330 558 322 567 317 568 311 567 302 555 301 545 305 540 308 534Z"/>
+      </g>
+
+      <!-- Ortodoncia: todos los dientes, brackets en la cara vestibular y arco -->
+      <sc-if value="{{isAlign}}" hint-placeholder-val="{{ false }}">
+        <g class="odo-ortho">
+          <g class="odo-mask" data-on="true">
+            <path d="M429 116 431 116 434 117 442 117 447 118 451 121 455 127 456 134 455 143 452 151 450 153 432 160 424 161 417 160 409 155 404 149 404 144 406 135 411 131 419 122Z"/>
+            <path d="M165 116 168 115 181 122 193 135 196 144 193 152 186 159 180 161 173 162 168 162 149 153 146 150 144 142 143 136 144 128 148 122 152 118 162 117Z"/>
+            <path d="M147 153 148 153 167 162 177 170 178 176 176 184 166 193 158 194 145 193 134 189 128 185 126 168 128 161 134 155Z"/>
+            <path d="M451 153 463 154 471 161 473 166 472 184 470 186 462 190 451 193 443 194 437 194 431 191 425 186 421 181 420 175 423 169 434 160Z"/>
+            <path d="M472 185 479 185 485 193 489 206 490 214 490 223 488 231 485 234 468 239 444 248 436 240 433 234 430 230 425 215 426 207 440 195 456 192Z"/>
+            <path d="M120 185 126 185 136 190 145 193 157 195 168 202 173 208 174 214 171 225 159 244 155 248 153 248 135 241 114 234 111 231 109 222 109 216 111 204 112 198Z"/>
+            <path d="M482 235 487 234 494 236 499 240 501 252 501 267 503 272 494 284 487 286 481 284 475 289 467 293 464 293 457 291 452 288 447 283 441 274 438 264 438 260 446 251 447 248 448 247 459 242Z"/>
+            <path d="M107 235 112 234 116 235 150 247 153 252 160 258 161 263 159 272 152 283 145 289 138 293 134 293 119 287 113 288 110 286 105 284 102 281 100 276 97 271 98 248 101 239 104 236Z"/>
+            <path d="M136 327 147 327 150 328 154 332 158 342 160 345 163 365 160 373 152 381 130 388 126 386 113 383 106 377 104 374 102 366 102 351 106 340 114 330 118 328 130 328Z"/>
+            <path d="M457 326 464 327 467 328 476 327 484 329 489 334 497 349 497 367 495 375 487 383 476 386 468 388 447 381 440 374 439 371 437 368 437 351 440 346 444 333 448 329Z"/>
+            <path d="M435 380 444 380 470 389 472 391 479 407 479 417 473 435 466 443 459 445 450 445 440 440 428 436 422 432 416 423 416 409 419 402 422 397 424 391 428 384 430 382Z"/>
+            <path d="M157 380 163 380 168 381 174 388 182 408 183 414 183 422 179 430 173 436 163 439 150 445 147 445 133 443 128 438 122 425 120 415 120 410 121 405 125 398 126 394 129 390Z"/>
+            <path d="M170 437 176 436 183 438 191 446 192 455 191 459 191 462 184 470 169 479 152 479 145 470 145 466 147 454 150 447 156 442Z"/>
+            <path d="M423 436 430 437 440 440 446 443 450 447 454 464 453 472 447 479 438 480 429 479 417 472 408 461 407 455 407 449 410 443 415 439Z"/>
+            <path d="M186 470 194 470 201 472 207 478 209 486 209 493 205 505 195 513 188 514 183 516 174 515 167 506 166 502 166 494 169 481 175 476Z"/>
+            <path d="M404 470 412 470 415 471 426 478 431 485 433 494 433 502 428 512 425 514 420 515 404 513 393 504 390 490 390 484 393 477 398 472Z"/>
+            <path d="M266 30 286 30 295 39 299 47 299 56 293 67 286 75 280 80 277 81 266 81 260 78 254 73 249 70 245 65 243 59 244 50 249 41 256 34Z"/>
+            <path d="M320 29 328 29 335 30 343 34 349 40 355 50 357 57 354 65 349 71 336 79 330 81 321 81 310 71 304 64 300 57 300 47 304 39 308 34 312 31Z"/>
+            <path d="M221 48 225 48 234 52 238 55 244 63 241 79 238 85 234 90 229 92 225 92 210 87 205 82 201 75 203 65 207 58 214 51Z"/>
+            <path d="M374 48 376 48 383 50 387 53 391 57 398 72 398 76 390 86 379 91 368 91 363 88 358 81 356 70 354 66 356 60 361 55Z"/>
+            <path d="M180 72 188 73 197 77 201 78 208 86 208 90 210 96 211 112 204 120 198 122 183 122 170 116 166 111 166 92 169 81Z"/>
+            <path d="M412 72 417 72 423 74 431 83 433 90 433 109 432 112 429 115 418 122 409 122 402 122 393 118 388 110 388 104 389 95 390 91 390 87 392 84 397 78 401 78Z"/>
+            <path d="M206 505 222 505 228 507 233 513 234 530 230 537 226 540 219 546 215 549 211 550 205 549 198 544 194 534 194 515Z"/>
+            <path d="M377 505 393 505 401 511 405 515 405 534 401 543 394 550 389 550 385 549 370 538 365 530 366 515 370 509Z"/>
+            <path d="M247 524 255 524 257 525 260 528 266 541 265 545 257 556 254 559 249 561 244 561 240 559 236 555 230 543 230 539 235 530Z"/>
+            <path d="M343 524 351 524 363 529 365 531 369 539 369 543 365 552 358 560 353 562 347 560 340 553 337 548 334 544 336 534 340 527Z"/>
+            <path d="M281 529 285 529 287 530 291 534 298 546 297 554 295 557 287 567 283 568 276 567 274 565 268 558 265 550 266 544 277 532Z"/>
+            <path d="M312 530 318 530 321 531 332 543 334 547 333 553 330 558 322 567 317 568 311 567 302 555 301 545 305 540 308 534Z"/>
+          </g>
+          <path class="odo-wire" d="M114 259 C116 250 123 223 128 208 C133 192 138 180 143 167 C149 154 155 143 162 130 C169 117 173 100 183 88 C193 77 206 68 220 61 C235 53 252 45 270 42 C288 39 311 39 329 42 C347 45 364 53 379 61 C393 69 406 77 416 88 C426 100 430 117 437 130 C444 143 450 153 456 166 C461 179 466 192 471 207 C476 222 482 250 485 258"/>
+          <rect class="odo-bracket" x="109" y="254" width="10" height="10" rx="2" transform="rotate(-69 114 259)"/>
+          <rect class="odo-bracket" x="123" y="202" width="10" height="10" rx="2" transform="rotate(-55 128 208)"/>
+          <rect class="odo-bracket" x="138" y="162" width="10" height="10" rx="2" transform="rotate(-44 143 167)"/>
+          <rect class="odo-bracket" x="157" y="125" width="10" height="10" rx="2" transform="rotate(-35 162 130)"/>
+          <rect class="odo-bracket" x="178" y="84" width="10" height="10" rx="2" transform="rotate(-26 183 88)"/>
+          <rect class="odo-bracket" x="215" y="56" width="10" height="10" rx="2" transform="rotate(-16 220 61)"/>
+          <rect class="odo-bracket" x="265" y="37" width="10" height="10" rx="2" transform="rotate(-6 270 42)"/>
+          <rect class="odo-bracket" x="324" y="37" width="10" height="10" rx="2" transform="rotate(6 329 42)"/>
+          <rect class="odo-bracket" x="374" y="56" width="10" height="10" rx="2" transform="rotate(16 379 61)"/>
+          <rect class="odo-bracket" x="411" y="83" width="10" height="10" rx="2" transform="rotate(26 416 88)"/>
+          <rect class="odo-bracket" x="432" y="125" width="10" height="10" rx="2" transform="rotate(34 437 130)"/>
+          <rect class="odo-bracket" x="451" y="161" width="10" height="10" rx="2" transform="rotate(44 456 166)"/>
+          <rect class="odo-bracket" x="466" y="202" width="10" height="10" rx="2" transform="rotate(54 471 207)"/>
+          <rect class="odo-bracket" x="480" y="254" width="10" height="10" rx="2" transform="rotate(69 485 258)"/>
+          <path class="odo-wire" d="M119 363 C122 373 133 406 140 423 C148 441 155 454 162 467 C169 480 175 490 183 502 C191 513 199 527 210 535 C221 543 234 546 246 550 C258 554 269 556 281 557 C293 558 306 558 318 557 C329 556 341 553 353 550 C365 546 379 543 389 535 C400 527 408 513 416 502 C424 490 430 480 437 467 C444 454 452 441 459 423 C466 406 477 373 480 363"/>
+          <rect class="odo-bracket" x="114" y="358" width="10" height="10" rx="2" transform="rotate(243 119 363)"/>
+          <rect class="odo-bracket" x="135" y="418" width="10" height="10" rx="2" transform="rotate(226 140 423)"/>
+          <rect class="odo-bracket" x="157" y="462" width="10" height="10" rx="2" transform="rotate(215 162 467)"/>
+          <rect class="odo-bracket" x="178" y="497" width="10" height="10" rx="2" transform="rotate(207 183 502)"/>
+          <rect class="odo-bracket" x="205" y="530" width="10" height="10" rx="2" transform="rotate(199 210 535)"/>
+          <rect class="odo-bracket" x="241" y="545" width="10" height="10" rx="2" transform="rotate(191 246 550)"/>
+          <rect class="odo-bracket" x="276" y="552" width="10" height="10" rx="2" transform="rotate(184 281 557)"/>
+          <rect class="odo-bracket" x="312" y="552" width="10" height="10" rx="2" transform="rotate(176 318 557)"/>
+          <rect class="odo-bracket" x="348" y="545" width="10" height="10" rx="2" transform="rotate(169 353 550)"/>
+          <rect class="odo-bracket" x="384" y="530" width="10" height="10" rx="2" transform="rotate(161 389 535)"/>
+          <rect class="odo-bracket" x="411" y="497" width="10" height="10" rx="2" transform="rotate(153 416 502)"/>
+          <rect class="odo-bracket" x="432" y="462" width="10" height="10" rx="2" transform="rotate(145 437 467)"/>
+          <rect class="odo-bracket" x="454" y="418" width="10" height="10" rx="2" transform="rotate(134 459 423)"/>
+          <rect class="odo-bracket" x="475" y="358" width="10" height="10" rx="2" transform="rotate(117 480 363)"/>
+        </g>
+      </sc-if>
+    </svg>
+  </div>
+
+  <div style="display:flex; gap:6px; flex-wrap:wrap">
+    <button type="button" class="dental-zone-btn" onClick="{{pickFront}}" style="flex:1 1 45%; min-height:32px; padding:3px 8px; border-radius:8px; border:1px solid {{frontBorder}}; background:{{frontBg}}; font-size:12px; font-weight:600; color:#0F2624; display:flex; align-items:center; justify-content:center; gap:4px">
+      <span>✨ Dientes frontales</span>
+    </button>
+    <button type="button" class="dental-zone-btn" onClick="{{pickMolars}}" style="flex:1 1 45%; min-height:32px; padding:3px 8px; border-radius:8px; border:1px solid {{molarsBorder}}; background:{{molarsBg}}; font-size:12px; font-weight:600; color:#0F2624; display:flex; align-items:center; justify-content:center; gap:4px">
+      <span>⚡ Molares / Dolor</span>
+    </button>
+    <button type="button" class="dental-zone-btn" onClick="{{pickGums}}" style="flex:1 1 45%; min-height:32px; padding:3px 8px; border-radius:8px; border:1px solid {{gumsBorder}}; background:{{gumsBg}}; font-size:12px; font-weight:600; color:#0F2624; display:flex; align-items:center; justify-content:center; gap:4px">
+      <span>🌿 Limpieza & Encías</span>
+    </button>
+    <button type="button" class="dental-zone-btn" onClick="{{pickAlign}}" style="flex:1 1 45%; min-height:32px; padding:3px 8px; border-radius:8px; border:1px solid {{alignBorder}}; background:{{alignBg}}; font-size:12px; font-weight:600; color:#0F2624; display:flex; align-items:center; justify-content:center; gap:4px">
+      <span>📐 Mordida & Brackets</span>
+    </button>
+  </div>
+</div>
+
+<div style="display:flex; flex-direction:column; gap:8px; margin-top:16px">
+<sc-for list="{{serviceOpts}}" as="sv" hint-placeholder-count="6">
+<button class="opt" type="button" aria-pressed="{{sv.sel}}" onClick="{{sv.pick}}" style="width:100%; min-height:60px; padding:10px 16px; border-radius:14px; border:2px solid {{sv.border}}; background:{{sv.bg}}; color:#0F2624; display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; cursor:pointer; font-size:16px">
+<span style="display:flex; flex-direction:column; gap:1px; min-width:0">
+<span style="display:flex; align-items:center; gap:8px; flex-wrap:wrap"><strong style="font-size:16px">{{sv.name}}</strong>
+<sc-if value="{{sv.hasTag}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px; font-weight:700; background:var(--accent); color:#fff; padding:2px 8px; border-radius:999px">{{sv.tag}}</span></sc-if></span>
+<span style="font-size:14px; color:#4B605D">{{sv.dur}} min · {{sv.zoneHint}}</span>
+</span>
+<strong style="font-size:18px; flex:none">{{sv.priceTxt}}</strong>
+</button>
+</sc-for>
+</div>
+
+<label for="clinic-pro" style="display:flex; flex-direction:column; gap:8px; margin-top:22px">
+<span style="font-size:14px; font-weight:700; color:#4B605D; letter-spacing:.04em; text-transform:uppercase">¿Con quién?</span>
+<select id="clinic-pro" value="{{selectedPro}}" onChange="{{selectPro}}" style="width:100%; min-height:52px; padding:0 14px; border-radius:12px; border:2px solid #CADCD6; background:#fff; color:#0F2624; font:600 15px 'Plus Jakarta Sans',sans-serif">
+<sc-for list="{{proOpts}}" as="p" hint-placeholder-count="4"><option value="{{p.id}}">{{p.name}}</option></sc-for>
+</select>
+<span style="font-size:13px; color:#4B605D">Podés elegir una persona o tomar el primer horario disponible.</span>
+</label>
+</div>
+</sc-if>
+
+<sc-if value="{{isStep2}}" hint-placeholder-val="{{ false }}">
+<div>
+<h2 style="margin:24px 0 4px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:28px; line-height:1.1; letter-spacing:-.02em">Elegí día y hora</h2>
+<p style="margin:6px 0 0; font-size:14px; color:#4B605D">{{serviceName}} · {{proName}}</p>
+
+<div style="display:flex; gap:8px; overflow-x:auto; padding:16px 2px 8px; margin:0 -2px">
+<sc-for list="{{dayOpts}}" as="d" hint-placeholder-count="7">
+<button class="opt" type="button" aria-pressed="{{d.sel}}" disabled="{{d.closed}}" onClick="{{d.pick}}" style="flex:0 0 64px; min-height:78px; border-radius:14px; border:2px solid {{d.border}}; background:{{d.bg}}; color:{{d.color}}; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; cursor:{{d.cursor}}; opacity:{{d.opacity}}">
+<span style="font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase">{{d.dow}}</span>
+<span style="font-size:24px; font-weight:700; line-height:1.1">{{d.num}}</span>
+<span style="font-size:12px; color:{{d.mute}}">{{d.sub}}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="margin-top:12px">
+<span style="font-size:13px; font-weight:700; color:#4B605D; letter-spacing:.04em; text-transform:uppercase">Mañana</span>
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(76px, 1fr)); gap:8px; margin-top:8px">
+<sc-for list="{{morning}}" as="sl" hint-placeholder-count="8">
+<button class="opt" type="button" aria-pressed="{{sl.sel}}" disabled="{{sl.taken}}" onClick="{{sl.pick}}" style="min-height:44px; border-radius:10px; border:{{sl.borderW}} {{sl.borderS}} {{sl.border}}; background:{{sl.bg}}; color:{{sl.color}}; font-size:15px; font-weight:600; text-decoration:{{sl.deco}}; cursor:{{sl.cursor}}">{{sl.t}}</button>
+</sc-for>
+</div>
+</div>
+<div style="margin-top:16px">
+<span style="font-size:13px; font-weight:700; color:#4B605D; letter-spacing:.04em; text-transform:uppercase">Tarde</span>
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(76px, 1fr)); gap:8px; margin-top:8px">
+<sc-for list="{{afternoon}}" as="sl" hint-placeholder-count="8">
+<button class="opt" type="button" aria-pressed="{{sl.sel}}" disabled="{{sl.taken}}" onClick="{{sl.pick}}" style="min-height:44px; border-radius:10px; border:{{sl.borderW}} {{sl.borderS}} {{sl.border}}; background:{{sl.bg}}; color:{{sl.color}}; font-size:15px; font-weight:600; text-decoration:{{sl.deco}}; cursor:{{sl.cursor}}">{{sl.t}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStep3}}" hint-placeholder-val="{{ false }}">
+<div>
+<h2 style="margin:24px 0 4px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:28px; line-height:1.1; letter-spacing:-.02em">Casi lista tu cita</h2>
+<p style="margin:6px 0 0; font-size:14px; color:#4B605D">Solo necesitamos unos datos para confirmarla.</p>
+
+<div style="margin-top:18px; padding:16px; border-radius:14px; background:#EAF2EF; display:flex; flex-direction:column; gap:8px; font-size:15px">
+<div style="display:flex; justify-content:space-between; gap:12px"><span style="color:#4B605D">Tratamiento</span><strong style="text-align:right">{{serviceName}}</strong></div>
+<div style="display:flex; justify-content:space-between; gap:12px"><span style="color:#4B605D">Especialista</span><strong style="text-align:right">{{proName}}</strong></div>
+<div style="display:flex; justify-content:space-between; gap:12px"><span style="color:#4B605D">Cuándo</span><strong style="text-align:right">{{dateShort}} · {{time}}</strong></div>
+<div style="display:flex; justify-content:space-between; gap:12px; padding-top:8px; border-top:1px solid #CADCD6"><span style="color:#4B605D">Valor de referencia</span><strong style="font-size:18px">{{priceTxt}}</strong></div>
+</div>
+
+<div style="margin-top:18px; display:flex; flex-direction:column; gap:14px">
+<div style="display:flex; flex-direction:column; gap:6px">
+<label for="f-name" style="font-size:14px; font-weight:600">Nombre completo</label>
+<input id="f-name" type="text" autocomplete="name" placeholder="Ej: María Fernández" value="{{name}}" onChange="{{setName}}" style="min-height:52px; padding:0 16px; border-radius:12px; border:2px solid #CADCD6; background:#fff; font-size:16px; font-family:inherit; color:#0F2624">
+</div>
+<div style="display:flex; flex-direction:column; gap:6px">
+<label for="f-phone" style="font-size:14px; font-weight:600">WhatsApp</label>
+<input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ej: 11 2345-6789" value="{{phone}}" onChange="{{setPhone}}" style="min-height:52px; padding:0 16px; border-radius:12px; border:2px solid #CADCD6; background:#fff; font-size:16px; font-family:inherit; color:#0F2624">
+<span style="font-size:13px; color:#4B605D">Te enviamos la confirmación y un recordatorio. Nada de spam.</span>
+</div>
+<div style="display:flex; flex-direction:column; gap:6px">
+<span style="font-size:14px; font-weight:600">¿Viniste antes a la clínica?</span>
+<div style="display:flex; gap:8px; flex-wrap:wrap">
+<sc-for list="{{patientOpts}}" as="p" hint-placeholder-count="2">
+<button class="opt" type="button" aria-pressed="{{p.sel}}" onClick="{{p.pick}}" style="flex:1 1 150px; min-height:48px; padding:0 14px; border-radius:12px; border:2px solid {{p.border}}; background:{{p.bg}}; color:{{p.color}}; font-size:15px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px">
+<sc-if value="{{p.sel}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M20 6 9 17l-5-5"/></svg></sc-if>
+<span>{{p.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div style="text-align:center; padding:28px 4px 8px">
+<div style="width:64px; height:64px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+</div>
+<h2 style="margin:20px 0 0; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:34px; line-height:1.05; letter-spacing:-.02em">¡Listo, {{firstName}}!</h2>
+<p style="margin:10px auto 0; font-size:16px; color:#27413E; max-width:340px">Tu cita quedó reservada. Te escribimos al {{phone}} para confirmarla. Te recomendamos llegar 10 minutos antes.</p>
+<p style="margin:8px auto 0; font-size:13px; opacity:.75; max-width:340px">Cita de ejemplo: en la web real le llega a la clínica. Acá no se envía ni se guarda nada.</p>
+
+<div style="margin-top:22px; padding:16px; border-radius:14px; background:#EAF2EF; text-align:left; display:flex; flex-direction:column; gap:8px; font-size:15px">
+<div style="display:flex; justify-content:space-between; gap:12px"><span style="color:#4B605D">Tratamiento</span><strong style="text-align:right">{{serviceName}}</strong></div>
+<div style="display:flex; justify-content:space-between; gap:12px"><span style="color:#4B605D">Especialista</span><strong style="text-align:right">{{proName}}</strong></div>
+<div style="display:flex; justify-content:space-between; gap:12px"><span style="color:#4B605D">Cuándo</span><strong style="text-align:right">{{dateLong}}, {{time}}</strong></div>
+</div>
+
+<a class="btn btn-primary" href="{{waLink}}" style="margin-top:20px; min-height:54px; border-radius:14px; background:var(--accent); color:#fff; font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center; gap:10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+Guardar cita en WhatsApp
+</a>
+<button class="btn" type="button" onClick="{{reset}}" style="margin-top:10px; min-height:48px; width:100%; border-radius:14px; border:2px solid #CADCD6; background:transparent; color:#0F2624; font-weight:600; font-size:15px">Agendar otra cita</button>
+<p style="margin:14px 0 0; font-size:13px; color:#4B605D">¿Cambio de planes? Podés reprogramar o cancelar tu cita sin costo.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{showFooter}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:24px; padding-top:18px; border-top:1px solid #DCE6E2">
+<div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:14px; margin-bottom:12px">
+<span style="color:#4B605D">{{footLeft}}</span>
+<strong style="font-size:18px">{{priceTxt}}</strong>
+</div>
+<div style="display:flex; gap:10px">
+<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
+<button class="btn" type="button" onClick="{{back}}" aria-label="Volver al paso anterior" style="flex:none; min-height:56px; padding:0 16px; border-radius:14px; border:2px solid #CADCD6; background:#fff; color:#0F2624; display:flex; align-items:center; justify-content:center; gap:8px; font-size:15px; font-weight:700">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg><span>Volver</span>
+</button>
+</sc-if>
+<button class="btn btn-primary" type="button" disabled="{{ctaOff}}" onClick="{{next}}" style="flex:1; min-height:56px; border-radius:14px; border:0; background:var(--accent); color:#fff; font-size:17px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:10px">
+{{ctaLabel}}
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+</button>
+</div>
+<p style="margin:12px 0 0; font-size:13px; color:#4B605D; text-align:center">{{ctaHint}}</p>
+</div>
+</sc-if>
+</div>
+
+</div>
+</section>
+
+<section id="equipo" style="padding:88px 24px; scroll-margin-top:72px">
+<div style="max-width:1200px; margin:0 auto">
+<div style="display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+<span>Cuerpo Médico</span>
+</div>
+<h2 style="margin:10px 0 0; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:clamp(34px, 5vw, 54px); line-height:1.04; letter-spacing:-.02em; text-wrap:balance">Conocé al equipo</h2>
+<div class="team-grid">
+<sc-for list="{{team}}" as="m" hint-placeholder-count="3">
+<article class="card-hover" style="background:#fff; border:1px solid #DCE6E2; border-radius:20px; overflow:hidden; display:flex; flex-direction:column">
+<div class="team-photo" role="img" aria-label="Retrato de {{m.name}}" style="background-image:url({{m.photo}})"></div>
+<div style="padding:22px 24px 24px; display:flex; flex-direction:column; gap:6px; flex:1">
+<span class="team-badge">Directora médica</span>
+<div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap">
+<strong class="team-name" style="font-family:'Plus Jakarta Sans',sans-serif; letter-spacing:-.01em; color:#0F2624">{{m.name}}</strong>
+<span style="font-size:12px; font-weight:700; color:var(--accent); background:#DDF0EA; padding:2px 8px; border-radius:6px">{{m.reg}}</span>
+</div>
+<span style="color:#0F2624; font-size:15px; font-weight:600">{{m.role}} <span style="color:#4B605D; font-weight:500">· {{m.exp}}</span></span>
+<p class="team-bio" style="margin:6px 0 0; color:#4B605D; font-size:15px; line-height:1.55; flex:1">{{m.bio}}</p>
+<a class="btn" href="#reservar" onClick="{{m.pick}}" style="margin-top:14px; min-height:48px; border-radius:12px; border:2px solid #BFD3CD; background:#fff; color:#0F2624; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px">Agendar con {{m.short}}</a>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="resenas" style="padding:88px 24px; background:#fff; scroll-margin-top:72px">
+<div style="max-width:1200px; margin:0 auto">
+<div style="display:flex; align-items:end; justify-content:space-between; gap:24px; flex-wrap:wrap">
+<div>
+<span style="font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)">Pacientes</span>
+<h2 style="margin:10px 0 0; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:clamp(34px, 5vw, 54px); line-height:1.04; letter-spacing:-.02em; text-wrap:balance">Lo que dicen en Google</h2>
+</div>
+<div style="display:flex; align-items:center; gap:14px; padding:14px 18px; border:1px solid #DCE6E2; border-radius:16px; background:#F8FAF9">
+<svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.4 0 24 0 14.6 0 6.6 5.4 2.7 13.3l8 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.7 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-8-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l8-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.2 0-11.5-4.1-13.3-9.7l-8 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
+<div><div style="display:flex; align-items:center; gap:8px"><strong style="font-size:26px; line-height:1; color:#0F2624">4,9</strong><span role="img" aria-label="4,9 de 5 estrellas" style="color:#F4B400; font-size:18px; letter-spacing:1px">★★★★★</span></div><span style="font-size:13px; color:#4B605D">128 reseñas</span></div>
+</div>
+</div>
+<div style="margin-top:36px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:16px">
+<article style="background:#fff; border:1px solid #DCE6E2; border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:12px">
+<div style="display:flex; align-items:center; gap:12px">
+<span aria-hidden="true" style="width:40px; height:40px; flex:none; display:grid; place-items:center; border-radius:50%; background:#7B1FA2; color:#fff; font-weight:700; font-size:17px">L</span>
+<div style="min-width:0"><strong style="display:block; font-size:15px; color:#202124">Laura Giménez</strong><span style="font-size:13px; color:#70757A">Local Guide · 23 reseñas</span></div>
+<span style="margin-left:auto; flex:none"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.4 0 24 0 14.6 0 6.6 5.4 2.7 13.3l8 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.7 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-8-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l8-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.2 0-11.5-4.1-13.3-9.7l-8 6.2C6.6 42.6 14.6 48 24 48z"/></svg></span>
+</div>
+<div style="display:flex; align-items:center; gap:8px"><span role="img" aria-label="5 de 5 estrellas" style="color:#F4B400; font-size:16px; letter-spacing:1px">★★★★★</span><span style="font-size:13px; color:#70757A">hace 2 semanas</span></div>
+<p style="margin:0; color:#3C4043; font-size:15px; line-height:1.55">Agendé desde el celular un domingo a la noche y el lunes ya estaba en consulta. La Dra. Soto me explicó todo en pantalla antes de empezar. Súper recomendable.</p>
+</article>
+<article style="background:#fff; border:1px solid #DCE6E2; border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:12px">
+<div style="display:flex; align-items:center; gap:12px">
+<span aria-hidden="true" style="width:40px; height:40px; flex:none; display:grid; place-items:center; border-radius:50%; background:#1E88E5; color:#fff; font-weight:700; font-size:17px">J</span>
+<div style="min-width:0"><strong style="display:block; font-size:15px; color:#202124">Jorge Torres</strong><span style="font-size:13px; color:#70757A">8 reseñas</span></div>
+<span style="margin-left:auto; flex:none"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.4 0 24 0 14.6 0 6.6 5.4 2.7 13.3l8 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.7 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-8-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l8-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.2 0-11.5-4.1-13.3-9.7l-8 6.2C6.6 42.6 14.6 48 24 48z"/></svg></span>
+</div>
+<div style="display:flex; align-items:center; gap:8px"><span role="img" aria-label="5 de 5 estrellas" style="color:#F4B400; font-size:16px; letter-spacing:1px">★★★★★</span><span style="font-size:13px; color:#70757A">hace 1 mes</span></div>
+<p style="margin:0; color:#3C4043; font-size:15px; line-height:1.55">Hice una limpieza profunda y cero dolor. Me llegó el recordatorio por WhatsApp el día anterior y me atendieron puntual, a la hora exacta.</p>
+</article>
+<article style="background:#fff; border:1px solid #DCE6E2; border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:12px">
+<div style="display:flex; align-items:center; gap:12px">
+<span aria-hidden="true" style="width:40px; height:40px; flex:none; display:grid; place-items:center; border-radius:50%; background:#00897B; color:#fff; font-weight:700; font-size:17px">P</span>
+<div style="min-width:0"><strong style="display:block; font-size:15px; color:#202124">Patricia Vidal</strong><span style="font-size:13px; color:#70757A">14 reseñas</span></div>
+<span style="margin-left:auto; flex:none"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.4 0 24 0 14.6 0 6.6 5.4 2.7 13.3l8 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.7 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-8-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l8-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.2 0-11.5-4.1-13.3-9.7l-8 6.2C6.6 42.6 14.6 48 24 48z"/></svg></span>
+</div>
+<div style="display:flex; align-items:center; gap:8px"><span role="img" aria-label="5 de 5 estrellas" style="color:#F4B400; font-size:16px; letter-spacing:1px">★★★★★</span><span style="font-size:13px; color:#70757A">hace 3 meses</span></div>
+<p style="margin:0; color:#3C4043; font-size:15px; line-height:1.55">Llevé a mi hija de 6 años y salió feliz. La Dra. Rojas tuvo una paciencia enorme, le explicó todo como un juego. Ya tenemos el próximo control.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section style="padding:88px 24px">
+<div style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:48px; align-items:start">
+<div>
+<span style="font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)">Antes de agendar</span>
+<h2 style="margin:10px 0 0; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:clamp(34px, 5vw, 54px); line-height:1.04; letter-spacing:-.02em; text-wrap:balance">Lo que más nos preguntan</h2>
+<p style="margin:18px 0 0; color:#4B605D; font-size:16px; max-width:360px">Si te queda otra duda, escribinos por WhatsApp y te respondemos en minutos.</p>
+</div>
+<div style="display:flex; flex-direction:column; gap:10px">
+<details style="background:#fff; border:1px solid #DCE6E2; border-radius:16px">
+<summary style="padding:20px 24px; min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; font-weight:600; font-size:17px">¿La valoración inicial realmente no tiene costo?
+<span class="chev" style="flex:none; color:var(--accent); display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+<p style="margin:0; padding:0 24px 22px; color:#4B605D; font-size:16px">Así es. El especialista revisa tu caso y te explica las opciones y el costo de cada una. Decidís con calma, sin compromiso.</p>
+</details>
+<details style="background:#fff; border:1px solid #DCE6E2; border-radius:16px">
+<summary style="padding:20px 24px; min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; font-weight:600; font-size:17px">¿Trabajan con obras sociales o prepagas?
+<span class="chev" style="flex:none; color:var(--accent); display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+<p style="margin:0; padding:0 24px 22px; color:#4B605D; font-size:16px">Trabajamos por reintegro con OSDE, Swiss Medical, Galeno, Omint y Medicus (entregamos factura y odontograma oficial en el acto), además de atención particular con plan de pagos.</p>
+</details>
+<details style="background:#fff; border:1px solid #DCE6E2; border-radius:16px">
+<summary style="padding:20px 24px; min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; font-weight:600; font-size:17px">¿Puedo cambiar o cancelar mi cita?
+<span class="chev" style="flex:none; color:var(--accent); display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+<p style="margin:0; padding:0 24px 22px; color:#4B605D; font-size:16px">Sí, sin costo. Solo te pedimos avisar con al menos 4 horas de anticipación para darle ese horario a otro paciente.</p>
+</details>
+<details style="background:#fff; border:1px solid #DCE6E2; border-radius:16px">
+<summary style="padding:20px 24px; min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; font-weight:600; font-size:17px">Tengo dolor, ¿me pueden atender hoy?
+<span class="chev" style="flex:none; color:var(--accent); display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+<p style="margin:0; padding:0 24px 22px; color:#4B605D; font-size:16px">Elegí &quot;Dolor o urgencia&quot; y el primer horario libre del día. Si no ves ninguno, escribinos por WhatsApp y hacemos lo posible por atenderte.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section id="ubicacion" style="padding:88px 24px; background:#fff; scroll-margin-top:72px">
+<div style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:32px; align-items:stretch">
+<div>
+<span style="font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)">Dónde estamos</span>
+<h2 style="margin:10px 0 0; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:clamp(34px, 5vw, 54px); line-height:1.04; letter-spacing:-.02em; text-wrap:balance">Fácil de llegar</h2>
+<div style="display:flex; align-items:flex-start; gap:12px; margin-top:28px; font-size:18px">
+<span class="hero-bullet" style="margin-top:-2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+<span>Av. Santa Fe 3180, Piso 2° B<br><span style="color:#4B605D; font-size:15px">Palermo, Ciudad de Buenos Aires · A 100 m de Subte D (Est. Bulnes)</span></span>
+</div>
+<dl style="margin:28px 0 0; display:grid; grid-template-columns:auto 1fr; gap:10px 28px; font-size:16px; max-width:360px">
+<dt style="color:#4B605D">Lunes a viernes</dt><dd style="margin:0; font-weight:600; text-align:right">8:00 – 19:00</dd>
+<dt style="color:#4B605D">Sábado</dt><dd style="margin:0; font-weight:600; text-align:right">8:00 – 13:00</dd>
+<dt style="color:#4B605D">Domingo</dt><dd style="margin:0; font-weight:600; text-align:right">Cerrado</dd>
+</dl>
+<div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:32px">
+<a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Santa+Fe+3180%2C+Palermo%2C+CABA" target="_blank" rel="noopener noreferrer" style="min-height:52px; padding:0 24px; border-radius:14px; background:var(--accent); color:#fff; font-weight:700; font-size:16px; display:inline-flex; align-items:center; gap:8px">Cómo llegar</a>
+<a class="btn" href="https://wa.me/?text=Hola%2C%20quiero%20consultar%20por%20un%20turno%20en%20Cl%C3%ADnica%20Dental%20Albor." style="min-height:52px; padding:0 24px; border-radius:14px; border:2px solid #BFD3CD; font-weight:600; font-size:16px; display:inline-flex; align-items:center; gap:8px">Escribir por WhatsApp</a>
+</div>
+</div>
+<div style="min-height:360px; border-radius:22px; border:1px solid #CFDCD7; background:#E6EFEA; position:relative; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)">
+<svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style="position:absolute; inset:0; display:block" role="img" aria-label="Mapa de Av. Santa Fe 3180, Palermo, entre Av. Coronel Díaz y Billinghurst">
+  <rect width="640" height="420" fill="#EBF1EE"/>
+  <!-- Manzanas y parques -->
+  <rect x="-20" y="-20" width="145" height="98" rx="6" fill="#C9E4D4"/>
+  <circle cx="45" cy="35" r="14" fill="#B2D8C2"/>
+  <circle cx="82" cy="52" r="18" fill="#B2D8C2"/>
+  <rect x="145" y="-20" width="140" height="98" rx="6" fill="#E1EAE6"/>
+  <rect x="305" y="-20" width="145" height="98" rx="6" fill="#E1EAE6"/>
+  <rect x="470" y="-20" width="190" height="98" rx="6" fill="#E1EAE6"/>
+
+  <rect x="-20" y="96" width="145" height="104" rx="6" fill="#E1EAE6"/>
+  <rect x="145" y="96" width="140" height="104" rx="6" fill="#DCE7E2"/>
+  <!-- Huella Alto Palermo Shopping -->
+  <rect x="157" y="108" width="116" height="80" rx="8" fill="#CFDED8" stroke="#BDD1C9" stroke-width="1.5"/>
+  <rect x="305" y="96" width="145" height="104" rx="6" fill="#E1EAE6"/>
+  <!-- Manzana de la clínica -->
+  <rect x="317" y="148" width="54" height="40" rx="5" fill="#D0E2DC" stroke="#B6CFC7" stroke-width="1.5"/>
+  <rect x="380" y="110" width="56" height="78" rx="5" fill="#D5E3DE"/>
+  <rect x="470" y="96" width="190" height="104" rx="6" fill="#E1EAE6"/>
+
+  <rect x="-20" y="224" width="145" height="106" rx="6" fill="#E1EAE6"/>
+  <rect x="145" y="224" width="140" height="106" rx="6" fill="#E1EAE6"/>
+  <rect x="305" y="224" width="145" height="106" rx="6" fill="#E1EAE6"/>
+  <rect x="470" y="224" width="190" height="106" rx="6" fill="#C9E4D4"/>
+  <circle cx="525" cy="272" r="18" fill="#B2D8C2"/>
+  <circle cx="565" cy="292" r="14" fill="#B2D8C2"/>
+
+  <rect x="-20" y="348" width="145" height="90" rx="6" fill="#E1EAE6"/>
+  <rect x="145" y="348" width="140" height="90" rx="6" fill="#E1EAE6"/>
+  <rect x="305" y="348" width="145" height="90" rx="6" fill="#E1EAE6"/>
+  <rect x="470" y="348" width="190" height="90" rx="6" fill="#E1EAE6"/>
+
+  <!-- Calles secundarias -->
+  <g stroke="#CCD9D3" stroke-width="16" fill="none">
+    <path d="M-20 87 H660"/>
+    <path d="M-20 339 H660"/>
+    <path d="M135 -20 V440"/>
+    <path d="M460 -20 V440"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-width="13" fill="none">
+    <path d="M-20 87 H660"/>
+    <path d="M-20 339 H660"/>
+    <path d="M135 -20 V440"/>
+    <path d="M460 -20 V440"/>
+  </g>
+
+  <!-- Avenidas principales: Av. Coronel Díaz (vertical) y Av. Santa Fe (horizontal) -->
+  <g stroke="#E2C77E" stroke-width="26" fill="none">
+    <path d="M295 -20 V440"/>
+    <path d="M-20 212 H660"/>
+  </g>
+  <g stroke="#FFFDF7" stroke-width="21" fill="none">
+    <path d="M295 -20 V440"/>
+    <path d="M-20 212 H660"/>
+  </g>
+  <!-- Línea Subte D bajo Av. Santa Fe -->
+  <path d="M-20 212 H660" stroke="#008067" stroke-width="2.5" stroke-dasharray="6 6" opacity=".45"/>
+
+  <!-- Nombres de calles -->
+  <g font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="700" font-size="10.5" fill="#4E6661" letter-spacing=".08em">
+    <text x="65" y="83">GÜEMES</text>
+    <text x="515" y="83">ARENALES</text>
+    <text x="65" y="335">CHARCAS</text>
+    <text x="510" y="335">PARAGUAY</text>
+    <text x="140" y="310" transform="rotate(-90 140 310)">BULNES</text>
+    <text x="464" y="310" transform="rotate(-90 464 310)">BILLINGHURST</text>
+  </g>
+  <g font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="11.5" fill="#2A443F" letter-spacing=".1em">
+    <text x="88" y="216">AV. SANTA FE</text>
+    <text x="475" y="216">AV. SANTA FE</text>
+    <text x="299" y="168" transform="rotate(-90 299 168)">AV. CORONEL DÍAZ</text>
+  </g>
+
+  <!-- Hitos urbanos: Alto Palermo y Estación Bulnes Subte D -->
+  <g font-family="'Plus Jakarta Sans', system-ui, sans-serif">
+    <text x="215" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#52706A">Alto Palermo</text>
+    <text x="215" y="161" text-anchor="middle" font-size="9" font-weight="600" fill="#6D8983">Shopping</text>
+    <text x="545" y="262" text-anchor="middle" font-size="10" font-weight="700" fill="#3B6E52">Plaza Güemes</text>
+  </g>
+
+  <!-- Estación Subte D Bulnes -->
+  <g transform="translate(182, 198)">
+    <rect x="0" y="0" width="76" height="24" rx="12" fill="#008067" stroke="#fff" stroke-width="2"/>
+    <circle cx="13" cy="12" r="7" fill="#fff"/>
+    <text x="13" y="15.5" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="10" fill="#008067">D</text>
+    <text x="44" y="15.5" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="10" fill="#fff">Bulnes</text>
+  </g>
+
+  <!-- Pin Clínica Dental Albor en Av. Santa Fe 3180 (entre Cnel. Díaz y Billinghurst) -->
+  <circle cx="364" cy="204" r="42" fill="#0E7C74" opacity=".14"/>
+  <circle cx="364" cy="204" r="20" fill="#0E7C74" opacity=".26"/>
+  <ellipse cx="364" cy="208" rx="9" ry="4" fill="rgba(15,38,36,.28)"/>
+  <path d="M364 206c0 0-20-18-20-35a20 20 0 1 1 40 0c0 17-20 35-20 35Z" fill="#0E7C74" stroke="#fff" stroke-width="2.5"/>
+  <g transform="translate(350.6 157.4) scale(.85)"><path d="M16 7.5c-1.6-1-3.1-1.5-5-1.5C7.6 6 6 8.6 6 11.8c0 5 1.8 9.6 3.4 13 .7 1.5 2.4 1.4 2.9-.2l1.3-4c.5-1.5 2.3-1.5 2.8 0l1.3 4c.5 1.6 2.2 1.7 2.9.2 1.6-3.4 3.4-8 3.4-13C26 8.6 24.4 6 21 6c-1.9 0-3.4.5-5 1.5Z" fill="#fff"/></g>
+</svg>
+
+<!-- Capa clickeable: todo el mapa abre la ubicación real en Google Maps -->
+<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Santa+Fe+3180%2C+Palermo%2C+CABA" target="_blank" rel="noopener noreferrer" aria-label="Abrir la ubicación en Google Maps"></a>
+
+<!-- Tarjeta flotante estilo Google Maps -->
+<div style="position:absolute; top:14px; left:14px; pointer-events:none; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border:1px solid #DCE6E2; border-radius:14px; padding:12px 14px; box-shadow:0 10px 26px rgba(15,38,36,.12); max-width:250px">
+  <div style="display:flex; align-items:center; gap:8px">
+    <span aria-hidden="true" style="width:30px; height:30px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; flex:none; box-shadow:0 3px 8px rgba(15,38,36,.28)"><svg width="18" height="18" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 7.5c-1.6-1-3.1-1.5-5-1.5C7.6 6 6 8.6 6 11.8c0 5 1.8 9.6 3.4 13 .7 1.5 2.4 1.4 2.9-.2l1.3-4c.5-1.5 2.3-1.5 2.8 0l1.3 4c.5 1.6 2.2 1.7 2.9.2 1.6-3.4 3.4-8 3.4-13C26 8.6 24.4 6 21 6c-1.9 0-3.4.5-5 1.5Z"/></svg></span>
+    <strong style="font-size:14px; color:#0F2624; line-height:1.2">{{brand}}</strong>
+  </div>
+  <div style="font-size:12px; color:#4B605D; margin-top:3px">Av. Santa Fe 3180 · Palermo</div>
+  <div style="display:flex; align-items:center; gap:6px; margin-top:6px; font-size:12px">
+    <strong style="color:#0F2624">4,9</strong>
+    <span style="color:#F4B400; letter-spacing:1px">★★★★★</span>
+    <span style="color:#4B605D">(128)</span>
+  </div>
+</div>
+
+<!-- Controles de mapa y enlace directo -->
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Santa+Fe+3180%2C+Palermo%2C+CABA" target="_blank" rel="noopener noreferrer" style="position:absolute; left:14px; bottom:14px; z-index:2; background:rgba(255,255,255,.95); border:1px solid #DCE6E2; border-radius:10px; padding:7px 12px; font-size:12px; font-weight:700; color:#0F2624; text-decoration:none; display:inline-flex; align-items:center; gap:6px; box-shadow:0 4px 12px rgba(15,38,36,.08)">
+  <span>Ver en Google Maps</span>
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+</a>
+<div aria-hidden="true" style="position:absolute; right:14px; bottom:14px; pointer-events:none; display:flex; flex-direction:column; background:rgba(255,255,255,.95); border:1px solid #DCE6E2; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(15,38,36,.08)">
+  <span style="width:32px; height:32px; display:grid; place-items:center; font-weight:700; color:#0F2624; border-bottom:1px solid #DCE6E2">+</span>
+  <span style="width:32px; height:32px; display:grid; place-items:center; font-weight:700; color:#0F2624">−</span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding:96px 24px; text-align:center; background:var(--accent); color:#fff">
+<div style="max-width:760px; margin:0 auto">
+<h2 style="margin:0; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:clamp(38px, 6vw, 68px); line-height:1.02; letter-spacing:-.02em; text-wrap:balance">Reservá hoy, te lleva menos de un minuto</h2>
+<p style="margin:20px auto 0; font-size:19px; max-width:480px">La valoración inicial es gratuita y podés cambiar la cita cuando quieras.</p>
+<a class="btn btn-primary" href="#reservar" style="margin-top:32px; min-height:60px; padding:0 36px; border-radius:999px; background:#fff; color:#0F2624; font-weight:700; font-size:18px; display:inline-flex; align-items:center; gap:10px">Agendar mi cita
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+</div>
+</section>
+
+<footer style="padding:40px 24px; background:#0F2624; color:#A9C0BB">
+<div style="max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; font-size:14px">
+<div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap">
+<img src="/images/demos/logo-albor-light.webp" alt="{{brand}} · Odontología Integral" width="391" height="150" style="height:42px; width:auto; display:block" />
+<span style="font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#6EC4B8; border-left:1px solid rgba(169,192,187,.25); padding-left:12px">Dir. Médica Dra. Valeria Soto · M.N. 48.215</span>
+</div>
+<span>© 2026 {{brand}} · Av. Santa Fe 3180, Palermo, CABA</span>
+<span style="display:flex; gap:20px"><a href="https://instagram.com/clinicadentalalbor" style="text-decoration:none; padding:10px 0">Instagram</a><a href="https://wa.me/?text=Hola%2C%20quiero%20consultar%20por%20un%20turno%20en%20Cl%C3%ADnica%20Dental%20Albor." style="text-decoration:none; padding:10px 0">WhatsApp</a></span>
+</div>
+<p style="max-width:1200px; margin:20px auto 0; font-size:13px; opacity:.8">Clínica Dental Albor es una marca ficticia. Horarios, precios, matrículas, puntuación y reseñas son de muestra; los retratos son ilustraciones. Nada se envía ni se guarda.</p>
+<p style="max-width:1200px; margin:10px auto 0; font-size:13px; opacity:.8">Diseño y desarrollo: <a href="/" target="_top" rel="noopener" style="font-weight:700; text-decoration:underline; text-underline-offset:3px; color:inherit">VentiscaDev ↗</a></p>
+</footer>
+
+<sc-if value="{{showMobileBar}}" hint-placeholder-val="{{ false }}">
+<div class="mbar" style="background:rgba(255,255,255,.97); border-top:1px solid #DCE6E2; padding:12px 16px; align-items:center; gap:14px; backdrop-filter:blur(10px)">
+<span style="flex:1; font-size:14px; color:#27413E; line-height:1.3">Valoración inicial gratis<br><span style="color:#4B605D">Cancelación sin costo</span></span>
+<a class="btn btn-primary" href="#reservar" style="min-height:48px; padding:0 24px; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; font-size:16px; display:inline-flex; align-items:center">Agendar cita</a>
+</div>
+</sc-if>
+
+</div>
+</template>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; this.__draw = null; }
+  setState(p) {
+    Object.assign(this.state, typeof p === 'function' ? p(this.state) : p);
+    if (this.__draw) this.__draw();
+  }
+}
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 1, service: 'val', pro: 'any', dayOff: null, time: null, name: '', phone: '', patient: 'nuevo', done: false, dentalZone: 'all', zoneOpen: false };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const accent = this.props.accent ?? '#0E7C74';
+    const brand = this.props.brand ?? 'Clínica Dental Albor';
+
+    const services = [
+      { id: 'val', name: 'Valoración inicial', dur: 30, price: 0, tag: 'Primer paso', zone: 'all', zoneHint: 'Diagnóstico general', desc: 'Revisión completa, diagnóstico y plan de tratamiento con su costo. Sin compromiso.' },
+      { id: 'limp', name: 'Limpieza dental profunda', dur: 45, price: 30, tag: '', zone: 'gums', zoneHint: 'Encías y profilaxis', desc: 'Eliminación de sarro y placa bacteriana con ultrasonido y pulido.' },
+      { id: 'blanq', name: 'Blanqueamiento dental', dur: 60, price: 90, tag: 'Estética', zone: 'front', zoneHint: 'Dientes frontales', desc: 'Aclara el tono de tus dientes de forma segura, con resultados visibles desde la primera sesión.' },
+      { id: 'orto', name: 'Ortodoncia & Alineadores', dur: 30, price: 20, tag: '', zone: 'align', zoneHint: 'Mordida y alineación', desc: 'Evaluamos tu mordida y te mostramos las opciones: brackets o alineadores transparentes.' },
+      { id: 'nino', name: 'Odontopediatría infantil', dur: 30, price: 15, tag: '', zone: 'all', zoneHint: 'Primera visita lúdica', desc: 'Una primera visita amable para niños, en un ambiente tranquilo y sin sustos.' },
+      { id: 'urg', name: 'Dolor o urgencia dental', dur: 30, price: 25, tag: 'Prioritaria', zone: 'molars', zoneHint: 'Molares o dolor', desc: 'Atención rápida para dolor, inflamación o una pieza fracturada.' }
+    ];
+    const pros = [
+      { id: 'any', name: 'Primer profesional libre', short: '', role: '', bio: '', reg: '', exp: '' },
+      { id: 'soto', name: 'Dra. Valeria Soto', short: 'la Dra. Soto', chip: 'Dra. Soto', role: 'Odontología general y estética', reg: 'M.N. 48.215', exp: '11 años', bio: 'Especialista en rehabilitación de la sonrisa, estética dental mínimamente invasiva y blanqueamiento clínico.' },
+      { id: 'ibarra', name: 'Dr. Martín Ibarra', short: 'el Dr. Ibarra', chip: 'Dr. Ibarra', role: 'Ortodoncia & Alineadores', reg: 'M.N. 51.907', exp: '9 años', bio: 'Certificado en ortodoncia digital invisible y corrección funcional de mordida en jóvenes y adultos.' },
+      { id: 'rojas', name: 'Dra. Camila Rojas', short: 'la Dra. Rojas', chip: 'Dra. Rojas', role: 'Odontopediatría & Prevención', reg: 'M.N. 56.108', exp: '8 años', bio: 'Atención adaptada a niños con técnicas de manejo conductual sin miedo, garantizando visitas tranquilas.' }
+    ];
+    const bi = pros.findIndex((b) => b.id === s.pro);
+    const sv = services.find((x) => x.id === s.service) || services[0];
+    const bb = pros[bi] || pros[0];
+    const priceOf = (x) => (x.price === 0 ? 'Gratis' : '$' + x.price);
+
+    const DOW = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+    const DOWL = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const MON = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    const MONL = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    const slotMins = [480, 510, 540, 570, 600, 630, 660, 690, 840, 870, 900, 930, 960, 990, 1020, 1050];
+    const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const bkey = bi < 1 ? 3 : bi;
+    const slotsFor = (off) => {
+      const dt = new Date(base.getTime());
+      dt.setDate(dt.getDate() + off);
+      const dow = dt.getDay();
+      const last = dow === 0 ? -1 : (dow === 6 ? 690 : 1050);
+      return slotMins.map((m) => {
+        const taken = last < 0 || m > last || (off === 0 && m <= nowMin + 30) || ((off * 7 + (m / 30 | 0) * 3 + bkey * 5) % 4 === 0);
+        return { m, taken };
+      });
+    };
+
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const dt = new Date(base.getTime());
+      dt.setDate(dt.getDate() + i);
+      const free = slotsFor(i).filter((x) => !x.taken).length;
+      days.push({ off: i, dt, dow: dt.getDay(), free });
+    }
+    const firstOpen = days.find((d) => d.free > 0);
+    const dayOff = s.dayOff === null ? (firstOpen ? firstOpen.off : 0) : s.dayOff;
+    const curDay = days[dayOff];
+
+    const todayLeft = days[0].free;
+    const eyebrow = todayLeft > 0 ? 'Hoy quedan ' + todayLeft + ' turnos libres' : 'Citas abiertas esta semana';
+
+    const dayOpts = days.map((d) => {
+      const sel = d.off === dayOff;
+      const closed = d.free === 0;
+      return {
+        dow: d.off === 0 ? 'Hoy' : DOW[d.dow],
+        num: d.dt.getDate(),
+        sub: d.dow === 0 ? 'Cerrado' : (closed ? 'Lleno' : d.free + ' libres'),
+        sel,
+        closed,
+        bg: sel ? 'var(--accent)' : '#fff',
+        color: sel ? '#fff' : '#0F2624',
+        mute: sel ? '#E6F3F0' : '#4B605D',
+        border: sel ? 'var(--accent)' : '#D5E1DC',
+        cursor: closed ? 'not-allowed' : 'pointer',
+        opacity: closed ? 0.45 : 1,
+        pick: () => this.setState({ dayOff: d.off, time: null })
+      };
+    });
+
+    const mkSlot = (x) => {
+      const sel = s.time === x.m && !x.taken;
+      return {
+        t: hhmm(x.m),
+        taken: x.taken,
+        sel,
+        bg: sel ? 'var(--accent)' : (x.taken ? 'transparent' : '#fff'),
+        color: sel ? '#fff' : (x.taken ? '#7C8E8A' : '#0F2624'),
+        border: sel ? 'var(--accent)' : (x.taken ? '#C5D4CF' : '#D5E1DC'),
+        borderW: sel ? '2px' : '1px',
+        borderS: x.taken ? 'dashed' : 'solid',
+        deco: x.taken ? 'line-through' : 'none',
+        cursor: x.taken ? 'not-allowed' : 'pointer',
+        pick: () => this.setState({ time: x.m })
+      };
+    };
+    const allSlots = slotsFor(dayOff);
+    const morning = allSlots.filter((x) => x.m < 780).map(mkSlot);
+    const afternoon = allSlots.filter((x) => x.m >= 780).map(mkSlot);
+
+    // Odontograma zona activa y estilos B2 (Escaneo 3D)
+    const zone = s.dentalZone || (sv.id === 'blanq' ? 'front' : (sv.id === 'urg' ? 'molars' : (sv.id === 'limp' ? 'gums' : (sv.id === 'orto' ? 'align' : 'all'))));
+    const isFront = zone === 'front';
+    const isMolars = zone === 'molars';
+    const isGums = zone === 'gums';
+    const isAlign = zone === 'align';
+
+    // Las máscaras del SVG se encienden con data-on; el color sale de --accent en el CSS.
+    const frontOn = isFront ? 'true' : 'false';
+    const molarsOn = isMolars ? 'true' : 'false';
+    const gumsOn = isGums ? 'true' : 'false';
+
+    const frontBg = isFront ? '#DDF0EA' : '#fff';
+    const frontBorder = isFront ? 'var(--accent)' : '#CADED6';
+
+    const molarsBg = isMolars ? '#DDF0EA' : '#fff';
+    const molarsBorder = isMolars ? 'var(--accent)' : '#CADED6';
+
+    const gumsBg = isGums ? '#DDF0EA' : '#fff';
+    const gumsBorder = isGums ? 'var(--accent)' : '#CADED6';
+
+    const alignBg = isAlign ? '#DDF0EA' : '#fff';
+    const alignBorder = isAlign ? 'var(--accent)' : '#CADED6';
+
+    const dentalZoneLabels = {
+      all: 'Tocá una zona para orientarte',
+      front: 'Zona frontal · Estética y sonrisa',
+      molars: 'Zona posterior · Molares o molestia',
+      gums: 'Encías · Limpieza y prevención',
+      align: 'Arcada · Mordida y alineadores'
+    };
+    const dentalZoneLabel = dentalZoneLabels[zone] || dentalZoneLabels.all;
+
+    const serviceOpts = services.map((x) => {
+      const sel = x.id === s.service;
+      return {
+        name: x.name, dur: x.dur, priceTxt: priceOf(x), tag: x.tag, hasTag: !!x.tag, zoneHint: x.zoneHint, sel,
+        bg: sel ? '#E9F4F1' : '#fff',
+        border: sel ? 'var(--accent)' : '#D5E1DC',
+        pick: () => this.setState({ service: x.id, dentalZone: x.zone })
+      };
+    });
+    const proOpts = pros.map((x) => {
+      const sel = x.id === s.pro;
+      return {
+        id: x.id,
+        name: x.id === 'any' ? 'Cualquier profesional disponible' : x.name,
+        sel
+      };
+    });
+    const patientOpts = [{ id: 'nuevo', label: 'Es mi primera vez' }, { id: 'actual', label: 'Ya soy paciente' }].map((x) => {
+      const sel = s.patient === x.id;
+      return {
+        label: x.label, sel,
+        bg: sel ? 'var(--accent)' : '#fff',
+        color: sel ? '#fff' : '#0F2624',
+        border: sel ? 'var(--accent)' : '#CADCD6',
+        pick: () => this.setState({ patient: x.id })
+      };
+    });
+
+    const serviceCards = services.map((x) => ({
+      name: x.name, dur: x.dur, desc: x.desc, priceTxt: priceOf(x),
+      pick: () => this.setState({ service: x.id, dentalZone: x.zone, step: 1, done: false })
+    }));
+    const team = pros.filter((x) => x.id !== 'any').map((x, i) => ({
+      name: x.name, role: x.role, bio: x.bio, short: x.short, reg: x.reg, exp: x.exp, initial: x.name.split(' ').pop().charAt(0),
+      photo: '/images/demos/clinic-' + x.id + '.webp',
+      pick: () => this.setState({ pro: x.id, step: 1, done: false, time: null })
+    }));
+
+    const step = s.step;
+    const phoneDigits = (s.phone || '').replace(/\D/g, '');
+    const nameOk = (s.name || '').trim().length >= 2;
+    const phoneOk = phoneDigits.length >= 8;
+    const ctaOff = step === 2 ? s.time === null : (step === 3 ? !(nameOk && phoneOk) : false);
+
+    const stepLabel = s.done ? 'Cita confirmada' : 'Paso ' + step + ' de 3 · ' + ['Tratamiento', 'Horario', 'Tus datos'][step - 1];
+    const bars = [1, 2, 3].map((n) => ({ bg: (s.done || n <= step) ? 'var(--accent)' : '#DCE6E2' }));
+
+    const timeTxt = s.time === null ? '' : hhmm(s.time);
+    const dateShort = DOW[curDay.dow] + ' ' + curDay.dt.getDate() + ' ' + MON[curDay.dt.getMonth()];
+    const dateLong = DOWL[curDay.dow] + ' ' + curDay.dt.getDate() + ' de ' + MONL[curDay.dt.getMonth()];
+    const firstName = (s.name || '').trim().split(' ')[0];
+
+    const footLeft = step === 1 ? sv.name + ' · ' + sv.dur + ' min' : (step === 2 ? (s.time === null ? 'Elegí una hora para continuar' : dateShort + ' · ' + timeTxt) : 'Valor de referencia');
+    const ctaLabel = step === 1 ? 'Elegir horario' : (step === 2 ? 'Continuar' : 'Confirmar cita');
+    const ctaHint = 'Sin pago online · Cambios y cancelación sin costo';
+
+    const msg = 'Hola, soy ' + (s.name || '').trim() + '. Agendé ' + sv.name + ' con ' + bb.name + ' el ' + dateLong + ' a las ' + timeTxt + '.';
+
+    return {
+      accent, brand, eyebrow,
+      stepLabel, bars,
+      isStep1: !s.done && step === 1,
+      isStep2: !s.done && step === 2,
+      isStep3: !s.done && step === 3,
+      isDone: s.done,
+      showFooter: !s.done,
+      showMobileBar: !s.done,
+      canBack: step > 1,
+      serviceOpts, proOpts, selectedPro: s.pro, patientOpts, dayOpts, morning, afternoon, serviceCards, team,
+      serviceName: sv.name, proName: bb.id === 'any' ? 'primer profesional libre' : bb.name,
+      priceTxt: priceOf(sv),
+      time: timeTxt, dateShort, dateLong, firstName,
+      name: s.name, phone: s.phone,
+      footLeft, ctaLabel, ctaHint, ctaOff,
+      dentalZoneLabel, frontOn, molarsOn, gumsOn, frontBg, frontBorder,
+      molarsBg, molarsBorder,
+      gumsBg, gumsBorder, alignBg, alignBorder, isAlign,
+      zoneOpenAttr: s.zoneOpen ? 'true' : 'false',
+      zoneChev: s.zoneOpen ? 'rotate(180deg)' : 'none',
+      toggleZone: () => this.setState({ zoneOpen: !s.zoneOpen }),
+      pickFront: () => this.setState({ service: 'blanq', dentalZone: 'front' }),
+      pickMolars: () => this.setState({ service: 'urg', dentalZone: 'molars' }),
+      pickGums: () => this.setState({ service: 'limp', dentalZone: 'gums' }),
+      pickAlign: () => this.setState({ service: 'orto', dentalZone: 'align' }),
+      waLink: 'https://wa.me/?text=' + encodeURIComponent(msg),
+      setName: (e) => this.setState({ name: e.target.value }),
+      setPhone: (e) => this.setState({ phone: e.target.value }),
+      selectPro: (e) => this.setState({ pro: e.target.value, time: null }),
+      back: () => { this.setState({ step: Math.max(1, step - 1) }); toCardTop(); },
+      next: () => {
+        if (step === 1) { this.setState({ step: 2, dayOff }); toCardTop(); }
+        else if (step === 2) { if (s.time !== null) { this.setState({ step: 3, dayOff }); toCardTop(); } }
+        else { if (nameOk && phoneOk) { this.setState({ done: true, dayOff }); toCardTop(); } }
+      },
+      reset: () => this.setState({ step: 1, done: false, time: null, dayOff: null, name: '', phone: '', patient: 'nuevo', dentalZone: 'all' })
+    };
+  }
+}
+
+
+// Al cambiar de paso, si el arranque de la tarjeta quedó arriba de la pantalla
+// (pasa en celular), se vuelve a mostrar desde su título.
+function toCardTop() {
+  requestAnimationFrame(function () {
+    var card = document.getElementById('reservar');
+    if (!card || card.getBoundingClientRect().top >= 0) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+}
+
+(function () {
+  var tpl = document.getElementById('tpl');
+  var app = document.getElementById('app');
+  var comp = new Component({});
+  var vals = {};
+  var timer = null;
+
+  function lookup(scope, expr) {
+    var parts = expr.trim().split('.');
+    var v = scope;
+    for (var i = 0; i < parts.length; i++) {
+      if (v === null || v === undefined) return undefined;
+      v = v[parts[i]];
+    }
+    return v;
+  }
+  var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+  function interp(str, scope) {
+    return str.replace(HOLE, function (_, e) {
+      var v = lookup(scope, e);
+      return v === undefined || v === null ? '' : String(v);
+    });
+  }
+
+  function renderNode(node, scope, out) {
+    if (node.nodeType === 3) {
+      out.push(document.createTextNode(interp(node.nodeValue, scope)));
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    var tag = node.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      var list = lookup(scope, (node.getAttribute('list').match(WHOLE) || [])[1] || '') || [];
+      var as = node.getAttribute('as');
+      list.forEach(function (item, i) {
+        var s2 = Object.create(scope);
+        s2[as] = item;
+        s2.$index = i;
+        renderChildren(node, s2, out);
+      });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var m = node.getAttribute('value').match(WHOLE);
+      if (m && lookup(scope, m[1])) renderChildren(node, scope, out);
+      return;
+    }
+    var el = node.namespaceURI && node.namespaceURI !== 'http://www.w3.org/1999/xhtml' ? document.createElementNS(node.namespaceURI, node.localName) : document.createElement(tag);
+    Array.prototype.forEach.call(node.attributes, function (a) {
+      var n = a.name, v = a.value;
+      if (n.indexOf('hint-') === 0) return;
+      var whole = v.match(WHOLE);
+      if (n.indexOf('on') === 0 && whole) {
+        var fn = lookup(scope, whole[1]);
+        if (typeof fn === 'function') {
+          el.addEventListener(n === 'onchange' ? 'input' : n.slice(2), fn);
+        }
+        return;
+      }
+      if (whole) {
+        var raw = lookup(scope, whole[1]);
+        if (n === 'disabled') { if (raw) el.setAttribute('disabled', ''); return; }
+        if (n === 'aria-pressed') { el.setAttribute(n, raw ? 'true' : 'false'); return; }
+        if (n === 'value') { el.setAttribute('value', raw == null ? '' : String(raw)); el.value = raw == null ? '' : String(raw); return; }
+        el.setAttribute(n, raw == null ? '' : String(raw));
+        return;
+      }
+      el.setAttribute(n, interp(v, scope));
+    });
+    var kids = [];
+    renderChildren(node, scope, kids);
+    kids.forEach(function (k) { el.appendChild(k); });
+    if (tag === 'select' && el.hasAttribute('value')) el.value = el.getAttribute('value');
+    out.push(el);
+  }
+  function renderChildren(node, scope, out) {
+    Array.prototype.forEach.call(node.childNodes, function (c) { renderNode(c, scope, out); });
+  }
+
+  function draw() {
+    timer = null;
+    var ae = document.activeElement;
+    var id = ae && ae.id;
+    var s = null, e = null;
+    if (id && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) { s = ae.selectionStart; e = ae.selectionEnd; }
+    vals = comp.renderVals();
+    var out = [];
+    renderChildren(tpl.content, vals, out);
+    app.replaceChildren.apply(app, out);
+    if (id) {
+      var again = document.getElementById(id);
+      if (again) {
+        again.focus();
+        if (s !== null && again.setSelectionRange) { try { again.setSelectionRange(s, e); } catch (x) {} }
+      }
+    }
+  }
+  comp.__draw = function () { if (timer === null) timer = setTimeout(draw, 0); };
+  draw();
+})();
+
+</script>
+<script>
+  (function () {
+    var toast = document.getElementById('toast');
+    var hideTimer = null;
+    var showTimer = null;
+    function showToast(msg) {
+      // Si la barra fija inferior de "Agendar cita" está visible, el aviso queda por encima.
+      var bar = document.querySelector('.mbar');
+      var barH = bar && getComputedStyle(bar).display !== 'none' ? bar.offsetHeight : 0;
+      toast.style.setProperty('--toast-b', (barH + 16) + 'px');
+      clearTimeout(hideTimer);
+      clearTimeout(showTimer);
+      toast.classList.remove('show');
+      toast.textContent = '';
+      // Vaciar y volver a llenar fuerza a los lectores de pantalla a anunciar el texto de nuevo.
+      showTimer = setTimeout(function () {
+        toast.textContent = msg;
+        toast.classList.add('show');
+      }, 40);
+      hideTimer = setTimeout(function () { toast.classList.remove('show'); }, 4000);
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      // Los enlaces a Google Maps se abren de verdad; el resto de enlaces externos solo avisan.
+      var what = href.includes('wa.me') ? 'abre WhatsApp' : href.includes('instagram.com') ? 'abre Instagram' : href.indexOf('tel:') === 0 ? 'inicia la llamada' : href.indexOf('mailto:') === 0 ? 'abre tu correo' : '';
+      if (!what) return;
+      e.preventDefault();
+      showToast('Demo: en la web real esto ' + what + '. Acá no se envía nada.');
+    }, true);
+  })();
+</script>
+</body>
+</html>

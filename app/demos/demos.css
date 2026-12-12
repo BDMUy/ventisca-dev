@@ -1,0 +1,232 @@
+/* CSS aislado: nunca importar site.css ni Tailwind. El route group (site)
+   carga el sitio; /demos carga sólo este reset, la barra de Ventisca y el
+   iframe. Cada demo trae su propio estilo dentro de su HTML. La navegación
+   entre capas usa <a>. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.demo-root {
+  --vt-bar-height: 68px;
+  --vt-options-height: 0px;
+  color-scheme: light;
+  background: #1b232e;
+  min-height: 100dvh;
+}
+.demo-root:has(.vt-options) {
+  --vt-options-height: 52px;
+}
+.demo-embed {
+  display: block;
+  width: 100%;
+  height: calc(100dvh - var(--vt-bar-height) - var(--vt-options-height));
+  border: 0;
+  background: #ffffff;
+}
+
+/* Ventisca: la barra es igual sobre todas las demos
+   (tormenta, borde teal, CTA teal con sombra dura cian). */
+.vt-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--vt-bar-height);
+  background: #1b232e;
+  color: #f4f9fc;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  border-bottom: 3px solid #2bb5a8;
+}
+.vt-bar-inner {
+  width: min(100% - 2rem, 1280px);
+  height: 100%;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.vt-bar-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.vt-bar-mark img {
+  flex: none;
+}
+.vt-bar-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+}
+.vt-bar-text strong {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+.vt-bar-sub {
+  font-size: 0.75rem;
+  color: #a3a9af;
+}
+.vt-bar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.875rem;
+  flex: none;
+}
+.vt-bar-links a {
+  color: #f4f9fc;
+  padding-block: 0.6rem;
+  text-decoration: underline;
+  text-decoration-color: #2bb5a8;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.vt-bar-links .vt-bar-cta {
+  background: #2bb5a8;
+  color: #1b232e;
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-weight: 800;
+  text-decoration: none;
+  border: 2px solid #f4f9fc;
+  box-shadow: 4px 4px 0 0 #18aee5;
+  padding: 0.55rem 0.85rem;
+  white-space: nowrap;
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vt-bar-links .vt-bar-cta:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 #18aee5;
+}
+.vt-bar :focus-visible,
+.vt-options :focus-visible {
+  outline: 3px solid #3dbbe9;
+  outline-offset: 3px;
+}
+
+/* Selector de rubro para demos con varias versiones de la misma plantilla. */
+.vt-options {
+  height: var(--vt-options-height);
+  background: #141b24;
+  color: #f4f9fc;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  border-bottom: 2px solid #353d47;
+}
+.vt-options-inner {
+  width: min(100% - 2rem, 1280px);
+  height: 100%;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.8125rem;
+}
+.vt-options-inner > span {
+  color: #a3a9af;
+}
+.vt-options-group {
+  display: flex;
+  gap: 0.5rem;
+}
+.vt-options-group button {
+  min-height: 36px;
+  padding: 0 0.85rem;
+  border: 2px solid #f4f9fc;
+  background: transparent;
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-weight: 700;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.vt-options-group button:hover {
+  background: #353d47;
+}
+.vt-options-group button[aria-pressed="true"] {
+  background: #2bb5a8;
+  color: #1b232e;
+  box-shadow: 3px 3px 0 0 #18aee5;
+}
+
+@media (max-width: 800px) {
+  .vt-bar-sub {
+    max-width: 30ch;
+  }
+}
+.vt-short {
+  display: none;
+}
+@media (max-width: 520px) {
+  /* Una sola fila en celular: la demo tiene que verse, no la barra. */
+  .demo-root {
+    --vt-bar-height: 60px;
+  }
+  .vt-bar-inner {
+    gap: 0.75rem;
+  }
+  .vt-long,
+  .vt-bar-sub {
+    display: none;
+  }
+  .vt-short {
+    display: inline;
+  }
+  .vt-bar-mark img {
+    width: 24px;
+    height: 24px;
+  }
+  .vt-bar-links {
+    gap: 0.75rem;
+    font-size: 0.75rem;
+  }
+  .vt-bar-links .vt-bar-cta {
+    padding: 0.45rem 0.55rem;
+    box-shadow: 3px 3px 0 0 #18aee5;
+  }
+  .vt-options-inner > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .vt-options-group {
+    width: 100%;
+  }
+  .vt-options-group button {
+    flex: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .demo-root *,
+  .demo-root *::before,
+  .demo-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
