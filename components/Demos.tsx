@@ -4,13 +4,11 @@ import { demos } from "@/data/demos";
 import SectionHead from "./SectionHead";
 import type { Dictionary } from "@/content";
 
-
-
-export default function Demos({ t, number }: { t: Dictionary["demos"]; number: string }) {
+export default function Demos({ t }: { t: Dictionary["demos"] }) {
   return (
     <section id="demos" className="py-section" aria-labelledby="demos-title">
       <div className="container-site">
-        <SectionHead number={number} label={t.label} title={t.title} titleId="demos-title">
+        <SectionHead section="demos" label={t.label} title={t.title} titleId="demos-title">
           <p>{t.intro}</p>
           {t.note && <p className="mt-3 text-small">{t.note}</p>}
         </SectionHead>
@@ -27,7 +25,7 @@ export default function Demos({ t, number }: { t: Dictionary["demos"]; number: s
                   <span className="badge badge-solid">{t.badge}</span>
                   <span className="kicker">{t.items[demo.slug].kind}</span>
                 </span>
-                <span className="relative mt-5 block aspect-[16/10] overflow-hidden rounded-md border-2 border-fg" aria-hidden="true">
+                <span className="relative mt-5 block aspect-[5/3] overflow-hidden rounded-md border-2 border-fg" aria-hidden="true">
                   <Image src={`/images/demos/${demo.slug}.webp`} alt="" fill sizes="(max-width: 640px) 90vw, 45vw" className="object-cover object-top" />
                 </span>
                 <strong className="mt-6 font-display text-h4">{demo.businessName}</strong>

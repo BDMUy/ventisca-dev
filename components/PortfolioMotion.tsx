@@ -2,15 +2,18 @@
 
 import { useEffect } from "react";
 
-// Entradas "viento": solo se anima lo que empieza fuera de la pantalla, una sola
-// vez, con 70 ms de escalonado entre hermanos. El contenido es visible sin
-// JavaScript. data-reveal elige la variante:
+// Entradas "viento": solo se anima lo que empieza debajo de la pantalla, una sola
+// vez, con 70 ms de escalonado entre hermanos. Lo que espera su entrada queda
+// oculto con data-reveal-pending (site.css) desde el principio: así no asoma,
+// desaparece y vuelve a entrar. Sin JavaScript no se oculta nada.
+// data-reveal elige la variante:
 //   ""     → llega desde la izquierda (-32 px → 0).
 //   "mask" → titulares: un barrido de izquierda a derecha.
 //   "card" → llega y después la sombra dura "se estampa".
 // Además mueve las líneas de fondo con el cursor y hace magnéticos los [data-magnetic].
 // Las líneas solo se mueven mientras el hero está en pantalla: al bajar quedan quietas.
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const PENDING = "data-reveal-pending";
 
 function reveal(element: Element, order: number) {
   const variant = element.getAttribute("data-reveal");
@@ -60,6 +63,7 @@ export default function PortfolioMotion() {
 
     const stop = () => {
       observer?.disconnect();
+      document.querySelectorAll(`[${PENDING}]`).forEach((element) => element.removeAttribute(PENDING));
       animations.forEach((animation) => animation.cancel());
       animations.clear();
       cleanups.splice(0).forEach((cleanup) => cleanup());
@@ -67,21 +71,29 @@ export default function PortfolioMotion() {
 
     const startReveals = () => {
       if (!window.IntersectionObserver || !Element.prototype.animate) return;
+      // El margen de arriba no tiene fin: al saltar con un enlace del menú, lo que
+      // quedó más arriba también se da por visto y no aparece vacío al volver.
       observer = new IntersectionObserver(
         (entries) => {
-          const visible = entries.filter((entry) => entry.isIntersecting);
-          visible.forEach((entry, order) => {
-            observer?.unobserve(entry.target);
-            const animation = reveal(entry.target, order);
-            animations.set(entry.target, animation);
-            animation.onfinish = () => animations.delete(entry.target);
+          let order = 0;
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const element = entry.target;
+            observer?.unobserve(element);
+            element.removeAttribute(PENDING);
+            if (entry.boundingClientRect.bottom <= 0) return;
+            const animation = reveal(element, order++);
+            animations.set(element, animation);
+            animation.onfinish = () => animations.delete(element);
           });
         },
-        { threshold: 0.12 }
+        { rootMargin: "1000000px 0px -8% 0px" }
       );
 
       document.querySelectorAll("[data-reveal]").forEach((element) => {
-        if (element.getBoundingClientRect().top >= window.innerHeight) observer?.observe(element);
+        if (element.getBoundingClientRect().top < window.innerHeight) return;
+        element.setAttribute(PENDING, "");
+        observer?.observe(element);
       });
     };
 

@@ -20,11 +20,6 @@ export const siteConfig = {
   legalName: "Bruno Martinez",
   // Firma de los créditos ("Diseño y desarrollo: VentiscaDev").
   signature: "VentiscaDev",
-  tagline: "Desarrollo web a medida",
-  fullName: "Ventisca",
-
-  description:
-    "Construyo y publico webs que funcionan de verdad (tiendas, reservas, sistemas a medida) para emprendimientos, pymes y startups.",
   url: "https://ventisca.dev",
 
   // Un campo vacío no se muestra en el sitio ni en los datos estructurados.
@@ -32,7 +27,6 @@ export const siteConfig = {
     // "hola@ventisca.dev" cuando el reenvío del dominio esté activo.
     email: "",
     whatsapp: formatWhatsApp(whatsappNumber),
-    whatsappLink: getWhatsAppLink(),
     // "@ventisca.dev" / "https://instagram.com/ventisca.dev" cuando la cuenta tenga publicaciones.
     instagram: "",
     instagramLink: "",
@@ -62,7 +56,7 @@ export const siteConfig = {
     "GeneXus",
     "NetSuite",
     "SAP",
-    "APIs REST y SOAP",
+    "APIs REST / SOAP",
   ],
 
   integrations: ["Supabase", "Mercado Pago", "Stripe", "PayPal"],

@@ -1,6 +1,6 @@
 # Ventisca
 
-Sitio de Ventisca ([ventisca.dev](https://ventisca.dev)), estudio de desarrollo web a medida de Bruno Martinez. La landing reúne servicios, perfil, proceso, proyectos reales, demos navegables, preguntas y contacto, en español (`/`) e inglés (`/en`). Next.js 16.2.4, React 19, TypeScript y Tailwind CSS 4.
+Sitio de Ventisca ([ventisca.dev](https://ventisca.dev)), estudio de desarrollo web a medida de Bruno Martinez. La landing reúne servicios, proyectos reales, perfil, proceso, demos navegables, preguntas y contacto, en español (`/`) e inglés (`/en`). Next.js 16, React 19, TypeScript y Tailwind CSS 4.
 
 ## Desarrollo
 
@@ -34,7 +34,7 @@ El formulario por email necesita las variables de [.env.example](.env.example) (
 | `/demos/viajes` | Andén Viajes: salidas, paquetes, carrito, checkout y backoffice simulados |
 | `/demos/panel` | Tolva: panel de gestión de un tostador de café con datos de ejemplo |
 
-Las demos son HTML propios en `public/demos-html/`, mostrados en un iframe bajo la barra de Ventisca. Son negocios ficticios: usan estado local y no reservan, cobran ni envían datos. `/demos/*` y `/demos-html/` llevan `noindex` y están excluidos en robots. Las demos están solo en español.
+Las demos son HTML propios en `public/demos-html/`, mostrados en un iframe bajo la barra de Ventisca. Son negocios ficticios: usan estado local y no reservan, cobran ni envían datos. `/demos/*` y `/demos-html/` llevan `noindex`; robots no los bloquea para que los buscadores puedan leerlo. Las demos están solo en español.
 
 Los enlaces `/#proyecto-<id>` (por ejemplo `/#proyecto-beta-stroller`) abren el proyecto correspondiente.
 
@@ -43,9 +43,9 @@ Los enlaces `/#proyecto-<id>` (por ejemplo `/#proyecto-beta-stroller`) abren el 
 - `content/es.ts` y `content/en.ts`: todos los textos de la landing, por idioma.
 - `data/config.ts`: identidad, tecnologías, contacto (el número de WhatsApp vive solo en `whatsappNumber`) y precios "desde" (`null` no se publica).
 - `data/projects.ts` y `public/images/`: proyectos y capturas reales. Solo pantallas públicas, nunca paneles de administración de clientes.
-- `components/Landing.tsx`: orden de las secciones; `components/`: cada sección.
+- `lib/sections.ts`: orden y número de las secciones (landing, menú y pie); `components/`: cada sección.
 - `app/(site)`, `app/(en)` y `app/demos`: tres layouts raíz (español, inglés y demos). `app/global-not-found.tsx` es el 404 común.
-- `app/(site)/actions.ts` y `lib/contact-form.ts`: envío del formulario por email.
+- `app/(site)/actions.ts`, `lib/contact-form.ts` y `lib/rate-limit.ts`: envío del formulario por email, validación y límite de envíos.
 - `data/demos.ts` y `components/demos/`: barra y marco de las demos.
 - `brand/`: tokens de Ventisca copiados del manual de marca.
 - `DESIGN.md`: sistema visual; `PRODUCT.md`: hechos del negocio y límites del producto.
@@ -59,7 +59,10 @@ npm run typecheck
 npm run lint
 npm test
 npm run build
+npm run test:e2e
 ```
+
+`test:e2e` corre Playwright sobre el build de producción, con el Chrome ya instalado y Resend simulado (no envía correos): formulario, accesibilidad en ambos temas, orden de secciones, visor y demos. `.github/workflows/ci.yml` corre todo lo anterior en cada push a `main` y en cada pull request.
 
 ## Derechos
 

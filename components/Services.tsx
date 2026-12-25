@@ -4,7 +4,7 @@ import { formatPriceFrom, pricing } from "@/data/config";
 import type { Dictionary } from "@/content";
 
 // Cada servicio apunta a su mejor prueba: el proyecto publicado o una demo.
-const services = [
+export const services = [
   { key: "tienda", icon: Store, href: "#proyecto-beta-stroller", live: "https://betastroller.com" },
   { key: "institucional", icon: Building2, href: "/demos/gastronomia" },
   { key: "sistema", icon: LayoutDashboard, href: "/demos/panel" },
@@ -13,32 +13,27 @@ const services = [
 
 const iconProps = { "aria-hidden": true, strokeWidth: 2, absoluteStrokeWidth: true } as const;
 
-export default function Services({ t, number }: { t: Dictionary["services"]; number: string }) {
+export default function Services({ t }: { t: Dictionary["services"] }) {
   const maintenancePrice = formatPriceFrom(pricing.mantenimiento, t.priceFrom, t.perMonth);
   return (
     <section id="servicios" className="py-section" aria-labelledby="services-title">
       <div className="container-site">
-        <SectionHead number={number} label={t.label} title={t.title} titleId="services-title">
+        <SectionHead section="servicios" label={t.label} title={t.title} titleId="services-title">
           <p>{t.intro}</p>
         </SectionHead>
 
         {/* Cada tarjeta comparte las filas de la grilla (subgrid): título, texto, plazo y
             enlace quedan a la misma altura en las cuatro. La tarjeta entera lleva a su prueba. */}
         <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {services.map(({ key, icon: Icon, href, ...service }, index) => {
+          {services.map(({ key, icon: Icon, href, ...service }) => {
             const item = t.items[key];
             const price = formatPriceFrom(pricing[key], t.priceFrom);
             const proofWords = item.proof.split(" ");
             const lastWord = proofWords.pop();
             return (
-              <li key={key} className="card card-lift group relative row-span-5 grid grid-rows-subgrid gap-y-0 p-6" data-reveal="card">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="font-mono text-label font-bold text-accent-text" aria-hidden="true">
-                    0{index + 1}
-                  </span>
-                  <Icon className="size-7 text-fg transition-transform duration-320 ease-viento group-hover:-rotate-8 group-hover:scale-110" {...iconProps} />
-                </div>
-                <h3 className="mt-8 text-h5">{item.title}</h3>
+              <li key={key} id={`servicio-${key}`} className="card card-lift group relative row-span-5 grid grid-rows-subgrid gap-y-0 p-6" data-reveal="card">
+                <Icon className="size-8 text-accent-text transition-transform duration-320 ease-viento group-hover:-rotate-8 group-hover:scale-110" {...iconProps} />
+                <h3 className="mt-6 text-h5">{item.title}</h3>
                 <p className="mt-3 text-fg-muted">{item.text}</p>
                 <div className="mt-5">
                   <p className="flex gap-2 text-small">

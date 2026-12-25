@@ -1,6 +1,8 @@
 import { getWhatsAppLink, profileLinks, siteConfig } from "@/data/config";
 import { dictionaries, type Dictionary } from "@/content";
 import { homePath, htmlLang, otherLocale, privacyPath, type Locale } from "@/lib/i18n";
+import { menuSections } from "@/lib/sections";
+import { services } from "./Services";
 
 type Link = { label: string; href: string; external?: boolean; lang?: string };
 
@@ -8,10 +10,10 @@ export default function Footer({ t, locale, contactCta }: { t: Dictionary["foote
   const year = new Date().getFullYear();
   const other = otherLocale(locale);
   const columns: { title: string; links: Link[] }[] = [
-    { title: t.columns.services, links: t.serviceLinks.map((label) => ({ label, href: "#servicios" })) },
+    { title: t.columns.services, links: services.map(({ key }) => ({ label: t.serviceLinks[key], href: `#servicio-${key}` })) },
     {
       title: t.columns.site,
-      links: (["sobre-mi", "proceso", "proyectos", "demos", "preguntas"] as const).map((section) => ({ label: t.siteLinks[section], href: `#${section}` })),
+      links: menuSections.filter((section) => section !== "servicios").map((section) => ({ label: t.siteLinks[section], href: `#${section}` })),
     },
     {
       title: t.columns.contact,

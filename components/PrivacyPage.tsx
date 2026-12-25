@@ -15,7 +15,7 @@ const copy = {
       { title: "Quién es responsable", text: `${siteConfig.legalName}, que trabaja como ${siteConfig.name} desde ${siteConfig.about.location}. Para cualquier consulta sobre tus datos, el contacto es por` },
       {
         title: "Qué datos recibo",
-        text: "Si usás el formulario por email: tu nombre, tu email y el mensaje que escribís. Si elegís WhatsApp, el mensaje se envía desde tu propia app y recibo lo mismo que en cualquier chat.",
+        text: "Si usás el formulario por email: tu nombre, tu email y el mensaje que escribís. Si elegís WhatsApp, el mensaje se envía desde tu propia app y recibo lo mismo que en cualquier chat. Para frenar envíos automáticos, el servidor usa tu dirección IP para contar los envíos seguidos; no queda guardada en ninguna base de datos.",
       },
       { title: "Para qué los uso", text: "Solo para responder y, si avanzamos, para preparar una propuesta. No los vendo, no los cedo y no los sumo a listas de correo." },
       {
@@ -24,7 +24,7 @@ const copy = {
       },
       {
         title: "Medición de visitas",
-        text: "Uso Vercel Web Analytics para saber cuántas personas visitan el sitio y qué secciones usan. No usa cookies ni identifica a nadie en particular.",
+        text: "Uso Vercel Web Analytics para saber cuántas personas visitan el sitio y qué secciones usan, y Vercel Speed Insights para medir cuánto tarda en cargar. No usan cookies ni identifican a nadie en particular.",
       },
       {
         title: "Tus derechos",
@@ -42,7 +42,7 @@ const copy = {
       { title: "Who is responsible", text: `${siteConfig.legalName}, working as ${siteConfig.name} from Montevideo, Uruguay. For any question about your data, reach me on` },
       {
         title: "What data I receive",
-        text: "If you use the email form: your name, your email and the message you write. If you choose WhatsApp, you send the message from your own app and I receive it like any other chat.",
+        text: "If you use the email form: your name, your email and the message you write. If you choose WhatsApp, you send the message from your own app and I receive it like any other chat. To stop automated submissions, the server uses your IP address to count consecutive messages; it isn't stored in any database.",
       },
       { title: "What I use it for", text: "Only to reply and, if we move forward, to prepare a proposal. I don't sell it, share it or add you to mailing lists." },
       {
@@ -51,7 +51,7 @@ const copy = {
       },
       {
         title: "Visitor analytics",
-        text: "I use Vercel Web Analytics to see how many people visit the site and which sections they use. It doesn't use cookies or identify anyone.",
+        text: "I use Vercel Web Analytics to see how many people visit the site and which sections they use, and Vercel Speed Insights to measure how fast it loads. Neither uses cookies or identifies anyone.",
       },
       {
         title: "Your rights",
@@ -69,7 +69,9 @@ export default function PrivacyPage({ locale }: { locale: Locale }) {
     <main className="container-site max-w-3xl py-section text-fg">
       <Link href={homePath[locale]} className="inline-block" aria-label={t.homeAria}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="h-9 w-auto" src="/logo-ventisca.svg" alt="" width={463} height={100} />
+        <img className="h-9 w-auto light:hidden" src="/logo-ventisca.svg" alt="" width={463} height={100} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="hidden h-9 w-auto light:block" src="/logo-ventisca-claro.svg" alt="" width={463} height={100} />
       </Link>
 
       <h1 className="mt-14 text-h1">{t.title}</h1>

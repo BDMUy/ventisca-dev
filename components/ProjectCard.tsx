@@ -24,6 +24,8 @@ export function projectStage(project: Project, t: Dictionary["projects"]) {
 export default function ProjectCard({ project, t }: { project: Project; t: Dictionary["projects"] }) {
   const [active, setActive] = useState(0);
   const [failed, setFailed] = useState<Record<number, boolean>>({});
+  // Cuando se ve la primera pantalla se piden las demás, así cambiar es inmediato.
+  const [preload, setPreload] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const dragStart = useRef<GalleryPointer | null>(null);
   const suppressImageClick = useRef(false);
@@ -150,7 +152,7 @@ export default function ProjectCard({ project, t }: { project: Project; t: Dicti
               {usable ? (
                 <button
                   type="button"
-                  className="project-image-button group relative block aspect-[16/10] w-full cursor-zoom-in touch-pan-y overflow-hidden rounded-[0.35rem] bg-bg"
+                  className="project-image-button group relative block aspect-video w-full cursor-zoom-in touch-pan-y overflow-hidden rounded-[0.35rem] bg-bg"
                   onClick={(event) => {
                     if (event.detail > 0 && suppressImageClick.current) {
                       suppressImageClick.current = false;
@@ -160,24 +162,32 @@ export default function ProjectCard({ project, t }: { project: Project; t: Dicti
                   }}
                   aria-label={fill(t.enlarge, vars)}
                 >
-                  <span key={screen.src} className="absolute inset-0 motion-safe:animate-gust-in">
-                    <Image
-                      src={screen.src}
-                      alt={screen.alt}
-                      fill
-                      draggable={false}
-                      sizes="(max-width: 1024px) 90vw, 50vw"
-                      className="object-cover object-top"
-                      onError={() => setFailed((prev) => ({ ...prev, [active]: true }))}
-                    />
-                  </span>
+                  {project.screens.map((item, index) => {
+                    const current = index === active;
+                    if (!current && !preload) return null;
+                    return (
+                      <span key={item.src} className={current ? "absolute inset-0 motion-safe:animate-gust-in" : "invisible absolute inset-0"}>
+                        <Image
+                          src={item.src}
+                          alt={current ? item.alt : ""}
+                          fill
+                          draggable={false}
+                          loading={preload && !current ? "eager" : "lazy"}
+                          sizes="(max-width: 1024px) 90vw, 50vw"
+                          className="object-cover object-top"
+                          onLoad={() => setPreload(true)}
+                          onError={() => setFailed((prev) => ({ ...prev, [index]: true }))}
+                        />
+                      </span>
+                    );
+                  })}
                   <span className="absolute top-3 right-3 hidden items-center gap-2 border-2 border-fg bg-surface px-3 py-1.5 text-small font-semibold opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:inline-flex">
                     <Maximize2 className="size-4" {...iconProps} />
                     {t.full}
                   </span>
                 </button>
               ) : (
-                <div className="grid aspect-[16/10] place-items-center rounded-[0.35rem] bg-bg p-8 text-center">
+                <div className="grid aspect-video place-items-center rounded-[0.35rem] bg-bg p-8 text-center">
                   <p className="max-w-[40ch] text-fg-muted">{project.summary}</p>
                 </div>
               )}
@@ -251,7 +261,7 @@ export default function ProjectCard({ project, t }: { project: Project; t: Dicti
         usable &&
         createPortal(
           <div
-            className="fixed inset-0 z-50 grid place-items-center bg-tormenta-950/95 p-4 sm:p-8"
+            className="fixed inset-0 z-50 grid grid-cols-1 place-items-center bg-tormenta-950/95 p-4 sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label={fill(t.dialog, vars)}
@@ -271,22 +281,28 @@ export default function ProjectCard({ project, t }: { project: Project; t: Dicti
                   <X {...iconProps} />
                 </button>
               </div>
-              <Image
-                key={screen.src}
-                draggable={false}
-                src={screen.src}
-                alt={screen.alt}
-                width={1920}
-                height={1080}
-                className="project-lightbox-image max-h-[78dvh] w-full touch-pan-y border-3 border-hielo-50 object-contain"
-                sizes="95vw"
-              />
+              {/* En pantallas chicas la captura no se achica al ancho: se ve grande y se
+                  recorre con el dedo (también se puede acercar con dos). */}
+              <div key={screen.src} className="overflow-x-auto overscroll-x-contain border-3 border-hielo-50 bg-surface sm:overflow-visible sm:border-0 sm:bg-transparent">
+                <Image
+                  draggable={false}
+                  src={screen.src}
+                  alt={screen.alt}
+                  width={1600}
+                  height={900}
+                  className="project-lightbox-image h-[60dvh] w-auto max-w-none sm:mx-auto sm:h-auto sm:w-[min(100%,calc(78dvh*16/9))] sm:touch-pan-y sm:touch-pinch-zoom sm:border-3 sm:border-hielo-50"
+                  sizes="(max-width: 639px) 110vh, 95vw"
+                />
+              </div>
               {total > 1 && (
                 <div className="flex items-center justify-center gap-4">
                   <button type="button" className={navButton} onClick={() => goTo(-1)} aria-label={fill(t.prev, vars)}>
                     <ChevronLeft {...iconProps} />
                   </button>
-                  <p className="text-small text-tormenta-300">{t.swipe}</p>
+                  <p className="text-center text-small text-tormenta-300">
+                    <span className="sm:hidden">{t.pan}</span>
+                    <span className="max-sm:hidden">{t.swipe}</span>
+                  </p>
                   <button type="button" className={navButton} onClick={() => goTo(1)} aria-label={fill(t.next, vars)}>
                     <ChevronRight {...iconProps} />
                   </button>

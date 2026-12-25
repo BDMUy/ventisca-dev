@@ -29,12 +29,12 @@ Lo que un estudio web vecino no podría copiar con honestidad:
 - El primer contacto y la conversión ocurren por **WhatsApp**; el sitio es el paso previo que califica la consulta.
 - La mayoría de las visitas llega desde el **celular**, vía Instagram, Google o boca a boca.
 - Evaluación típica: un dueño no técnico compara opciones en pocos minutos antes de decidir si escribe.
-- Idioma: español rioplatense (es-UY).
+- Idioma: español casi neutro con toque rioplatense (es-UY) e inglés en `/en`.
 - Entrega: proyecto publicado y funcionando; mantenimiento mensual opcional.
 
 ## Capabilities and Constraints
 
-Oferta: cuatro líneas de capacidad detalladas en `data/services.ts`. La interfaz las resume en `components/Services.tsx` como «Tiendas y reservas», «Webs institucionales», «Sistemas a medida» y «Páginas para campañas», cada una con un enlace a una prueba real o demo:
+Oferta: cuatro líneas de capacidad. Los textos viven en `content/es.ts` y `content/en.ts` y la interfaz las muestra en `components/Services.tsx` como «Tiendas y reservas online», «Webs institucionales», «Sistemas a medida» y «Páginas para campañas», cada una con un enlace a una prueba real o demo:
 
 - **Vendé o reservá online** (e-commerce): catálogo, reservas por fecha, pagos (Stripe, PayPal, Mercado Pago), panel de administración, comprobantes.
 - **Mostrá confianza** (web corporativa/institucional): sitio responsive, SEO básico, carga rápida en mobile, contacto por WhatsApp.
@@ -64,18 +64,17 @@ Estado del negocio: **pre-lanzamiento.** Contacto en `data/config.ts`:
 - Dominio: `ventisca.dev`
 - Email `hola@ventisca.dev` e Instagram `@ventisca.dev`: se muestran solo cuando estén activos (campos vacíos en `data/config.ts` no se renderizan). Formulario de contacto por email con Resend además de WhatsApp.
 
-El recorrido principal lleva a `#contacto`: selección de intención («Tengo un proyecto» o «Colaboración o equipo») y descripción opcional. La intención de proyecto ofrece cinco tipos de necesidad del manual; colaboración oculta esos tipos. La ayuda y el mensaje se adaptan a la intención sin borrar lo escrito. El enlace abre WhatsApp con el mensaje preparado; el visitante lo revisa y lo envía. Como alternativa, un formulario por email (Server Action + Resend) envía la misma consulta con nombre y email; no se guarda en ninguna base de datos.
+El recorrido principal lleva a `#contacto`: selección de intención («Tengo un proyecto» o «Colaboración o equipo») y descripción opcional. La intención de proyecto ofrece cinco tipos de necesidad del manual; colaboración oculta esos tipos. La ayuda y el mensaje se adaptan a la intención sin borrar lo escrito. El enlace abre WhatsApp con el mensaje preparado; el visitante lo revisa y lo envía. Como alternativa, un formulario por email (Server Action + Resend) envía la misma consulta con nombre y email; no se guarda en ninguna base de datos. Acepta hasta cinco envíos cada diez minutos por conexión; si algo falla, la persona ve el motivo y conserva lo escrito.
 
 Proyectos mostrados (`data/projects.ts`, capturas en `public/images/`):
 
 - **Beta Stroller** — trabajo de cliente real, en producción (`betastroller.com`). Plataforma de alquiler con reservas por fecha, pagos y factura automática. Solo se muestran pantallas públicas; el panel admin no se publica.
-- **Somos Mente y Alma** y **GR Rehab** — trabajos de cliente **en construcción**, no publicados. Se rotulan así y su enlace externo dice "Ver avance".
+- **Somos Mente y Alma** y **GR Rehab** — trabajos de cliente **en construcción**, no publicados. Se rotulan así y no llevan enlace externo.
 - **Frasco de Películas** — proyecto propio, no de cliente. Portal con autenticación, perfiles, listas y datos en tiempo real; se muestra como prueba técnica.
-- **Work in Progress** — landing para comunidad gaming, demo / en curso. Actualmente fuera de destacados (`featured: false`); si se reincorpora, debe etiquetarse como "En curso" y no presentarse como caso entregado.
 
-No inventar testimonios, métricas de resultados, cantidad de clientes ni casos adicionales. Los campos `result` de cada proyecto describen capacidad, no números verificados.
+No inventar testimonios, métricas de resultados, cantidad de clientes ni casos adicionales. Los beneficios de cada proyecto describen capacidad, no números verificados.
 
-Los destacados se exploran como tarjetas seleccionables, con insignia cliente/propio. Los enlaces `#proyecto-<id>` abren el caso correspondiente. Proceso, perfil («Hablás con quien la construye.») y condiciones de entrega tienen secciones propias; la FAQ visible conserva cuatro dudas.
+Los destacados se exploran como tarjetas seleccionables, con insignia cliente/propio. Los enlaces `#proyecto-<id>` abren el caso correspondiente. Perfil («Soy Bruno. Programo y publico tu web.»), proceso y condiciones de entrega tienen secciones propias; la FAQ visible conserva cuatro dudas.
 
 Demos navegables (`data/demos.ts`, rutas `/demos/[slug]`), separadas de los proyectos:
 
@@ -86,8 +85,9 @@ Las interacciones son locales: gastronomía recorre la carta por cortes y simula
 - **Brasa 27** (gastronomía, parrilla a leña), **Clínica Dental Albor** y **Filo Sur** (landing de reservas: clínica dental y barbería), **Andén Viajes** (turismo) y **Tolva** (panel de gestión de un tostador de café de especialidad). Las cinco marcas son **ficticias** y se rotulan como tales en cada demo; horarios, puntuaciones, perfiles, direcciones y enlaces de contacto son de muestra.
 - No contradicen "nada de mockups genéricos": no son capturas de sitios falsos sino sitios reales, construidos y navegables. Lo que demuestran es el **rango completo** — hoy afirmado en texto y sin prueba, porque los cuatro proyectos mostrados no cubren todos los rubros.
 - Las demos usan fotos propias o de bancos libres servidas desde el sitio, para sentirse como negocios reales (ver PW-007); la transparencia va en la barra y el pie de cada demo.
-- Sin precios, sin planes y sin CTA hacia Ventisca dentro del contenido: el único camino a WhatsApp es la barra de Ventisca. Máximo cuatro y sin página índice. Se amplía el límite porque la cuarta es una **aplicación, no otro sitio de marketing**, y cubre la línea de servicio `portal`, que no tenía demo. Sus indicadores muestran «— / tus datos acá»; el gráfico lleva barras ilustrativas sin escala y la tabla, registros ficticios.
-- No se indexan (`noindex` en el layout de `/demos` y `Disallow` en `app/robots.ts`): no deben competir en buscadores ni confundirse con negocios reales. `/demos` redirige a `/#demos`.
+- Sin precios, sin planes y sin CTA hacia Ventisca dentro del contenido: el único camino a WhatsApp es la barra de Ventisca. Máximo cuatro y sin página índice. Se amplía el límite porque la cuarta es una **aplicación, no otro sitio de marketing**, y cubre la línea de servicio `portal`, que no tenía demo. Sus cifras, pedidos y clientes son de ejemplo.
+- Las fechas de Andén Viajes y Tolva se calculan desde el día de la visita (`FECHAS` y `DAY` en cada HTML): no hay salidas vencidas ni un «hoy» fijo. No volver a escribir fechas a mano.
+- No se indexan (`noindex` en el layout de `/demos` y en cada HTML; `app/robots.ts` no las bloquea, porque un buscador solo lee el `noindex` si puede abrir la página): no deben competir en buscadores ni confundirse con negocios reales. `/demos` redirige a `/#demos`.
 
 ## Product Principles
 

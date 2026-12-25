@@ -42,11 +42,9 @@ export default function Hero({ t, contactCta }: { t: Dictionary["hero"]; contact
           </div>
         </div>
         <ul className="hero-in grid gap-4 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1" style={delay(260)}>
-          {t.proofs.map((proof, index) => (
+          {t.proofs.map((proof) => (
             <li key={proof} className="flex items-center gap-4 border-3 border-fg bg-surface px-5 py-4">
-              <span className="font-mono text-label font-bold text-accent-text" aria-hidden="true">
-                0{index + 1}
-              </span>
+              <span className="size-2.5 flex-none bg-accent-text" aria-hidden="true" />
               <span className="font-display font-bold leading-snug">{proof}</span>
             </li>
           ))}

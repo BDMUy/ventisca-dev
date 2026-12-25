@@ -10,7 +10,7 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
 ];
 
 const nextConfig: NextConfig = {
@@ -19,12 +19,6 @@ const nextConfig: NextConfig = {
   // Hay tres layouts raíz (español, inglés y demos): el 404 global vive en app/global-not-found.tsx.
   experimental: {
     globalNotFound: true,
-  },
-  images: {
-    // Allow local images and future external URLs
-    remotePatterns: [],
-    // Placeholders in /public will work without this, but keeping for clarity
-    unoptimized: false,
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

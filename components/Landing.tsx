@@ -15,11 +15,7 @@ import { dictionaries } from "@/content";
 import { getProjects } from "@/data/projects";
 import { profileLinks, siteConfig } from "@/data/config";
 import { homePath, type Locale } from "@/lib/i18n";
-
-// Orden de secciones: lo que hago, quién soy, cómo trabajo, pruebas y contacto.
-// Los números de las secciones salen de acá para no desordenarse al moverlas.
-export const sectionOrder = ["servicios", "sobre-mi", "proceso", "proyectos", "demos", "preguntas", "contacto"] as const;
-export const sectionNumber = (id: (typeof sectionOrder)[number]) => String(sectionOrder.indexOf(id) + 2).padStart(2, "0");
+import ogImage from "@/app/(site)/opengraph-image.png";
 
 export default function Landing({ locale }: { locale: Locale }) {
   const t = dictionaries[locale];
@@ -41,7 +37,7 @@ export default function Landing({ locale }: { locale: Locale }) {
         ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
         telephone: siteConfig.contact.whatsapp.replace(/\s/g, ""),
         logo: `${siteConfig.url}/icon-512.png`,
-        image: `${siteConfig.url}/opengraph-image.png`,
+        image: `${siteConfig.url}${ogImage.src}`,
         ...(profileLinks.length ? { sameAs: profileLinks.map((profile) => profile.href) } : {}),
         address: { "@type": "PostalAddress", addressLocality: "Montevideo", addressCountry: "UY" },
         areaServed: [
@@ -77,13 +73,14 @@ export default function Landing({ locale }: { locale: Locale }) {
       <Navbar locale={locale} t={t.nav} theme={t.theme} contactCta={t.nav.contact} />
       <main id="contenido" tabIndex={-1} className="outline-none">
         <Hero t={t.hero} contactCta={t.contactCta} />
-        <Services t={t.services} number={sectionNumber("servicios")} />
-        <About t={t.about} number={sectionNumber("sobre-mi")} />
-        <Process t={t.process} number={sectionNumber("proceso")} />
-        <Projects t={t.projects} projects={projects} number={sectionNumber("proyectos")} />
-        <Demos t={t.demos} number={sectionNumber("demos")} />
-        <FAQ t={t.faq} number={sectionNumber("preguntas")} />
-        <Contact t={t.contact} locale={locale} projects={projects} number={sectionNumber("contacto")} />
+        {/* Mismo orden que lib/sections.ts. */}
+        <Services t={t.services} />
+        <Projects t={t.projects} projects={projects} />
+        <About t={t.about} />
+        <Process t={t.process} />
+        <Demos t={t.demos} />
+        <FAQ t={t.faq} />
+        <Contact t={t.contact} locale={locale} projects={projects} />
       </main>
       <Footer t={t.footer} locale={locale} contactCta={t.nav.contact} />
       <MobileStickyCTA label={t.contactCta} />

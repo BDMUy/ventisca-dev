@@ -5,7 +5,8 @@ import RootShell, { baseMetadata, baseViewport } from "@/components/RootShell";
 // robots se declara ACÁ Y SOLO ACÁ. Las demos no deben indexarse: competirían
 // en buscadores y podrían confundirse con negocios reales. Si una página hija
 // volviera a declarar `robots`, pisaría este valor (Next mergea por segmento,
-// gana el último que lo define). app/robots.ts pone el segundo candado.
+// gana el último que lo define). app/robots.ts no las bloquea: si lo hiciera, los
+// buscadores no podrían leer este noindex.
 export const metadata: Metadata = {
   ...baseMetadata,
   title: {

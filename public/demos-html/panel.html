@@ -29,7 +29,7 @@
   --border-subtle: #F3F4F6;
   --border-focus: #2563EB;
   --text-main: #111827;
-  --text-muted: #6B7280;
+  --text-muted: #5B6270;
   --text-subtle: #9CA3AF;
   
   --sidebar-bg: #0F172A;
@@ -43,19 +43,19 @@
   --primary-hover: #1D4ED8;
   --primary-subtle: #EFF6FF;
   
-  --amber: #D97706;
+  --amber: #A84B08;
   --amber-subtle: #FEF3C7;
   --amber-border: #FDE68A;
   
-  --emerald: #059669;
+  --emerald: #047857;
   --emerald-subtle: #ECFDF5;
   --emerald-border: #A7F3D0;
   
-  --rose: #DC2626;
+  --rose: #C81E1E;
   --rose-subtle: #FEF2F2;
   --rose-border: #FECACA;
   
-  --teal: #0D9488;
+  --teal: #0F766E;
   --teal-subtle: #F0FDFA;
   --teal-border: #99F6E4;
 }
@@ -190,7 +190,7 @@ a:hover{text-decoration:underline}
 }
 
 /* Header & Main */
-.credit{padding:0 28px 24px;font-size:13px;opacity:.8;color:var(--text-muted)}
+.credit{padding:0 28px 24px;font-size:13px;color:var(--text-muted)}
 .credit a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .credit a:hover{color:var(--text-main)}
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -916,6 +916,7 @@ a:hover{text-decoration:underline}
  .top{padding:12px 16px;flex-wrap:wrap;gap:10px}
  .top-r{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
  .find{width:100%;order:3}
+ .kbd-hint{display:none}
  .page{padding:16px 14px 80px}
  .split>.l{border-right:0;border-bottom:1px solid var(--border)}
  .m-b{padding:14px}
@@ -968,7 +969,7 @@ a:hover{text-decoration:underline}
  <header class="top">
   <div class="top-t"><h1>{{title}}</h1><p>{{subtitle}}</p></div>
   <div class="top-r">
-   <button class="find" onClick="{{pal.open}}" aria-label="Buscar"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"></path></svg><span>Buscar</span><span class="kbd-hint">⌘K</span></button>
+   <button class="find" onClick="{{pal.open}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"></path></svg><span>Buscar</span><span class="kbd-hint" aria-hidden="true">{{pal.keys}}</span></button>
    <button class="iconbtn" aria-label="Notificaciones" onClick="{{g.bellToast}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"></path></svg></button>
    <button class="btn btn-y" onClick="{{g.toPos}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2 12h10l2-8H7M9 20h.01M17 20h.01"></path></svg>Nueva venta</button>
   </div>
@@ -1002,9 +1003,9 @@ a:hover{text-decoration:underline}
        <h3>Ventas netas</h3>
        <span class="mute sm">{{ink.chartSub}}</span>
       </div>
-      <div class="seg" role="tablist" aria-label="Rango de ventas">
+      <div class="seg" role="group" aria-label="Rango de ventas">
        <sc-for list="{{ink.chartRanges}}" as="r" hint-placeholder-count="4">
-        <button class="{{r.cls}}" onClick="{{r.pick}}">{{r.label}}</button>
+        <button class="{{r.cls}}" aria-pressed="{{r.on}}" onClick="{{r.pick}}">{{r.label}}</button>
        </sc-for>
       </div>
      </div>
@@ -1072,8 +1073,8 @@ a:hover{text-decoration:underline}
 
  <sc-if value="{{sec.pedidos}}" hint-placeholder-val="{{ false }}">
   <div class="row sp">
-   <div class="seg" role="tablist" aria-label="Vista de pedidos">
-    <sc-for list="{{od.tabs}}" as="t" hint-placeholder-count="4"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}} <em>{{t.n}}</em></button></sc-for>
+   <div class="seg" role="group" aria-label="Vista de pedidos">
+    <sc-for list="{{od.tabs}}" as="t" hint-placeholder-count="4"><button class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}} <em>{{t.n}}</em></button></sc-for>
    </div>
    <div class="row">
     <button class="btn btn-s" onClick="{{od.exportCsv}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"></path></svg>Exportar CSV</button>
@@ -1134,14 +1135,14 @@ a:hover{text-decoration:underline}
    <div class="pos-l">
     <div class="tools">
      <label class="srch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"></path></svg><input type="search" placeholder="Escribí el producto o código…" aria-label="Buscar producto" value="{{ps.q}}" onChange="{{ps.setQ}}"></label>
-     <div class="seg" role="tablist" aria-label="Categoría">
-      <sc-for list="{{ps.cats}}" as="c" hint-placeholder-count="7"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+     <div class="seg" role="group" aria-label="Categoría">
+      <sc-for list="{{ps.cats}}" as="c" hint-placeholder-count="7"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
      </div>
     </div>
     <div class="pgrid">
      <sc-for list="{{ps.items}}" as="p" hint-placeholder-count="8">
-      <button class="pbtn" disabled="{{p.out}}" onClick="{{p.add}}" aria-label="Agregar {{p.name}}">
-       <div class="thumb lg"><sc-if value="{{p.hasCover}}" hint-placeholder-val="{{ true }}"><img src="{{p.cover}}" alt="{{p.name}}"></sc-if><sc-if value="{{p.noCover}}" hint-placeholder-val="{{ false }}"><span>{{p.ini}}</span></sc-if></div>
+      <button class="pbtn" disabled="{{p.out}}" onClick="{{p.add}}">
+       <div class="thumb lg"><sc-if value="{{p.hasCover}}" hint-placeholder-val="{{ true }}"><img src="{{p.cover}}" alt=""></sc-if><sc-if value="{{p.noCover}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true">{{p.ini}}</span></sc-if></div>
        <div class="pb"><b>{{p.name}}</b><div class="row sp"><span class="tagp num">{{p.price}}</span><span class="chip {{p.stCls}}">{{p.stLabel}}</span></div></div>
       </button>
      </sc-for>
@@ -1163,8 +1164,8 @@ a:hover{text-decoration:underline}
      </div>
      <div class="row sp" style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px"><span class="mute">{{ps.units}}</span><span class="total num">{{ps.total}}</span></div>
      <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
-      <div class="seg" role="tablist" aria-label="Medio de pago">
-       <sc-for list="{{ps.methods}}" as="m" hint-placeholder-count="4"><button class="{{m.cls}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for>
+      <div class="seg" role="group" aria-label="Medio de pago">
+       <sc-for list="{{ps.methods}}" as="m" hint-placeholder-count="4"><button class="{{m.cls}}" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for>
       </div>
       <sc-if value="{{ps.isCash}}" hint-placeholder-val="{{ true }}">
        <label class="fld"><span>Efectivo recibido</span><input type="number" min="0" placeholder="Ej. 1000" value="{{ps.cash}}" onChange="{{ps.setCash}}"></label>
@@ -1216,8 +1217,8 @@ a:hover{text-decoration:underline}
   </div>
   <div class="cols">
    <div class="col-main">
-    <div class="seg" role="tablist" aria-label="Filtrar inventario">
-     <sc-for list="{{iv.tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}} <em>{{t.n}}</em></button></sc-for>
+    <div class="seg" role="group" aria-label="Filtrar inventario">
+     <sc-for list="{{iv.tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}} <em>{{t.n}}</em></button></sc-for>
     </div>
     <div class="tscroll">
      <div class="thead g-inv"><span></span><span>Producto</span><span>Stock</span><span>Mínimo</span><span>Estado</span><span>Ajuste rápido</span></div>
@@ -1246,8 +1247,8 @@ a:hover{text-decoration:underline}
  </sc-if>
 
  <sc-if value="{{sec.compras}}" hint-placeholder-val="{{ false }}">
-  <div class="seg" role="tablist" aria-label="Compras">
-   <sc-for list="{{cp.tabs}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+  <div class="seg" role="group" aria-label="Compras">
+   <sc-for list="{{cp.tabs}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
   </div>
   <sc-if value="{{cp.oc}}" hint-placeholder-val="{{ true }}">
    <sc-if value="{{cp.hasSug}}" hint-placeholder-val="{{ true }}">
@@ -1287,8 +1288,8 @@ a:hover{text-decoration:underline}
  <sc-if value="{{sec.clientes}}" hint-placeholder-val="{{ false }}">
   <div class="tools">
    <label class="srch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"></path></svg><input type="search" placeholder="Nombre, correo o ciudad…" aria-label="Buscar clientes" value="{{cl.q}}" onChange="{{cl.setQ}}"></label>
-   <div class="seg" role="tablist" aria-label="Tipo de cliente">
-    <sc-for list="{{cl.types}}" as="t" hint-placeholder-count="4"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+   <div class="seg" role="group" aria-label="Tipo de cliente">
+    <sc-for list="{{cl.types}}" as="t" hint-placeholder-count="4"><button class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
    </div>
    <span class="grow"></span>
    <span class="mute sm">{{cl.count}}</span>
@@ -1311,8 +1312,8 @@ a:hover{text-decoration:underline}
  </sc-if>
 
  <sc-if value="{{sec.mensajes}}" hint-placeholder-val="{{ false }}">
-  <div class="seg" role="tablist" aria-label="Filtrar mensajes">
-   <sc-for list="{{iq.tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}} <em>{{t.n}}</em></button></sc-for>
+  <div class="seg" role="group" aria-label="Filtrar mensajes">
+   <sc-for list="{{iq.tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}} <em>{{t.n}}</em></button></sc-for>
   </div>
   <div class="split">
    <div class="l">
@@ -1327,7 +1328,7 @@ a:hover{text-decoration:underline}
    </div>
    <div class="r">
     <sc-if value="{{iq.has}}" hint-placeholder-val="{{ true }}">
-     <div class="row sp"><div><h2 style="font-size:16px;font-weight:600">{{iq.d.subject}}</h2><p class="mute sm">{{iq.d.name}} · <a href="{{iq.d.mailto}}">{{iq.d.email}}</a> · {{iq.d.when}}</p></div><span class="chip {{iq.d.catCls}}">{{iq.d.cat}}</span></div>
+     <div class="row sp"><div><h2 style="font-size:16px;font-weight:600">{{iq.d.subject}}</h2><p class="mute sm">{{iq.d.name}} · <a href="{{iq.d.mailto}}" style="text-decoration:underline">{{iq.d.email}}</a> · {{iq.d.when}}</p></div><span class="chip {{iq.d.catCls}}">{{iq.d.cat}}</span></div>
      <p class="quote">{{iq.d.body}}</p>
      <div class="row" style="margin-top:auto">
       <a class="btn btn-p" href="{{iq.d.mailto}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3L2 11l7 3 3 7zM9 14l13-11"></path></svg>Responder por correo</a>
@@ -1381,8 +1382,8 @@ a:hover{text-decoration:underline}
  </sc-if>
 
  <sc-if value="{{sec.contenido}}" hint-placeholder-val="{{ false }}">
-  <div class="seg" role="tablist" aria-label="Contenido de la tienda">
-   <sc-for list="{{ct.tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+  <div class="seg" role="group" aria-label="Contenido de la tienda">
+   <sc-for list="{{ct.tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
   </div>
   <sc-if value="{{ct.cats}}" hint-placeholder-val="{{ true }}">
    <section class="card">
@@ -1494,8 +1495,8 @@ a:hover{text-decoration:underline}
 
  <sc-if value="{{sec.reportes}}" hint-placeholder-val="{{ false }}">
   <div class="row sp">
-   <div class="seg" role="tablist" aria-label="Rango de fechas">
-    <sc-for list="{{rp.ranges}}" as="r" hint-placeholder-count="4"><button class="{{r.cls}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for>
+   <div class="seg" role="group" aria-label="Rango de fechas">
+    <sc-for list="{{rp.ranges}}" as="r" hint-placeholder-count="4"><button class="{{r.cls}}" aria-pressed="{{r.on}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for>
    </div>
    <button class="btn btn-s" onClick="{{rp.exportCsv}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"></path></svg>Exportar CSV</button>
   </div>
@@ -2327,6 +2328,22 @@ a:hover{text-decoration:underline}
 
 </script>
 <script>
+// El panel siempre muestra «hoy»: pedidos, compras y gráficos se calculan desde el día de la visita.
+const NOW = new Date();
+const DAY = (n) => new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate() + n, 12);
+const ISO = (n) => { const d = DAY(n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const TODAY = ISO(0);
+const WEEKDAYS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+const dayMonth = (d) => String(d.getDate()).padStart(2, '0') + ' ' + MONTHS[d.getMonth()].slice(0, 3);
+// Ventas de muestra por día de la semana; el domingo la tostaduría está cerrada.
+const WEEK_SALES = [0, 28400, 36300, 32200, 47900, 40500, 20400];
+const WEEK_ORDERS = [0, 10, 13, 12, 17, 14, 7];
+const lastDays = [-6, -5, -4, -3, -2, -1].map(DAY);
+const lastWeeks = [-27, -20, -13, -6].map((n) => [DAY(n), DAY(n + 6)]);
+const lastMonths = [2, 1, 0].map((n) => new Date(NOW.getFullYear(), NOW.getMonth() - n, 1));
+// Los cuatro últimos trimestres completos.
+const lastQuarters = [4, 3, 2, 1].map((n) => { const d = new Date(NOW.getFullYear(), Math.floor(NOW.getMonth() / 3) * 3 - n * 3, 1); return { q: d.getMonth() / 3 + 1, y: d.getFullYear() }; });
 
 class Component extends DCLogic {
   constructor(props) {
@@ -2350,7 +2367,7 @@ class Component extends DCLogic {
 
   money(n) { return '$ ' + Math.round(n).toLocaleString('es-UY'); }
   dl(iso) { const p = iso.split('-').map(Number); return p[2] + ' ' + this.meta().mon[p[1] - 1] + ' ' + p[0]; }
-  daysTo(iso) { const p = iso.split('-').map(Number); return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(2026, 9, 13)) / 86400000); }
+  daysTo(iso) { const p = iso.split('-').map(Number); return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(NOW.getFullYear(), NOW.getMonth(), NOW.getDate())) / 86400000); }
   rel(iso) { const n = this.daysTo(iso); if (n === 0) return 'hoy'; if (n === 1) return 'mañana'; if (n > 1) return 'en ' + n + ' días'; if (n === -1) return 'ayer'; return 'hace ' + (-n) + ' días'; }
   initials(name) { return name.split(' ').filter((x) => x).slice(0, 2).map((x) => x[0]).join('').toUpperCase(); }
   stockSt(p) { return p.stock <= 0 ? { l: 'Agotado', c: 'bad' } : p.stock <= p.min ? { l: 'Bajo', c: 'warn' } : { l: 'OK', c: 'ok' }; }
@@ -2404,16 +2421,16 @@ class Component extends DCLogic {
       return { id, client, ch, delivery, addr, method, status, created, when, lines, note, archived: !!archived, ship, ev };
     };
     const orders = [
-      O('P-2051', 'Marta Gómez', 'Web', 'Envío', 'Av. Italia 3320, Montevideo', 'Mercado Pago', 'paid', '2026-10-13', 'Hoy 09:12', [L('OU-001', 1), L('IN-001', 1), L('ME-001', 1)], 'Molienda para filtro.'),
-      O('P-2050', 'Cafetería Lento', 'WhatsApp', 'Envío', 'Benito Blanco 1124, Pocitos', 'Transferencia', 'prep', '2026-10-12', 'Ayer 16:20', [L('KG-001', 6), L('KG-003', 2), L('IN-002', 4)], 'Factura a nombre de Lento Café S.R.L. En grano, sin moler.'),
-      O('P-2049', 'Luciano Pérez', 'Web', 'Envío', 'Bvar. Artigas 1520, Montevideo', 'Mercado Pago', 'unpaid', '2026-10-12', 'Ayer 12:05', [L('ME-002', 1), L('OU-002', 2)], ''),
-      O('P-2048', 'Hornera Cordón', 'WhatsApp', 'Envío', 'Gaboto 1402, Cordón', 'Transferencia', 'ready', '2026-10-11', 'Hace 2 días', [L('KG-001', 4), L('KG-002', 3), L('IN-003', 2)], 'Entregar antes de las 08:00; abren 08:30.'),
-      O('P-2047', 'Rosana Techera', 'Mostrador', 'Retiro', 'Mostrador', 'Efectivo', 'done', '2026-10-13', 'Hoy 08:40', [L('OU-004', 1), L('IN-001', 1)], ''),
-      O('P-2046', 'Julio Ferreira', 'Mostrador', 'Retiro', 'Mostrador', 'Tarjeta', 'done', '2026-10-13', 'Hoy 08:15', [L('BL-001', 1), L('AC-002', 1)], ''),
-      O('P-2045', 'Carolina Méndez', 'Web', 'Envío', 'Calle Rivera 845, Las Piedras', 'Tarjeta', 'done', '2026-10-10', 'Hace 3 días', [L('AC-001', 1), L('OU-002', 1)], ''),
-      O('P-2044', 'Hotel Rambla Mansa', 'WhatsApp', 'Envío', 'Rambla Mansa, Punta del Este', 'Transferencia', 'paid', '2026-10-12', 'Ayer 10:30', [L('KG-001', 10), L('KG-003', 4), L('IN-003', 3)], 'Pedido mayorista quincenal para el desayunador.'),
-      O('P-2043', 'Andrea Silva', 'Web', 'Envío', 'Camino Maldonado 2201, Montevideo', 'Mercado Pago', 'cancelled', '2026-10-09', 'Hace 4 días', [L('BL-002', 1)], 'Cancelado por solicitud del comprador.'),
-      O('P-2040', 'Daniel Rocha', 'Mostrador', 'Retiro', 'Mostrador', 'Efectivo', 'done', '2026-09-02', '2 sep', [L('OU-002', 2)], '', true)
+      O('P-2051', 'Marta Gómez', 'Web', 'Envío', 'Av. Italia 3320, Montevideo', 'Mercado Pago', 'paid', TODAY, 'Hoy 09:12', [L('OU-001', 1), L('IN-001', 1), L('ME-001', 1)], 'Molienda para filtro.'),
+      O('P-2050', 'Cafetería Lento', 'WhatsApp', 'Envío', 'Benito Blanco 1124, Pocitos', 'Transferencia', 'prep', ISO(-1), 'Ayer 16:20', [L('KG-001', 6), L('KG-003', 2), L('IN-002', 4)], 'Factura a nombre de Lento Café S.R.L. En grano, sin moler.'),
+      O('P-2049', 'Luciano Pérez', 'Web', 'Envío', 'Bvar. Artigas 1520, Montevideo', 'Mercado Pago', 'unpaid', ISO(-1), 'Ayer 12:05', [L('ME-002', 1), L('OU-002', 2)], ''),
+      O('P-2048', 'Hornera Cordón', 'WhatsApp', 'Envío', 'Gaboto 1402, Cordón', 'Transferencia', 'ready', ISO(-2), 'Hace 2 días', [L('KG-001', 4), L('KG-002', 3), L('IN-003', 2)], 'Entregar antes de las 08:00; abren 08:30.'),
+      O('P-2047', 'Rosana Techera', 'Mostrador', 'Retiro', 'Mostrador', 'Efectivo', 'done', TODAY, 'Hoy 08:40', [L('OU-004', 1), L('IN-001', 1)], ''),
+      O('P-2046', 'Julio Ferreira', 'Mostrador', 'Retiro', 'Mostrador', 'Tarjeta', 'done', TODAY, 'Hoy 08:15', [L('BL-001', 1), L('AC-002', 1)], ''),
+      O('P-2045', 'Carolina Méndez', 'Web', 'Envío', 'Calle Rivera 845, Las Piedras', 'Tarjeta', 'done', ISO(-3), 'Hace 3 días', [L('AC-001', 1), L('OU-002', 1)], ''),
+      O('P-2044', 'Hotel Rambla Mansa', 'WhatsApp', 'Envío', 'Rambla Mansa, Punta del Este', 'Transferencia', 'paid', ISO(-1), 'Ayer 10:30', [L('KG-001', 10), L('KG-003', 4), L('IN-003', 3)], 'Pedido mayorista quincenal para el desayunador.'),
+      O('P-2043', 'Andrea Silva', 'Web', 'Envío', 'Camino Maldonado 2201, Montevideo', 'Mercado Pago', 'cancelled', ISO(-4), 'Hace 4 días', [L('BL-002', 1)], 'Cancelado por solicitud del comprador.'),
+      O('P-2040', 'Daniel Rocha', 'Mostrador', 'Retiro', 'Mostrador', 'Efectivo', 'done', ISO(-41), dayMonth(DAY(-41)).toLowerCase(), [L('OU-002', 2)], '', true)
     ];
     const C = (name, email, phone, type, city, note) => ({ name, email, phone, type, city, note });
     const clients = [
@@ -2452,13 +2469,13 @@ class Component extends DCLogic {
       cTab: 'oc',
       pors: [
         { id: 'OC-113', sup: 's2', status: 'draft', lines: [{ sku: 'OU-003', qty: 18 }, { sku: 'BL-002', qty: 24 }], eta: '' },
-        { id: 'OC-112', sup: 's1', status: 'sent', lines: [{ sku: 'BL-003', qty: 12 }, { sku: 'OU-001', qty: 20 }], eta: '2026-10-17' },
-        { id: 'OC-111', sup: 's4', status: 'received', lines: [{ sku: 'IN-002', qty: 60 }, { sku: 'IN-001', qty: 40 }], eta: '2026-10-08' }
+        { id: 'OC-112', sup: 's1', status: 'sent', lines: [{ sku: 'BL-003', qty: 12 }, { sku: 'OU-001', qty: 20 }], eta: ISO(4) },
+        { id: 'OC-111', sup: 's4', status: 'received', lines: [{ sku: 'IN-002', qty: 60 }, { sku: 'IN-001', qty: 40 }], eta: ISO(-5) }
       ],
       cliQ: '', cliType: 'todos',
       mTab: 'sin', mSel: 'q1',
-      coupons: [cu('TOLVA10', 'pct', 10, 41, 200, '2026-12-31', true), cu('ENVIO150', 'fix', 150, 22, 100, '2026-11-30', true), cu('PRIMERKILO15', 'pct', 15, 6, 50, '2027-03-15', true), cu('SUSCRIPCION5', 'pct', 5, 12, 100, '2026-12-31', false)],
-      cpForm: { code: '', type: 'pct', value: 10, max: 50, until: '2026-12-31' },
+      coupons: [cu('TOLVA10', 'pct', 10, 41, 200, ISO(79), true), cu('ENVIO150', 'fix', 150, 22, 100, ISO(48), true), cu('PRIMERKILO15', 'pct', 15, 6, 50, ISO(153), true), cu('SUSCRIPCION5', 'pct', 5, 12, 100, ISO(79), false)],
+      cpForm: { code: '', type: 'pct', value: 10, max: 50, until: ISO(79) },
       rules: [mt('r1', '10% desde 5 kg en Formato 1 kg', 'Aplicación automática en carrito y mostrador.', true), mt('r2', 'Envío gratis desde $ 3.000', 'Bonificación automática en checkout.', true), mt('r3', 'Bolsa de 250 g de regalo en la suscripción trimestral', 'Promoción válida en la tienda online.', false), mt('r4', '15% a cafeterías con compras mayores a $ 10.000', 'Requiere cliente registrado tipo Cafetería.', true)],
       ctTab: 'cats',
       banners: [{ title: 'Nuevo lote: Etiopía Yirgacheffe', sub: 'Origen único · tueste claro para filtro', visible: true }, { title: 'Suscripción mensual de café', sub: 'Café recién tostado cada 30 días, con envío bonificado', visible: true }, { title: 'Café para cafeterías y oficinas', sub: 'Precio por kilo, molino en comodato y capacitación de barra', visible: false }],
@@ -2580,7 +2597,7 @@ class Component extends DCLogic {
     else if (cf.act === 'delPo') { this.setState({ pors: s.pors.filter((p) => p.id !== cf.id) }); this.toast('Orden eliminada'); }
     else if (cf.act === 'closeCash') this.toast('Caja cerrada con éxito.');
     else if (cf.act === 'purge') {
-      const keep = s.orders.filter((o) => !(o.archived && o.created < '2026-10-13'));
+      const keep = s.orders.filter((o) => !(o.archived && o.created < TODAY));
       this.setState({ orders: keep });
       this.toast((s.orders.length - keep.length) + ' registros antiguos depurados');
     }
@@ -2592,7 +2609,7 @@ class Component extends DCLogic {
     const n = Math.max.apply(null, s.orders.map((o) => Number(o.id.slice(2)))) + 1;
     const id = 'P-' + n;
     const total = lines.reduce((a, l) => a + l.qty * l.price, 0);
-    const order = { id, client: ps.client, ch: 'Mostrador', delivery: 'Retiro', addr: 'Mostrador', method: ps.method, status: 'done', created: '2026-10-13', when: 'Ahora', lines, note: '', archived: false, ship: 0, ev: [['Ahora', 'Venta en mostrador · ' + ps.method], ['Ahora', 'Entregado al cliente']] };
+    const order = { id, client: ps.client, ch: 'Mostrador', delivery: 'Retiro', addr: 'Mostrador', method: ps.method, status: 'done', created: TODAY, when: 'Ahora', lines, note: '', archived: false, ship: 0, ev: [['Ahora', 'Venta en mostrador · ' + ps.method], ['Ahora', 'Entregado al cliente']] };
     const patch = this.stockPatch(lines.map((l) => ({ sku: l.sku, delta: -l.qty })), 'Venta ' + id);
     this.setState(Object.assign({ orders: [order].concat(s.orders), pos: Object.assign({}, ps, { cart: [], cash: '' }) }, patch));
     this.toast('Venta ' + id + ' cobrada · ' + this.money(total));
@@ -2712,7 +2729,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const s = this.state, M = this.meta(), TODAY = '2026-10-13';
+    const s = this.state, M = this.meta();
     const money = (n) => this.money(n);
     const pl = (n, one, many) => n + ' ' + (n === 1 ? one : many);
     const prOf = (sku) => s.products.find((p) => p.sku === sku) || { sku: sku, name: 'Producto eliminado', cat: '', price: 0, cost: 0, stock: 0, min: 0, sup: '' };
@@ -2756,7 +2773,7 @@ class Component extends DCLogic {
       s.products.filter((p) => (p.sku + ' ' + p.name).toLowerCase().indexOf(pq) >= 0).slice(0, 3).forEach((p) => { pitems.push({ label: p.name, hint: 'Producto', go: () => this.setState({ sec: 'productos', palOpen: false, palQ: '', dr: { kind: 'product', id: p.sku }, pForm: Object.assign({}, p) }) }); });
     }
     pitems = pitems.slice(0, 8);
-    const pal = { isOpen: s.palOpen, q: s.palQ, items: pitems, empty: pitems.length === 0, open: () => this.setState({ palOpen: true, palQ: '' }), close: closePal, setQ: (e) => this.setState({ palQ: e.target.value }), key: (e) => { if (e.key === 'Escape') closePal(); else if (e.key === 'Enter' && pitems[0]) pitems[0].go(); } };
+    const pal = { keys: /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K', isOpen: s.palOpen, q: s.palQ, items: pitems, empty: pitems.length === 0, open: () => this.setState({ palOpen: true, palQ: '' }), close: closePal, setQ: (e) => this.setState({ palQ: e.target.value }), key: (e) => { if (e.key === 'Escape') closePal(); else if (e.key === 'Enter' && pitems[0]) pitems[0].go(); } };
 
     const st = (k) => M.st[k] || { l: k, c: '' };
     const closeDr = () => this.setState({ dr: noDr });
@@ -2769,28 +2786,29 @@ class Component extends DCLogic {
     const topMap = {};
     live.forEach((o) => o.lines.forEach((l) => { const t = topMap[l.sku] || { units: 0, rev: 0, margin: 0 }; t.units += l.qty; t.rev += l.qty * l.price; t.margin += l.qty * (l.price - prOf(l.sku).cost); topMap[l.sku] = t; }));
     const topArr = Object.keys(topMap).map((k) => ({ sku: k, units: topMap[k].units, rev: topMap[k].rev, margin: topMap[k].margin })).sort((a, b) => b.rev - a.rev);
-    const tp = TODAY.split('-').map(Number);
-    const wk = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'][new Date(tp[0], tp[1] - 1, tp[2]).getDay()];
+    const wk = WEEKDAYS[NOW.getDay()];
+    const weekTotal = lastDays.reduce((a, d) => a + WEEK_SALES[d.getDay()], ventasHoy);
+    const weekOrders = lastDays.reduce((a, d) => a + WEEK_ORDERS[d.getDay()], ordersHoy);
 
     // Clean Telemetry Ranges Configuration
     const chartRangesConfig = {
       '7d': {
         sub: 'Facturación diaria de los últimos 7 días',
-        values: [32200, 47900, 40500, 20400, 0, 28400, ventasHoy],
-        labels: ['Mié 07', 'Jue 08', 'Vie 09', 'Sáb 10', 'Dom 11', 'Lun 12', 'Hoy'],
-        fullLabels: ['Miércoles 07 Oct', 'Jueves 08 Oct', 'Viernes 09 Oct', 'Sábado 10 Oct', 'Domingo 11 Oct', 'Lunes 12 Oct', 'Hoy (Martes 13 Oct)'],
-        orders: [12, 17, 14, 7, 0, 10, ordersHoy],
-        total: 169400 + ventasHoy,
+        values: lastDays.map((d) => WEEK_SALES[d.getDay()]).concat(ventasHoy),
+        labels: lastDays.map((d) => WEEKDAYS[d.getDay()].slice(0, 3) + ' ' + String(d.getDate()).padStart(2, '0')).concat('Hoy'),
+        fullLabels: lastDays.map((d) => WEEKDAYS[d.getDay()] + ' ' + dayMonth(d)).concat('Hoy (' + wk + ' ' + dayMonth(NOW) + ')'),
+        orders: lastDays.map((d) => WEEK_ORDERS[d.getDay()]).concat(ordersHoy),
+        total: weekTotal,
         trend: '+14.8% vs período anterior',
         trendCls: 'ok',
-        count: (60 + ordersHoy) + ' ventas',
-        avg: money(Math.round((169400 + ventasHoy) / Math.max(1, 60 + ordersHoy)))
+        count: weekOrders + ' ventas',
+        avg: money(Math.round(weekTotal / Math.max(1, weekOrders)))
       },
       '30d': {
-        sub: 'Totales semanales acumulados del mes',
+        sub: 'Totales de las últimas cuatro semanas',
         values: [118600, 136200, 128300, 168100],
         labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
-        fullLabels: ['Semana 1 (1–7 Oct)', 'Semana 2 (8–14 Oct)', 'Semana 3 (15–21 Oct)', 'Semana 4 (22–28 Oct)'],
+        fullLabels: lastWeeks.map((w, i) => 'Semana ' + (i + 1) + ' (' + dayMonth(w[0]) + ' – ' + dayMonth(w[1]) + ')'),
         orders: [41, 49, 45, 58],
         total: 551200,
         trend: '+8.2% vs mes anterior',
@@ -2801,8 +2819,8 @@ class Component extends DCLogic {
       '90d': {
         sub: 'Facturación consolidada del trimestre',
         values: [489300, 512700, 551200],
-        labels: ['Agosto', 'Septiembre', 'Octubre'],
-        fullLabels: ['Agosto 2026', 'Septiembre 2026', 'Octubre 2026'],
+        labels: lastMonths.map((d) => MONTHS[d.getMonth()]),
+        fullLabels: lastMonths.map((d) => MONTHS[d.getMonth()] + ' ' + d.getFullYear()),
         orders: [168, 181, 193],
         total: 1553200,
         trend: '+6.5% vs anterior',
@@ -2813,8 +2831,8 @@ class Component extends DCLogic {
       '12m': {
         sub: 'Facturación trimestral del ejercicio anual',
         values: [1365000, 1544000, 1452000, 1497000],
-        labels: ['T4 25', 'T1 26', 'T2 26', 'T3 26'],
-        fullLabels: ['Trimestre 4 2025', 'Trimestre 1 2026', 'Trimestre 2 2026', 'Trimestre 3 2026'],
+        labels: lastQuarters.map((x) => 'T' + x.q + ' ' + String(x.y).slice(2)),
+        fullLabels: lastQuarters.map((x) => 'Trimestre ' + x.q + ' ' + x.y),
         orders: [490, 560, 512, 528],
         total: 5858000,
         trend: '+11.3% anualizado',
@@ -2831,7 +2849,7 @@ class Component extends DCLogic {
 
     const chartRanges = [['7d', '7D'], ['30d', '30D'], ['90d', '90D'], ['12m', '1A']].map((r) => ({
       label: r[1],
-      cls: s.homeRange === r[0] ? 'on' : '',
+      on: s.homeRange === r[0], cls: s.homeRange === r[0] ? 'on' : '',
       pick: () => this.setState({ homeRange: r[0] })
     }));
 
@@ -2842,7 +2860,7 @@ class Component extends DCLogic {
 
     const ink = {
       hello: 'Buen día, Mauro',
-      today: wk + ', ' + tp[2] + ' de ' + M.monFull[tp[1] - 1] + ' de ' + tp[0],
+      today: wk + ', ' + NOW.getDate() + ' de ' + M.monFull[NOW.getMonth()] + ' de ' + NOW.getFullYear(),
       exportAll: exportToast('resumen-del-dia.pdf'),
       allReports: goSec('reportes'),
       chartSub: currentRangeData.sub,
@@ -2890,7 +2908,7 @@ class Component extends DCLogic {
     });
     const selIds = s.sel.filter((id) => s.orders.some((o) => o.id === id));
     const od = {
-      tabs: [['curso', 'En curso', enCurso.length], ['sinpagar', 'Sin pagar', nUnpaid], ['todos', 'Todos', s.orders.filter((o) => !o.archived).length], ['archivo', 'Archivados', s.orders.filter((o) => o.archived).length]].map((t) => ({ label: t[1], n: t[2], cls: s.oTab === t[0] ? 'on' : '', pick: () => this.setState({ oTab: t[0], sel: [] }) })),
+      tabs: [['curso', 'En curso', enCurso.length], ['sinpagar', 'Sin pagar', nUnpaid], ['todos', 'Todos', s.orders.filter((o) => !o.archived).length], ['archivo', 'Archivados', s.orders.filter((o) => o.archived).length]].map((t) => ({ label: t[1], n: t[2], on: s.oTab === t[0], cls: s.oTab === t[0] ? 'on' : '', pick: () => this.setState({ oTab: t[0], sel: [] }) })),
       q: s.oQ, st: s.oSt, ch: s.oCh, setQ: (e) => this.setState({ oQ: e.target.value }), setSt: (e) => this.setState({ oSt: e.target.value }), setCh: (e) => this.setState({ oCh: e.target.value }),
       hasFilters: !!(s.oQ || s.oSt !== 'todos' || s.oCh !== 'todos'), clear: () => this.setState({ oQ: '', oSt: 'todos', oCh: 'todos' }),
       count: ofilt.length + (ofilt.length === 1 ? ' pedido' : ' pedidos'), empty: ofilt.length === 0,
@@ -2947,13 +2965,13 @@ class Component extends DCLogic {
     const cajaOrders = live.filter((o) => o.ch === 'Mostrador' && o.created === TODAY);
     const psv = {
       q: ps.q, setQ: (e) => setPos({ q: e.target.value }),
-      cats: ['todas'].concat(s.cats.map((c) => c.name)).map((c) => ({ label: c === 'todas' ? 'Todas' : c, cls: ps.cat === c ? 'on' : '', pick: () => setPos({ cat: c }) })),
+      cats: ['todas'].concat(s.cats.map((c) => c.name)).map((c) => ({ label: c === 'todas' ? 'Todas' : c, on: ps.cat === c, cls: ps.cat === c ? 'on' : '', pick: () => setPos({ cat: c }) })),
       items: pitemsAll.map((p) => { const q = inCart(p.sku); const stt = this.stockSt(p); return { name: p.name, price: money(p.price), ini: ini(p), hasCover: !!p.cover, noCover: !p.cover, cover: p.cover || '', out: p.stock <= 0 || q >= p.stock, stLabel: p.stock <= 0 ? 'Agotado' : (p.stock - q) + ' disp.', stCls: stt.c, add: () => changeQty(p.sku, 1) }; }),
       empty: pitemsAll.length === 0,
       cart: cart.map((x) => ({ name: x.p.name, unit: money(x.p.price), qty: x.c.qty, sub: money(x.c.qty * x.p.price), minus: () => changeQty(x.c.sku, -1), plus: () => changeQty(x.c.sku, 1) })),
       hasCart: cart.length > 0, noCart: cart.length === 0, empty0: () => setPos({ cart: [], cash: '' }),
       units: cartUnits + (cartUnits === 1 ? ' unidad' : ' unidades'), total: money(cartTotal),
-      methods: ['Efectivo', 'Tarjeta', 'Transferencia', 'Mercado Pago'].map((m) => ({ label: m, cls: ps.method === m ? 'on' : '', pick: () => setPos({ method: m }) })),
+      methods: ['Efectivo', 'Tarjeta', 'Transferencia', 'Mercado Pago'].map((m) => ({ label: m, on: ps.method === m, cls: ps.method === m ? 'on' : '', pick: () => setPos({ method: m }) })),
       isCash: isCash, cash: ps.cash, setCash: (e) => setPos({ cash: e.target.value }),
       hasChange: isCash && ps.cash !== '' && cart.length > 0, changeCls: cash >= cartTotal ? 'ok' : 'bad', change: cash >= cartTotal ? 'Vuelto: ' + money(cash - cartTotal) : 'Faltan ' + money(cartTotal - cash),
       client: ps.client, clientOpts: [{ v: 'Consumidor final' }].concat(s.clients.map((c) => ({ v: c.name }))), setClient: (e) => setPos({ client: e.target.value }),
@@ -3015,7 +3033,7 @@ class Component extends DCLogic {
         { label: 'Stock bajo', value: String(lowN), note: 'En o por debajo del mínimo', cls: lowN ? 'hot' : '', go: goSec('inventario', { iTab: 'bajo' }) },
         { label: 'Agotados', value: String(outN), note: 'Artículos sin existencia', cls: outN ? 'hot' : '', go: goSec('inventario', { iTab: 'agotado' }) }
       ],
-      tabs: [['todos', 'Todos', s.products.length], ['bajo', 'Stock bajo', lowN], ['agotado', 'Agotados', outN]].map((t) => ({ label: t[1], n: t[2], cls: s.iTab === t[0] ? 'on' : '', pick: () => this.setState({ iTab: t[0] }) })),
+      tabs: [['todos', 'Todos', s.products.length], ['bajo', 'Stock bajo', lowN], ['agotado', 'Agotados', outN]].map((t) => ({ label: t[1], n: t[2], on: s.iTab === t[0], cls: s.iTab === t[0] ? 'on' : '', pick: () => this.setState({ iTab: t[0] }) })),
       empty: invRows.length === 0,
       rows: invRows.map((p) => {
         const stt = this.stockSt(p);
@@ -3039,14 +3057,14 @@ class Component extends DCLogic {
     const poCost = (po) => po.lines.reduce((a, l) => a + l.qty * prOf(l.sku).cost, 0);
     const poSt = { draft: { l: 'Borrador', c: '' }, sent: { l: 'Enviada', c: 'info' }, received: { l: 'Recibida', c: 'ok' } };
     const cpv = {
-      tabs: [['oc', 'Órdenes de compra'], ['prov', 'Proveedores']].map((t) => ({ label: t[1], cls: s.cTab === t[0] ? 'on' : '', pick: () => this.setState({ cTab: t[0] }) })),
+      tabs: [['oc', 'Órdenes de compra'], ['prov', 'Proveedores']].map((t) => ({ label: t[1], on: s.cTab === t[0], cls: s.cTab === t[0] ? 'on' : '', pick: () => this.setState({ cTab: t[0] }) })),
       oc: s.cTab === 'oc', prov: s.cTab === 'prov', hasSug: sugBy.length > 0,
       sugs: sugBy.map((g) => { const lines = g.items.map((p) => ({ qty: Math.max(p.min * 2 - p.stock, 1), p: p })); return { sup: g.x.name, items: g.items.map((p) => p.name + ' (' + p.stock + '/' + p.min + ')').join(' · '), cost: money(lines.reduce((a, l) => a + l.qty * l.p.cost, 0)), create: () => this.createPo(g.x.id) }; }),
       noOrders: s.pors.length === 0,
       orders: s.pors.map((po) => ({
         code: po.id, sup: supOf(po.sup).name, lines: po.lines.length + ' artículos · ' + po.lines.reduce((a, l) => a + l.qty, 0) + ' u.', cost: money(poCost(po)), eta: po.eta ? this.dl(po.eta) : 'Borrador',
         stLabel: poSt[po.status].l, stCls: poSt[po.status].c, canSend: po.status === 'draft', canReceive: po.status === 'sent', canDelete: po.status === 'draft',
-        send: () => { this.setState({ pors: s.pors.map((p) => (p.id === po.id ? Object.assign({}, p, { status: 'sent', eta: '2026-10-20' }) : p)) }); this.toast(po.id + ' enviada a ' + supOf(po.sup).name); },
+        send: () => { this.setState({ pors: s.pors.map((p) => (p.id === po.id ? Object.assign({}, p, { status: 'sent', eta: ISO(7) }) : p)) }); this.toast(po.id + ' enviada a ' + supOf(po.sup).name); },
         receive: () => this.receivePo(po.id),
         remove: () => this.setState({ cf: { act: 'delPo', id: po.id, title: 'Eliminar ' + po.id, body: 'Se descartará este borrador.', label: 'Eliminar' } })
       })),
@@ -3059,7 +3077,7 @@ class Component extends DCLogic {
     const typeCls = (t) => (t === 'Cafetería' ? 'lag' : t === 'Empresa' ? 'acc' : '');
     const cl = {
       q: s.cliQ, setQ: (e) => this.setState({ cliQ: e.target.value }), count: crows.length + ' clientes', empty: crows.length === 0, exportCsv: exportToast('clientes.csv'),
-      types: ['todos', 'Minorista', 'Cafetería', 'Empresa'].map((t) => ({ label: t === 'todos' ? 'Todos' : t, cls: s.cliType === t ? 'on' : '', pick: () => this.setState({ cliType: t }) })),
+      types: ['todos', 'Minorista', 'Cafetería', 'Empresa'].map((t) => ({ label: t === 'todos' ? 'Todos' : t, on: s.cliType === t, cls: s.cliType === t ? 'on' : '', pick: () => this.setState({ cliType: t }) })),
       rows: crows.map((c) => { const t = cstat(c); return { name: c.name, ini: this.initials(c.name), email: c.email, type: c.type, typeCls: typeCls(c.type), city: c.city, orders: t.n, spent: t.spent ? money(t.spent) : '—', open: () => this.setState({ dr: { kind: 'client', id: c.name } }) }; })
     };
     const csel = dk === 'client' ? s.clients.find((c) => c.name === s.dr.id) : null;
@@ -3080,7 +3098,7 @@ class Component extends DCLogic {
     const mCat = (c) => (c === 'Mayorista' ? 'lag' : c === 'Reclamo' ? 'bad' : '');
     const mdet = s.msgs.find((i) => i.id === s.mSel);
     const iq = {
-      tabs: [['sin', 'Sin leer', s.msgs.filter((i) => !i.read && !i.archived).length], ['todas', 'Todos', s.msgs.filter((i) => !i.archived).length], ['arch', 'Archivados', s.msgs.filter((i) => i.archived).length]].map((t) => ({ label: t[1], n: t[2], cls: s.mTab === t[0] ? 'on' : '', pick: () => this.setState({ mTab: t[0] }) })),
+      tabs: [['sin', 'Sin leer', s.msgs.filter((i) => !i.read && !i.archived).length], ['todas', 'Todos', s.msgs.filter((i) => !i.archived).length], ['arch', 'Archivados', s.msgs.filter((i) => i.archived).length]].map((t) => ({ label: t[1], n: t[2], on: s.mTab === t[0], cls: s.mTab === t[0] ? 'on' : '', pick: () => this.setState({ mTab: t[0] }) })),
       list: mList.map((m) => ({ name: m.name, subject: m.subject, when: m.when, cat: m.cat, catCls: mCat(m.cat), cls: (m.read ? '' : 'unread ') + (m.id === s.mSel ? 'on' : ''), dot: m.read ? 'read' : '', pick: () => this.setState({ mSel: m.id, msgs: s.msgs.map((x) => (x.id === m.id ? Object.assign({}, x, { read: true }) : x)) }) })),
       empty: mList.length === 0, has: !!mdet, none: !mdet, d: {}
     };
@@ -3098,12 +3116,12 @@ class Component extends DCLogic {
       rules: s.rules.map((r, i) => ({ label: r.label, desc: r.desc, on: r.on, swCls: r.on ? 'on' : '', toggle: this.tgl('rules', i, 'on') })),
       f: cpf, set: this.mkSet('cpForm', ['code', 'type', 'value', 'max', 'until'], ['value', 'max']),
       invalid: cpf.code.trim().length < 3 || !(cpf.value > 0) || !(cpf.max > 0) || s.coupons.some((c) => c.code === cpf.code.trim().toUpperCase()),
-      create: () => { this.setState({ coupons: s.coupons.concat([{ code: cpf.code.trim().toUpperCase(), type: cpf.type, value: cpf.value, used: 0, max: cpf.max, until: cpf.until, active: true }]), cpForm: { code: '', type: 'pct', value: 10, max: 50, until: '2026-12-31' } }); this.toast('Cupón activado'); }
+      create: () => { this.setState({ coupons: s.coupons.concat([{ code: cpf.code.trim().toUpperCase(), type: cpf.type, value: cpf.value, used: 0, max: cpf.max, until: cpf.until, active: true }]), cpForm: { code: '', type: 'pct', value: 10, max: 50, until: ISO(79) } }); this.toast('Cupón activado'); }
     };
 
     const banVis = s.banners.filter((b) => b.visible).length, faqVis = s.faqs.filter((f) => f.visible).length;
     const ct = {
-      tabs: [['cats', 'Categorías'], ['banners', 'Banners'], ['faq', 'Preguntas frecuentes']].map((t) => ({ label: t[1], cls: s.ctTab === t[0] ? 'on' : '', pick: () => this.setState({ ctTab: t[0] }) })),
+      tabs: [['cats', 'Categorías'], ['banners', 'Banners'], ['faq', 'Preguntas frecuentes']].map((t) => ({ label: t[1], on: s.ctTab === t[0], cls: s.ctTab === t[0] ? 'on' : '', pick: () => this.setState({ ctTab: t[0] }) })),
       cats: s.ctTab === 'cats', banners: s.ctTab === 'banners', faq: s.ctTab === 'faq',
       catList: s.cats.map((c, i) => ({ name: c.name, ini: c.name.slice(0, 2), n: s.products.filter((p) => p.cat === c.name).length, visible: c.visible, swCls: c.visible ? 'on' : '', toggle: this.tgl('cats', i, 'visible'), up: this.mov('cats', i, -1), down: this.mov('cats', i, 1) })),
       banNote: banVis + ' banners activos en la web', banList: s.banners.map((b, i) => ({ title: b.title, sub: b.sub, visible: b.visible, swCls: b.visible ? 'on' : '', toggle: this.tgl('banners', i, 'visible'), up: this.mov('banners', i, -1), down: this.mov('banners', i, 1) })),
@@ -3117,17 +3135,17 @@ class Component extends DCLogic {
     };
 
     const RD = {
-      '7d': { rev: 190300, n: 66, bars: [['Mié', 32200], ['Jue', 47900], ['Vie', 40500], ['Sáb', 20400], ['Dom', 0], ['Lun', 28400], ['Mar', 20900]] },
+      '7d': { rev: weekTotal, n: weekOrders, bars: lastDays.map((d) => [WEEKDAYS[d.getDay()].slice(0, 3), WEEK_SALES[d.getDay()]]).concat([['Hoy', ventasHoy]]) },
       '30d': { rev: 551200, n: 193, bars: [['Sem 1', 118600], ['Sem 2', 136200], ['Sem 3', 128300], ['Sem 4', 168100]] },
-      '90d': { rev: 1553200, n: 542, bars: [['Ago', 489300], ['Sep', 512700], ['Oct*', 551200]] },
-      '12m': { rev: 5858000, n: 2090, bars: [['T4', 1365000], ['T1', 1544000], ['T2', 1452000], ['T3', 1497000]] }
+      '90d': { rev: 1553200, n: 542, bars: [489300, 512700, 551200].map((v, i) => [MONTHS[lastMonths[i].getMonth()].slice(0, 3), v]) },
+      '12m': { rev: 5858000, n: 2090, bars: [1365000, 1544000, 1452000, 1497000].map((v, i) => ['T' + lastQuarters[i].q, v]) }
     };
     const rd = RD[s.rRange];
     const barsOf = (arr, fmt) => { const mx = Math.max.apply(null, arr.map((x) => x[1])) || 1; return arr.map((x) => ({ label: x[0], val: fmt(x[1]), pct: Math.round(x[1] / mx * 100), h: Math.max(4, Math.round(x[1] / mx * 150)) })); };
     const kfmt = (n) => (n >= 1000 ? '$ ' + (n / 1000).toFixed(1) + 'k' : '$ ' + n);
     const mTot = topArr.reduce((a, t) => a + t.margin, 0), rTot = topArr.reduce((a, t) => a + t.rev, 0);
     const rp = {
-      ranges: [['7d', '7 días'], ['30d', '30 días'], ['90d', '90 días'], ['12m', '12 meses']].map((r) => ({ label: r[1], cls: s.rRange === r[0] ? 'on' : '', pick: () => this.setState({ rRange: r[0] }) })),
+      ranges: [['7d', '7 días'], ['30d', '30 días'], ['90d', '90 días'], ['12m', '12 meses']].map((r) => ({ label: r[1], on: s.rRange === r[0], cls: s.rRange === r[0] ? 'on' : '', pick: () => this.setState({ rRange: r[0] }) })),
       exportCsv: exportToast('reporte-ventas.csv'),
       kpis: [{ label: 'Ventas brutas', value: money(rd.rev), note: 'Facturación del período' }, { label: 'Órdenes', value: String(rd.n), note: 'Todos los canales' }, { label: 'Ticket promedio', value: money(rd.rev / rd.n), note: 'Por transacción' }, { label: 'Margen global', value: rTot ? Math.round(mTot / rTot * 100) + '%' : '—', note: 'Rentabilidad comercial' }],
       bars: barsOf(rd.bars, kfmt),

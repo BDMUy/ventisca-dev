@@ -4,15 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import type { Dictionary } from "@/content";
 import { homePath, htmlLang, otherLocale, type Locale } from "@/lib/i18n";
+import { menuSections, sectionNumber } from "@/lib/sections";
 import ThemeToggle from "./ThemeToggle";
-
-// Mismo orden que las secciones de la landing (components/Landing.tsx).
-const SECTIONS = ["servicios", "sobre-mi", "proceso", "proyectos", "demos", "preguntas"] as const;
 
 type Props = { locale: Locale; t: Dictionary["nav"]; theme: Dictionary["theme"]; contactCta: string };
 
 export default function Navbar({ locale, t, theme, contactCta }: Props) {
-  const NAV_LINKS = SECTIONS.map((section) => ({ section, label: t.links[section] }));
+  const NAV_LINKS = menuSections.map((section) => ({ section, label: t.links[section] }));
   const target = otherLocale(locale);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
@@ -51,7 +49,7 @@ export default function Navbar({ locale, t, theme, contactCta }: Props) {
   }, [menuOpen]);
 
   useEffect(() => {
-    const sectionIds = ["inicio", "contacto", ...SECTIONS];
+    const sectionIds = ["inicio", "contacto", ...menuSections];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -80,9 +78,9 @@ export default function Navbar({ locale, t, theme, contactCta }: Props) {
           {/* El logo va siempre como SVG con las letras a curvas. */}
           {/* En mobile el logo es el elemento LCP: prioridad alta para la versión del tema por defecto. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="h-8 w-auto light:hidden sm:h-10" src="/logo-ventisca.svg" alt="" width={463} height={100} fetchPriority="high" />
+          <img className="h-8 w-auto light:hidden max-[359px]:h-6 sm:h-10" src="/logo-ventisca.svg" alt="" width={463} height={100} fetchPriority="high" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="hidden h-8 w-auto light:block sm:h-10" src="/logo-ventisca-claro.svg" alt="" width={463} height={100} />
+          <img className="hidden h-8 w-auto light:block max-[359px]:h-6 sm:h-10" src="/logo-ventisca-claro.svg" alt="" width={463} height={100} fetchPriority="low" />
         </a>
 
         <div className="flex items-center gap-2 sm:gap-3">
@@ -113,7 +111,7 @@ export default function Navbar({ locale, t, theme, contactCta }: Props) {
             hrefLang={htmlLang[target]}
             lang={htmlLang[target]}
             className="theme-toggle font-mono text-label font-bold"
-            aria-label={t.switchAria}
+            aria-label={`${t.switchLabel} · ${t.switchAria}`}
             title={t.switchAria}
           >
             {t.switchLabel}
@@ -150,7 +148,7 @@ export default function Navbar({ locale, t, theme, contactCta }: Props) {
                   aria-current={activeSection === link.section ? "location" : undefined}
                 >
                   <span className="font-mono text-label text-accent-text" aria-hidden="true">
-                    0{index + 1}
+                    {sectionNumber(link.section)}
                   </span>
                   <span className={activeSection === link.section ? "underline decoration-accent-text decoration-3 underline-offset-8" : ""}>{link.label}</span>
                 </a>

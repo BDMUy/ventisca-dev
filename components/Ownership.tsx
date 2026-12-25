@@ -12,7 +12,7 @@ export default function Ownership({ title, items }: { title: string; items: { ti
         {items.map((item, index) => {
           const Icon = icons[index] ?? KeyRound;
           return (
-            <li key={item.title} className="border-3 border-fg bg-surface p-6" data-reveal="card">
+            <li key={item.title} className="border-3 border-fg bg-bg p-6" data-reveal="card">
               <Icon className="size-6 text-accent-text" aria-hidden="true" strokeWidth={2} absoluteStrokeWidth />
               <h4 className="mt-5 text-h6">{item.title}</h4>
               <p className="mt-2 text-fg-muted">{item.text}</p>

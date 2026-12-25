@@ -4,14 +4,16 @@ Expresión del sistema Ventisca documentado en `DESIGN.md`, siguiendo la estruct
 
 ## Recorrido de la landing
 
-1. **Hero (01)**: "Webs que se mueven.", bajada, "Contame tu idea" y "Ver proyectos". Mockup ilustrativo de navegador y teléfono con alternancia "Por fuera / Por dentro", sin datos reales. Línea de degradé de marca al pie.
-2. **Servicios (02)**: cuatro tarjetas (tiendas y reservas, webs institucionales, sistemas a medida, páginas para campañas), cada una con enlace a una prueba; franja punteada de mantenimiento opcional.
-3. **Proceso (03)**: banda de superficie con cuatro pasos numerados.
-4. **Proyectos (04)**: "Proyectos reales, por dentro y por fuera." Uno publicado (Beta Stroller), dos en construcción (Somos Mente y Alma, GR Rehab) y uno propio (Frasco). Tarjetas seleccionables con ese estado y enlaces hash; galería en marco de navegador, miniaturas y visor. Beta Stroller solo con pantallas públicas.
-5. **Demos (05)**: cuatro demos de negocios ficticios en dos columnas, con insignia DEMO y captura.
-6. **Sobre mí (06)**: "Hablás con quien la construye.", datos del estudio, entregables (accesos, mantenimiento, código) y tecnologías en un detalle.
-7. **Preguntas (07)**: cuatro dudas en acordeón.
-8. **Contacto (08)**: "Contame tu idea." Intención proyecto/colaboración, cinco tipos de proyecto, descripción opcional conservada al alternar; WhatsApp con mensaje preparado y email directo.
+1. **Hero (01)**: "Webs que se mueven.", bajada, "Contame tu idea" y "Ver proyectos". Al costado, tres pruebas cortas (años programando, trato directo, la web queda a nombre del negocio). Línea de degradé de marca al pie.
+2. **Servicios (02)**: cuatro tarjetas (tiendas y reservas, webs institucionales, sistemas a medida, páginas para campañas), cada una con plazo y enlace a una prueba; franja punteada de mantenimiento opcional.
+3. **Proyectos (03)**: banda de superficie. "Proyectos reales, en computadora y celular." Uno publicado (Beta Stroller), dos en construcción (Somos Mente y Alma, GR Rehab) y uno propio (Frasco). Tarjetas seleccionables con ese estado y enlaces hash; galería en notebook y teléfono, y visor. Beta Stroller solo con pantallas públicas.
+4. **Sobre mí (04)**: "Soy Bruno. Programo y publico tu web.", retrato, cuatro datos y tecnologías.
+5. **Proceso (05)**: banda de superficie con cuatro pasos numerados y qué recibe el negocio al terminar (accesos, mantenimiento, código).
+6. **Demos (06)**: cuatro demos de negocios ficticios en dos columnas, con insignia DEMO y captura.
+7. **Preguntas (07)**: cuatro dudas en acordeón nativo.
+8. **Contacto (08)**: "Contame tu idea." Intención proyecto/colaboración, cinco tipos de proyecto, descripción opcional conservada al alternar; WhatsApp con mensaje preparado y formulario por email.
+
+El orden y los números salen de `lib/sections.ts`.
 
 Pie siempre oscuro con logo, columnas y CTA final. CTA móvil fijo cuando el CTA del hero sale de pantalla.
 

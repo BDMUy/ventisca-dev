@@ -15,9 +15,9 @@ const subscribe = (notify: () => void) => {
 const getHash = () => window.location.hash;
 const getServerHash = () => "";
 
-type Props = { t: Dictionary["projects"]; projects: Project[]; number: string };
+type Props = { t: Dictionary["projects"]; projects: Project[] };
 
-export default function Projects({ t, projects, number }: Props) {
+export default function Projects({ t, projects }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const hash = useSyncExternalStore(subscribe, getHash, getServerHash);
   // Enlaces #proyecto-<id> (por ejemplo desde Servicios) abren ese proyecto.
@@ -38,12 +38,12 @@ export default function Projects({ t, projects, number }: Props) {
   return (
     <section ref={sectionRef} id="proyectos" className="scroll-mt-20 border-y-3 border-fg bg-surface py-section" aria-labelledby="projects-title">
       <div className="container-site">
-        <SectionHead number={number} label={t.label} title={t.title} titleId="projects-title">
+        <SectionHead section="proyectos" label={t.label} title={t.title} titleId="projects-title">
           <p>{t.intro}</p>
         </SectionHead>
 
         <div className="mt-14 grid grid-cols-2 gap-5 lg:grid-cols-4 lg:gap-6" role="group" aria-label={t.chooser}>
-          {projects.map((project, index) => {
+          {projects.map((project) => {
             const active = activeId === project.id;
             return (
               <button
@@ -52,6 +52,7 @@ export default function Projects({ t, projects, number }: Props) {
                 type="button"
                 aria-pressed={active}
                 aria-controls={`ficha-${project.id}`}
+                data-reveal="card"
                 onClick={() => {
                   setManual({ id: project.id, hash });
                   // Clear a project deep link without adding a new anchor or scrolling.
@@ -63,7 +64,7 @@ export default function Projects({ t, projects, number }: Props) {
                   active ? "translate-x-1 translate-y-1 bg-surface-2 shadow-hard-pressed" : "bg-bg shadow-hard-sm hover:-translate-y-0.5 hover:shadow-hard"
                 }`}
               >
-                <span className="relative block aspect-[16/10] overflow-hidden border-b-3 border-fg bg-bg" aria-hidden="true">
+                <span className="relative block aspect-video overflow-hidden border-b-3 border-fg bg-bg" aria-hidden="true">
                   <Image
                     src={project.screens[0].src}
                     alt=""
@@ -76,10 +77,6 @@ export default function Projects({ t, projects, number }: Props) {
                   />
                 </span>
                 <span className="flex flex-1 flex-col gap-1 p-3 sm:p-4">
-                  {/* Activo va sobre surface-2, donde el teal no llega a 4.5:1 en ningún tema. */}
-                  <span className={`font-mono text-caption font-bold ${active ? "text-fg" : "text-accent-text"}`} aria-hidden="true">
-                    0{index + 1}
-                  </span>
                   <strong className="font-display text-[1rem] leading-tight font-bold sm:text-h6">{project.title}</strong>
                   <span className="text-small text-fg-muted">{projectStage(project, t)}</span>
                   <span className="mt-2 text-small font-semibold text-fg" aria-hidden="true">
@@ -94,11 +91,13 @@ export default function Projects({ t, projects, number }: Props) {
           {fill(t.opened, { title: projects.find((project) => project.id === activeId)?.title ?? "" })}
         </p>
 
-        {projects.map((project) => (
-          <div key={project.id} hidden={activeId !== project.id} className="mt-12">
-            <ProjectCard project={project} t={t} />
-          </div>
-        ))}
+        <div className="mt-12" data-reveal>
+          {projects.map((project) => (
+            <div key={project.id} hidden={activeId !== project.id} className="motion-safe:animate-gust-in">
+              <ProjectCard project={project} t={t} />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

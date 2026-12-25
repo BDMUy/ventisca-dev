@@ -29,6 +29,8 @@ const jetbrains = JetBrains_Mono({
   weight: ["500", "700"],
   variable: "--font-jetbrains",
   display: "swap",
+  // Solo etiquetas chicas: sin precarga, no compite con el titular al abrir la página.
+  preload: false,
 });
 
 export const fontClassName = `${montserrat.variable} ${archivo.variable} ${jetbrains.variable}`;

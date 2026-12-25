@@ -1,11 +1,22 @@
+import { sectionNumber, type SectionId } from "@/lib/sections";
+
+export function Kicker({ section, label, ...props }: { section: SectionId; label: string } & React.ComponentProps<"p">) {
+  return (
+    <p className="kicker" {...props}>
+      <span aria-hidden="true">{sectionNumber(section)} · </span>
+      {label}
+    </p>
+  );
+}
+
 export default function SectionHead({
-  number,
+  section,
   label,
   title,
   titleId,
   children,
 }: {
-  number: string;
+  section: SectionId;
   label: string;
   title: React.ReactNode;
   titleId: string;
@@ -14,10 +25,7 @@ export default function SectionHead({
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
       <div className={children ? "lg:col-span-7" : "lg:col-span-12"}>
-        <p className="kicker" data-reveal>
-          <span aria-hidden="true">{number} · </span>
-          {label}
-        </p>
+        <Kicker section={section} label={label} data-reveal />
         <h2 id={titleId} className="mt-4 text-h2" data-reveal="mask">
           {title}
         </h2>

@@ -21,6 +21,8 @@ button,input,select,textarea{font:inherit}
 .an-hero{position:relative;min-height:clamp(460px,72vh,680px);display:flex;align-items:flex-end;color:#FFFFFF;background:#0B2C40 url('https://images.unsplash.com/photo-1653924689886-8ffc0863a719?auto=format&fit=crop&w=2000&q=75') 58% 42%/cover no-repeat}
 .an-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,44,64,.86) 0%,rgba(11,44,64,.55) 42%,rgba(11,44,64,0) 72%),linear-gradient(0deg,rgba(11,44,64,.7) 0%,rgba(11,44,64,0) 45%)}
 .an-hero>*{position:relative}
+@media (max-width:720px){.an-top{padding:0 16px!important;gap:0 8px!important;justify-content:space-between}.an-logo{min-height:60px!important;padding:6px 0!important;border-right:0!important}.an-logo img{height:40px!important}.an-acc{padding:8px 0!important}.an-acc a{letter-spacing:.02em!important;padding-left:12px!important;padding-right:10px!important}.an-nav{order:3;flex:1 0 100%!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;border-top:1px solid #E8DDCB}.an-nav a{white-space:nowrap;flex:0 0 auto}.an-faro{text-align:left!important}}
+@media (max-width:360px){.an-logo img{height:32px!important}.an-acc{gap:6px!important}.an-acc a{font-size:11px!important;gap:6px!important;padding-left:10px!important;padding-right:8px!important}}
 @media (max-width:720px){.an-hero{background-position:62% 50%}.an-hero>div{padding-top:48px!important}.an-hero::before{background:linear-gradient(0deg,rgba(11,44,64,.92) 0%,rgba(11,44,64,.6) 55%,rgba(11,44,64,.15) 100%)}}
 button:disabled{cursor:not-allowed}
 #app{overflow-x:auto}
@@ -91,7 +93,7 @@ button:disabled{cursor:not-allowed}
           </div>
           <span style="font-size: 13px; color: #DCE6EC">✓ Salidas grupales · ✓ Paquetes a medida · ✓ Asistencia 24/7 en viaje</span>
         </div>
-        <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #DCE6EC; text-align: right">Faro de Cabo Polonio, Rocha<br>Próxima salida grupal · <span style="font-family: 'Martian Mono', monospace; color: #FFFFFF">05 DIC</span></p>
+        <p class="an-faro" style="margin: 0; font-size: 13px; line-height: 1.5; color: #DCE6EC; text-align: right">Faro de Cabo Polonio, Rocha<br>Próxima salida grupal · <span style="font-family: 'Martian Mono', monospace; color: #FFFFFF">{{polonio}}</span></p>
       </div>
     </section>
 
@@ -713,7 +715,7 @@ button:disabled{cursor:not-allowed}
       <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-top: 16px">
         <div style="min-width: 0">
           <h1 style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(56px, 8vw, 120px); line-height: 0.9; letter-spacing: -0.015em" aria-label="Vuelos de Montevideo a Madrid"><span aria-hidden="true">MVD</span><span aria-hidden="true" style="color: #EE7A55">→</span><span aria-hidden="true">MAD</span></h1>
-          <p style="margin: 10px 0 0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 13px; color: #E8DDCB">{{dateLabel}} → DOM 3 ENE · 2 ADULTOS · ECONÓMICA</p>
+          <p style="margin: 10px 0 0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 13px; color: #E8DDCB">{{dateLabel}} → {{vueltaLabel}} · 2 ADULTOS · ECONÓMICA</p>
         </div>
         <button type="button" onClick="{{toggleEdit}}" aria-expanded="{{editing}}" style="min-height: 50px; padding: 0 20px; border: 2px solid #EE7A55; background: transparent; color: #EE7A55; font-weight: 600; font-size: 16px; cursor: pointer">Cambiar búsqueda</button>
       </div>
@@ -721,8 +723,8 @@ button:disabled{cursor:not-allowed}
         <div style="margin-top: 20px; background: #FFFFFF; color: #0B2C40; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
           <label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600">DESDE</span><input type="text" placeholder="Montevideo (MVD)" style="min-height: 48px; padding: 0 12px; border: 1px solid #D3C4AC; font-size: 16px"></label>
           <label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600">HACIA</span><input type="text" placeholder="Madrid (MAD)" style="min-height: 48px; padding: 0 12px; border: 1px solid #D3C4AC; font-size: 16px"></label>
-          <label style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600">IDA</span><input type="text" placeholder="12 dic" style="min-height: 48px; padding: 0 12px; border: 1px solid #D3C4AC; font-size: 16px"></label>
-          <label style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600">VUELTA</span><input type="text" placeholder="3 ene" style="min-height: 48px; padding: 0 12px; border: 1px solid #D3C4AC; font-size: 16px"></label>
+          <label style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600">IDA</span><input type="text" placeholder="{{idaPh}}" style="min-height: 48px; padding: 0 12px; border: 1px solid #D3C4AC; font-size: 16px"></label>
+          <label style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600">VUELTA</span><input type="text" placeholder="{{vueltaPh}}" style="min-height: 48px; padding: 0 12px; border: 1px solid #D3C4AC; font-size: 16px"></label>
           <button type="button" onClick="{{toggleEdit}}" style="min-height: 48px; padding: 0 22px; border: 0; background: #EE7A55; color: #0B2C40; font-weight: 700; cursor: pointer">Buscar</button>
         </div>
       </template>
@@ -828,7 +830,7 @@ button:disabled{cursor:not-allowed}
         <span style="width: 110px; height: 110px; background: #0B2C40; display: inline-flex; align-items: center; justify-content: center"><dc-import name="Icono" kind="cama" size="{{ 76 }}" color="#EE7A55" hint-size="76px,76px"></dc-import></span>
         <div>
           <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(48px, 6.6vw, 100px); line-height: 0.88; letter-spacing: -0.015em">Dónde dormir<br>en la costa este.</h1>
-          <p style="margin: 12px 0 0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 13px">27 DIC → 2 ENE · 6 NOCHES · 2 ADULTOS</p>
+          <p style="margin: 12px 0 0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 13px">{{estadia}} · 6 NOCHES · 2 ADULTOS</p>
         </div>
       </div>
       <div role="tablist" aria-label="Vista" style="display: flex; border: 1px solid #D3C4AC">
@@ -994,7 +996,7 @@ button:disabled{cursor:not-allowed}
 
       <aside aria-label="Reservar" style="flex: 1 1 380px; max-width: 100%; border: 1px solid #D3C4AC; display: flex; flex-direction: column">
         <div style="background: #0B2C40; color: #FFFFFF; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
-          <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 22px">Diciembre 2026</span>
+          <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 22px">{{mesLabel}}</span>
           <span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 12px; font-weight: 600; background: #EE7A55; color: #0B2C40; padding: 4px 8px">{{nightsLabel}}</span>
         </div>
         <div style="padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 16px">
@@ -1066,7 +1068,7 @@ button:disabled{cursor:not-allowed}
               <label style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600">HACIA</span><input type="text" placeholder="{{toPh}}" style="min-height: 50px; padding: 0 12px; border: 1px solid #D3C4AC; font-size: 16px"></label>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end">
-              <label style="flex: 1 1 170px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600">CUÁNDO</span><input type="text" placeholder="27 dic, 14:30" style="min-height: 50px; padding: 0 12px; border: 1px solid #D3C4AC; font-size: 16px"></label>
+              <label style="flex: 1 1 170px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600">CUÁNDO</span><input type="text" placeholder="{{cuandoPh}}" style="min-height: 50px; padding: 0 12px; border: 1px solid #D3C4AC; font-size: 16px"></label>
               <label style="flex: 1 1 130px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600">N° DE VUELO</span><input type="text" placeholder="UX 045" style="min-height: 50px; padding: 0 12px; border: 1px solid #D3C4AC; font-size: 16px"></label>
               <div style="display: flex; flex-direction: column; gap: 6px">
                 <span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600">PASAJEROS</span>
@@ -1109,7 +1111,7 @@ button:disabled{cursor:not-allowed}
 
         <div>
           <h2 style="margin: 0 0 14px; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 38px; letter-spacing: -0.015em">Recorridos frecuentes</h2>
-          <div style="overflow-x: auto; background: #0B2C40; color: #FFFFFF; border: 1px solid #D3C4AC">
+          <div tabindex="0" role="region" aria-label="Recorridos frecuentes" style="overflow-x: auto; background: #0B2C40; color: #FFFFFF; border: 1px solid #D3C4AC">
             <table style="width: 100%; min-width: 540px; border-collapse: collapse">
               <thead><tr style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; color: #EE7A55; text-align: left"><th scope="col" style="padding: 14px 18px; font-weight: 600">RECORRIDO</th><th scope="col" style="padding: 14px 18px; font-weight: 600">DURACIÓN</th><th scope="col" style="padding: 14px 18px; font-weight: 600">SEDÁN</th></tr></thead>
               <tbody>
@@ -1320,10 +1322,10 @@ button:disabled{cursor:not-allowed}
               <label style="display: flex; margin-top: 12px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Comentarios</span><textarea rows="2" placeholder="Vamos por nuestro aniversario; una de nosotras no come gluten…" style="width: 100%; padding: 10px 12px; border: 1px solid #D3C4AC; background: #FFFFFF; font-size: 16px; resize: vertical"></textarea></label>
             </div>
 
-            <button type="button" onClick="{{toggleTerms}}" aria-pressed="{{terms}}" style="display: flex; align-items: flex-start; gap: 12px; border: 0; background: transparent; padding: 4px 0; text-align: left; cursor: pointer; color: #0B2C40; font-size: 16px; font-weight: 500">
-              <span style="{{termsBox}}">{{termsMark}}</span>
-              <span>Leí y acepto los <a href="Nosotras.dc.html">términos, condiciones y políticas de cancelación</a> de cada servicio.</span>
-            </button>
+            <div style="display: flex; align-items: flex-start; gap: 12px; padding: 4px 0; color: #0B2C40; font-size: 16px; font-weight: 500">
+              <button type="button" onClick="{{toggleTerms}}" aria-pressed="{{terms}}" aria-label="Leí y acepto los términos" style="flex: 0 0 auto; border: 0; background: transparent; padding: 0; cursor: pointer; color: inherit; font: inherit"><span style="{{termsBox}}">{{termsMark}}</span></button>
+              <span><span onClick="{{toggleTerms}}" style="cursor: pointer">Leí y acepto los</span> <a href="Nosotras.dc.html">términos, condiciones y políticas de cancelación</a> de cada servicio.</span>
+            </div>
             <template data-sc-if value="{{termsWarn}}" hint-placeholder-val="{{ false }}">
               <p role="alert" style="margin: 0; display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; background: #C62828; color: #FFFFFF; padding: 8px 12px; font-weight: 600">Falta aceptar los términos para seguir.</p>
             </template>
@@ -1375,7 +1377,7 @@ button:disabled{cursor:not-allowed}
                 <dt style="padding: 8px 12px; background: #0B2C40; color: #EE7A55">BANCO</dt><dd style="margin: 0; padding: 8px 12px">Banco Itaú Uruguay</dd>
                 <dt style="padding: 8px 12px; background: #0B2C40; color: #EE7A55">CUENTA USD</dt><dd style="margin: 0; padding: 8px 12px">CA USD 4018293 · Suc. 02 Centro</dd>
                 <dt style="padding: 8px 12px; background: #0B2C40; color: #EE7A55">TITULAR</dt><dd style="margin: 0; padding: 8px 12px">Andén Viajes S.R.L. · RUT 21 849201 0019</dd>
-                <dt style="padding: 8px 12px; background: #0B2C40; color: #EE7A55">REFERENCIA</dt><dd style="margin: 0; padding: 8px 12px">RES-26-04172</dd>
+                <dt style="padding: 8px 12px; background: #0B2C40; color: #EE7A55">REFERENCIA</dt><dd style="margin: 0; padding: 8px 12px">RES-04172</dd>
               </dl>
             </template>
             <template data-sc-if value="{{pm.redes}}" hint-placeholder-val="{{ false }}">
@@ -1414,8 +1416,8 @@ button:disabled{cursor:not-allowed}
                 <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px 18px">
                   <div><dt style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 10px; color: #4E5F6B">PASAJERA/O</dt><dd style="margin: 0; font-weight: 600; font-size: 17px">Sofía Rodríguez + 1</dd></div>
                   <div><dt style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 10px; color: #4E5F6B">PUERTA</dt><dd style="margin: 0; font-weight: 600; font-size: 17px">3 · PER-07</dd></div>
-                  <div><dt style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 10px; color: #4E5F6B">SALIDA</dt><dd style="margin: 0; font-weight: 600; font-size: 17px">14 NOV 2026</dd></div>
-                  <div><dt style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 10px; color: #4E5F6B">RESERVA</dt><dd style="margin: 0; font-weight: 600; font-size: 17px">RES-26-04172</dd></div>
+                  <div><dt style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 10px; color: #4E5F6B">SALIDA</dt><dd style="margin: 0; font-weight: 600; font-size: 17px">{{salidaLarga}}</dd></div>
+                  <div><dt style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 10px; color: #4E5F6B">RESERVA</dt><dd style="margin: 0; font-weight: 600; font-size: 17px">RES-04172</dd></div>
                   <div><dt style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 10px; color: #4E5F6B">PAGADO HOY</dt><dd style="margin: 0; font-weight: 600; font-size: 17px">USD 1.253</dd></div>
                   <div><dt style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 10px; color: #4E5F6B">ESTADO</dt><dd style="margin: 0"><span style="background: #2F7A55; color: #FFFFFF; font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600; padding: 3px 6px">CONFIRMADA</span></dd></div>
                 </dl>
@@ -1425,10 +1427,10 @@ button:disabled{cursor:not-allowed}
               <div>
                 <span style="display: block; font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 10px">TALÓN</span>
                 <span style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 22px">MVD → CUZ</span>
-                <span style="display: block; font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 12px; margin-top: 4px">PUERTA 3 · 14 NOV</span>
+                <span style="display: block; font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 12px; margin-top: 4px">PUERTA 3 · {{salida}}</span>
               </div>
               <div aria-hidden="true" style="height: 70px; background: repeating-linear-gradient(90deg, #0B2C40 0 3px, transparent 3px 5px, #0B2C40 5px 6px, transparent 6px 9px, #0B2C40 9px 13px, transparent 13px 15px, #0B2C40 15px 16px, transparent 16px 19px)"></div>
-              <span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600">RES-26-04172</span>
+              <span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600">RES-04172</span>
             </div>
           </div>
           <p style="margin: 18px 0 0; font-size: 18px; line-height: 1.5; max-width: 60ch">Te mandamos el comprobante por correo. En las próximas 24 horas hábiles confirmamos cada servicio y te escribimos. — Clara</p>
@@ -1449,7 +1451,7 @@ button:disabled{cursor:not-allowed}
       <aside aria-label="Resumen" style="flex: 1 1 320px; max-width: 100%; border: 1px solid #D3C4AC; display: flex; flex-direction: column">
         <div style="background: #0B2C40; color: #EE7A55; padding: 14px 18px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 12px; font-weight: 600">TU EQUIPAJE</div>
         <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 13px">
-          <div style="display: flex; justify-content: space-between; gap: 10px"><span><span style="display: block; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 600; font-size: 17px">Valle Sagrado y Cusco</span>14 NOV · 2 VIAJEROS</span><span>3.950</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 10px"><span><span style="display: block; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 600; font-size: 17px">Valle Sagrado y Cusco</span>{{salida}} · 2 VIAJEROS</span><span>3.950</span></div>
           <div style="display: flex; justify-content: space-between; gap: 10px"><span><span style="display: block; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 600; font-size: 17px">Traslado a Garzón</span>IDA Y VUELTA</span><span>228</span></div>
           <div style="border-top: 1px solid #D3C4AC; padding-top: 8px; display: flex; justify-content: space-between"><span>TOTAL</span><span>USD 4.178</span></div>
           <div style="display: flex; justify-content: space-between; align-items: baseline; background: #EE7A55; padding: 10px 12px"><span style="font-weight: 600">HOY (SEÑA)</span><span style="font-family: 'Schibsted Grotesk', sans-serif; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 28px">USD 1.253</span></div>
@@ -1555,7 +1557,7 @@ button:disabled{cursor:not-allowed}
         <span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; color: #A9C0CE">PRÓXIMA SALIDA</span>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; overflow: hidden">
           <dc-import name="Flap" text="CUSCO" len="{{ 6 }}" size="{{ 22 }}" hint-size="210px,44px"></dc-import>
-          <dc-import name="Flap" text="34 DIAS" len="{{ 7 }}" size="{{ 22 }}" color="#FFFFFF" hint-size="245px,44px"></dc-import>
+          <dc-import name="Flap" text="{{faltan}}" len="{{ 7 }}" size="{{ 22 }}" color="#FFFFFF" hint-size="245px,44px"></dc-import>
         </div>
       </div>
     </div>
@@ -1670,7 +1672,7 @@ button:disabled{cursor:not-allowed}
           <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600">CELULAR</span><input type="tel" placeholder="099 418 290" style="min-height: 50px; padding: 0 12px; border: 1px solid #D3C4AC; font-size: 16px"></label>
         </div>
         <span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 600; margin-top: 6px">VIAJAN CONMIGO SEGUIDO</span>
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; background: #E8DDCB; padding: 10px 14px"><span style="font-weight: 700">Martín Silva <span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 400">· PASAPORTE VENCE 2029</span></span><button type="button" style="min-height: 40px; padding: 0 10px; border: 1px solid #0B2C40; background: #FFFFFF; cursor: pointer; font-weight: 700">Editar</button></div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; background: #E8DDCB; padding: 10px 14px"><span style="font-weight: 700">Martín Silva <span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 11px; font-weight: 400">· PASAPORTE VENCE {{vence}}</span></span><button type="button" style="min-height: 40px; padding: 0 10px; border: 1px solid #0B2C40; background: #FFFFFF; cursor: pointer; font-weight: 700">Editar</button></div>
         <div style="display: flex; align-items: center; gap: 12px; margin-top: 6px">
           <button type="button" onClick="{{save}}" style="min-height: 52px; padding: 0 22px; border: 0; background: #EE7A55; color: #0B2C40; font-weight: 700; cursor: pointer">Guardar</button>
           <template data-sc-if value="{{saved}}" hint-placeholder-val="{{ false }}"><span role="status" style="background: #165A7A; color: #FFFFFF; padding: 8px 12px; font-weight: 600">✓ Guardado</span></template>
@@ -1830,7 +1832,7 @@ button:disabled{cursor:not-allowed}
     </div>
     <div style="border-top: 1px solid #D3C4AC; padding-top: 16px; display: flex; flex-direction: column; gap: 10px">
       <span style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 12px; font-weight: 600">DATOS · MARTIAN MONO 400–600</span>
-      <span style="font-family: 'Martian Mono', monospace; font-size: 40px; font-weight: 500; line-height: 1.1">PUERTA 3 · 13:20<br>RES-26-04172</span>
+      <span style="font-family: 'Martian Mono', monospace; font-size: 40px; font-weight: 500; line-height: 1.1">PUERTA 3 · 13:20<br>RES-04172</span>
       <span style="font-size: 20px; line-height: 1.5; font-weight: 500">Solo horarios, fechas del tablero y códigos de reserva o de vuelo.</span>
     </div>
   </section>
@@ -1870,14 +1872,14 @@ button:disabled{cursor:not-allowed}
   </section>
 </div></template>
 <template data-dc="Header"><header style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; background: #FBF7F0; color: #0B2C40; border-bottom: 1px solid #D3C4AC">
-  <div style="max-width: 1360px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 26px">
-    <a href="Main.dc.html" aria-label="Andén Viajes — Inicio" style="display: inline-flex; align-items: center; padding: 8px 20px 8px 0; min-height: 72px; text-decoration: none; border-right: 1px solid #D3C4AC">
+  <div class="an-top" style="max-width: 1360px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 26px">
+    <a class="an-logo" href="Main.dc.html" aria-label="Andén Viajes — Inicio" style="display: inline-flex; align-items: center; padding: 8px 20px 8px 0; min-height: 72px; text-decoration: none; border-right: 1px solid #D3C4AC">
       <img src="/images/demos/logo-anden.webp" alt="Andén Viajes · Travel & Adventures" width="407" height="150" style="height: 48px; width: auto; display: block" />
     </a>
-    <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 24px; flex: 1 1 520px; font-weight: 500; font-size: 16px">
+    <nav class="an-nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 24px; flex: 1 1 520px; font-weight: 500; font-size: 16px">
       <template data-sc-for list="{{nav}}" as="n" hint-placeholder-count="6"><a href="{{n.href}}" style="{{n.style}}">{{n.label}}</a></template>
     </nav>
-    <div style="display: flex; align-items: center; gap: 8px; padding: 10px 0">
+    <div class="an-acc" style="display: flex; align-items: center; gap: 8px; padding: 10px 0">
       <a href="{{accountHref}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #0B2C40; border-radius: 999px; color: #0B2C40; text-decoration: none; font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 12px; font-weight: 600">{{accountLabel}}</a>
       <a href="Carrito.dc.html" aria-label="Equipaje, {{cart}} productos" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px 0 16px; border-radius: 999px; background: #0B2C40; color: #FFFFFF; text-decoration: none; font-family: 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 12px; font-weight: 600">EQUIPAJE <span style="background: #EE7A55; color: #0B2C40; border-radius: 999px; padding: 2px 7px">{{cart}}</span></a>
     </div>
@@ -2207,6 +2209,38 @@ button:disabled{cursor:not-allowed}
 
 </script>
 <script>
+// Fechas de la demo: se calculan desde el día de la visita, así ninguna salida queda vencida.
+const FECHAS = (() => {
+  const MES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const DIA = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
+  const hoy = new Date();
+  const dia = (a, m, d) => new Date(a, m, d, 12);
+  const mas = (f, n) => dia(f.getFullYear(), f.getMonth(), f.getDate() + n);
+  const sabado = (n) => { const f = mas(hoy, n); return mas(f, 6 - f.getDay()); };
+  // Próximo día fijo del año (salidas de temporada), con al menos `margen` días por delante.
+  const temporada = (m, d, margen) => { const f = dia(hoy.getFullYear(), m, d); return f >= mas(hoy, margen) ? f : dia(hoy.getFullYear() + 1, m, d); };
+  const dd = (f) => String(f.getDate()).padStart(2, '0');
+  const aa = (f) => String(f.getFullYear()).slice(2);
+  const corta = (f) => dd(f) + ' ' + MES[f.getMonth()];
+  const cortaAnio = (f) => corta(f) + ' ' + aa(f);
+  const conDia = (f) => DIA[f.getDay()] + ' ' + f.getDate() + ' ' + MES[f.getMonth()];
+  const conAnio = (f) => f.getDate() + ' ' + MES[f.getMonth()] + ' ' + f.getFullYear();
+  const campo = (f) => f.getDate() + ' ' + MESES[f.getMonth()].slice(0, 3);
+  const rango = (a, b) => (a.getMonth() === b.getMonth() ? a.getDate() : a.getDate() + ' ' + MES[a.getMonth()]) + '–' + b.getDate() + ' ' + MES[b.getMonth()];
+  const mes = (n) => dia(hoy.getFullYear(), hoy.getMonth() + n, 1);
+  const faltan = (f) => Math.round((f - mas(hoy, 0)) / 86400000);
+  const nombreMes = (f) => MESES[f.getMonth()];
+  const cusco = sabado(27), madrid = sabado(55), posada = mes(1), traslado = dia(posada.getFullYear(), posada.getMonth(), 27);
+  return {
+    MES, MESES, DIA, hoy, mas, dia, mes, corta, cortaAnio, conDia, conAnio, campo, rango, nombreMes, aa, faltan,
+    lima: mas(hoy, 9), miami: mas(hoy, 20), cusco, cuscoFin: mas(cusco, 7), polonio: sabado(48), madrid, madridVuelta: mas(madrid, 22),
+    chalten: sabado(90), lisboa: sabado(172), kioto: temporada(2, 20, 60), vendimia: temporada(2, 1, 45),
+    posada, traslado, trasladoVuelta: mas(traslado, 6)
+  };
+})();
+</script>
+<script>
 window.DC_SITE = 'Andén Viajes';
 window.DC_PAGES = {"Main":"Inicio","Paquetes":"Paquetes · puertas","PaqueteDetalle":"Paquete · plan de vuelo","Ofertas":"Ofertas · última llamada","Nosotras":"Nosotras + contacto","Vuelos":"Vuelos · tablero","Alojamientos":"Alojamientos","AlojamientoDetalle":"Alojamiento · detalle","Traslados":"Traslados","Carrito":"Carrito · equipaje","Checkout":"Checkout · control de embarque","Ingresar":"Ingresar / Crear cuenta","MiCuenta":"Mi cuenta · tarjetas de embarque","Backoffice":"Backoffice · torre de control","Sistema":"Sistema visual"};
 DC.def("Main", function (DCLogic) {
@@ -2219,13 +2253,13 @@ class Component extends DCLogic {
     const s = this.state;
     const statusLook = { 'EMBARCANDO': 'background: #165A7A; color: #FFFFFF', 'ÚLTIMOS LUGARES': 'background: #EE7A55; color: #0B2C40', 'EN HORARIO': 'border: 2px solid #FFFFFF; color: #FFFFFF', 'NUEVA SALIDA': 'background: #FFFFFF; color: #0B2C40' };
     const rows = [
-      ['22OCT', 'LIMA GASTRONOMICA', 'PAQUETE 4N', 'EMBARCANDO', 'ultimo', 'Ofertas.dc.html'],
-      ['14NOV', 'CUSCO', 'PAQUETE 7N', 'ÚLTIMOS LUGARES', 'grupal', 'PaqueteDetalle.dc.html'],
-      ['05DIC', 'CABO POLONIO', 'PAQUETE 4N', 'EN HORARIO', 'grupal', 'PaqueteDetalle.dc.html'],
-      ['12DIC', 'MADRID', 'VUELO MVD-MAD', 'EN HORARIO', 'vuelo', 'Vuelos.dc.html'],
-      ['16ENE', 'EL CHALTEN', 'PAQUETE 6N', 'ÚLTIMOS LUGARES', 'grupal', 'PaqueteDetalle.dc.html'],
-      ['20MAR', 'KIOTO', 'PAQUETE 14N', 'NUEVA SALIDA', 'grupal', 'PaqueteDetalle.dc.html']
-    ];
+      [FECHAS.lima, 'LIMA GASTRONOMICA', 'PAQUETE 4N', 'EMBARCANDO', 'ultimo', 'Ofertas.dc.html'],
+      [FECHAS.cusco, 'CUSCO', 'PAQUETE 7N', 'ÚLTIMOS LUGARES', 'grupal', 'PaqueteDetalle.dc.html'],
+      [FECHAS.polonio, 'CABO POLONIO', 'PAQUETE 4N', 'EN HORARIO', 'grupal', 'PaqueteDetalle.dc.html'],
+      [FECHAS.madrid, 'MADRID', 'VUELO MVD-MAD', 'EN HORARIO', 'vuelo', 'Vuelos.dc.html'],
+      [FECHAS.chalten, 'EL CHALTEN', 'PAQUETE 6N', 'ÚLTIMOS LUGARES', 'grupal', 'PaqueteDetalle.dc.html'],
+      [FECHAS.kioto, 'KIOTO', 'PAQUETE 14N', 'NUEVA SALIDA', 'grupal', 'PaqueteDetalle.dc.html']
+    ].sort((a, b) => a[0] - b[0]).map((r) => [FECHAS.corta(r[0]).replace(' ', '')].concat(r.slice(1)));
     const boardTabsRaw = [['todas', 'TODAS'], ['grupal', 'GRUPALES'], ['ultimo', 'ÚLTIMO MOMENTO'], ['vuelo', 'VUELOS']];
     const boardTabs = boardTabsRaw.map(([id, label]) => ({ id, label, on: s.board === id, pick: () => this.setState({ board: id }), style: 'min-height: 40px; padding: 0 14px; cursor: pointer; font-family: \'Schibsted Grotesk\', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 12px; font-weight: 600; ' + (s.board === id ? 'background: #EE7A55; color: #0B2C40; border: 2px solid #EE7A55' : 'background: transparent; color: #FFFFFF; border: 2px solid #4E5F6B') }));
     const board = rows.filter((r) => s.board === 'todas' || r[4] === s.board).map(([date, dest, kind, status, , href]) => ({ date, dest, kind, status, href, statusStyle: 'justify-self: start; padding: 7px 12px; font-family: \'Schibsted Grotesk\', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 12px; font-weight: 600; ' + statusLook[status] }));
@@ -2235,10 +2269,10 @@ class Component extends DCLogic {
       return { id, label, icon, on, ic: on ? '#EE7A55' : '#165A7A', pick: () => this.setState({ tab: id }), style: 'display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 84px; padding: 0 24px; border: 1px solid ' + (on ? '#0B2C40' : '#D3C4AC') + '; border-radius: 6px 6px 0 0; cursor: pointer; font-family: \'Fraunces\', Georgia, serif; font-weight: 600; font-size: 26px; text-align: left; ' + (on ? 'background: #0B2C40; color: #FFFFFF' : 'background: #FFFFFF; color: #0B2C40') };
     });
     const fieldSets = {
-      paquetes: [['DESTINO', 'Perú, Lisboa o «sorpréndanme»', 2], ['CUÁNDO', 'Diciembre', 1], ['VIAJEROS', '2 adultos', 1]],
-      vuelos: [['DESDE', 'Montevideo (MVD)', 1], ['HACIA', 'Madrid (MAD)', 1], ['IDA', '12 dic', 1], ['VUELTA', '3 ene', 1]],
-      alojamientos: [['DÓNDE', 'José Ignacio', 2], ['ENTRADA', '27 dic', 1], ['SALIDA', '2 ene', 1]],
-      traslados: [['DESDE', 'Aeropuerto de Carrasco', 2], ['HACIA', 'Hotel en Punta del Este', 2], ['CUÁNDO', '27 dic, 14:30', 1]]
+      paquetes: [['DESTINO', 'Perú, Lisboa o «sorpréndanme»', 2], ['CUÁNDO', FECHAS.nombreMes(FECHAS.polonio).replace(/^./, (l) => l.toUpperCase()), 1], ['VIAJEROS', '2 adultos', 1]],
+      vuelos: [['DESDE', 'Montevideo (MVD)', 1], ['HACIA', 'Madrid (MAD)', 1], ['IDA', FECHAS.campo(FECHAS.madrid), 1], ['VUELTA', FECHAS.campo(FECHAS.madridVuelta), 1]],
+      alojamientos: [['DÓNDE', 'José Ignacio', 2], ['ENTRADA', FECHAS.campo(FECHAS.traslado), 1], ['SALIDA', FECHAS.campo(FECHAS.trasladoVuelta), 1]],
+      traslados: [['DESDE', 'Aeropuerto de Carrasco', 2], ['HACIA', 'Hotel en Punta del Este', 2], ['CUÁNDO', FECHAS.campo(FECHAS.traslado) + ', 14:30', 1]]
     };
     const fields = fieldSets[s.tab].map(([label, ph, grow]) => ({ label, ph, wrap: 'display: flex; flex-direction: column; gap: 6px; flex: ' + grow + ' 1 ' + (grow * 160) + 'px' }));
     const terminalsRaw = [['descansar', 'A', 'Descansar', 'Playa, termas, sin agenda.'], ['reconectar', 'B', 'Reconectar', 'Naturaleza y silencio.'], ['explorar', 'C', 'Explorar', 'Caminar mucho.'], ['celebrar', 'D', 'Celebrar', 'Lunas de miel y aniversarios.'], ['aprender', 'E', 'Aprender', 'Historia, cocina, arte.'], ['familia', 'F', 'En familia', 'Con chicos y abuelos.']];
@@ -2258,13 +2292,13 @@ class Component extends DCLogic {
     ];
     const stepStyle = (i) => 'padding: 24px; min-height: 230px; display: flex; flex-direction: column; ' + (i % 2 ? 'background: #0B2C40; color: #FFFFFF' : 'background: #FFFFFF; color: #0B2C40');
     return {
-      boardTabs, board, signs, fields,
+      boardTabs, board, signs, fields, polonio: FECHAS.corta(FECHAS.polonio),
       searchHref: signsRaw.filter((x) => x[0] === s.tab)[0][3],
       terminals,
       gates: pool.filter((p) => p.t.indexOf(s.terminal) !== -1).slice(0, 3),
       offers: [
-        { off: 30, kind: 'ÚLTIMO MOMENTO · SALE 22 OCT', title: 'Lima gastronómica, 4 noches', was: '1.120', now: '784' },
-        { off: 22, kind: 'VUELO · MVD–MAD · MARZO', title: 'Madrid ida y vuelta', was: '1.390', now: '1.085' },
+        { off: 30, kind: 'ÚLTIMO MOMENTO · SALE ' + FECHAS.corta(FECHAS.lima), title: 'Lima gastronómica, 4 noches', was: '1.120', now: '784' },
+        { off: 22, kind: 'VUELO · MVD–MAD · ' + FECHAS.nombreMes(FECHAS.mes(5)).toUpperCase(), title: 'Madrid ida y vuelta', was: '1.390', now: '1.085' },
         { off: 18, kind: 'PAQUETE · 7 NOCHES', title: 'Salvador de Bahía, frente al mar', was: '1.510', now: '1.240' }
       ],
       steps: [
@@ -2328,7 +2362,7 @@ DC.def("PaqueteDetalle", function (DCLogic) {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { tab: 'itinerario', open: 1, date: 'nov', pax: 2, room: 'doble', addons: ['seguro'], added: false };
+    this.state = { tab: 'itinerario', open: 1, date: 'primera', pax: 2, room: 'doble', addons: ['seguro'], added: false };
   }
   renderVals() {
     const s = this.state;
@@ -2359,7 +2393,7 @@ class Component extends DCLogic {
         rowStyle: 'display: flex; flex-wrap: wrap; width: 100%; gap: 6px 12px; align-items: center; min-height: 62px; border: 0; cursor: pointer; text-align: left; color: #0B2C40; padding: 6px 18px; background: ' + (open ? '#FBE3D8' : '#FFFFFF'),
         codeStyle: 'display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 30px; font-weight: 700; font-size: 13px; ' + (open ? 'background: #0B2C40; color: #EE7A55' : 'background: #E8DDCB; color: #0B2C40') };
     });
-    const dates = [['nov', '14 NOV 2026', 'ÚLTIMOS 4', 'y'], ['feb', '6 FEB 2027', 'QUEDAN 9', 'g'], ['abr', '17 ABR 2027', 'QUEDAN 12', 'o']].map(([id, label, left, kind]) => {
+    const dates = [['primera', FECHAS.conAnio(FECHAS.cusco), 'ÚLTIMOS 4', 'y'], ['segunda', FECHAS.conAnio(FECHAS.mas(FECHAS.cusco, 84)), 'QUEDAN 9', 'g'], ['tercera', FECHAS.conAnio(FECHAS.mas(FECHAS.cusco, 154)), 'QUEDAN 12', 'o']].map(([id, label, left, kind]) => {
       const on = s.date === id;
       const looks = { y: 'background: #EE7A55; color: #0B2C40', g: 'background: #165A7A; color: #FFFFFF', o: 'background: #FFFFFF; color: #0B2C40; box-shadow: inset 0 0 0 1px #0B2C40' };
       return { id, label, left, on, pick: () => this.setState({ date: id }), statusStyle: mono + 'font-size: 10px; font-weight: 600; padding: 4px 6px; ' + looks[kind],
@@ -2409,12 +2443,12 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const offers = [
-      { id: 'bahia', cat: 'paquetes', code: 'BRA-07', flap: 'SALVADOR', kind: 'PAQUETE · 7 NOCHES', off: 18, title: 'Salvador de Bahía, frente al mar', detail: 'Vuelo directo, hotel chico en Rio Vermelho con desayuno y traslados.', when: 'Salidas de marzo a mayo 2027.', was: '1.510', now: '1.240', href: 'PaqueteDetalle.dc.html', st: 'o' },
-      { id: 'mad', cat: 'vuelos', code: 'MVD–MAD', flap: 'MADRID', kind: 'VUELO · IDA Y VUELTA', off: 22, title: 'Madrid ida y vuelta', detail: 'Escala corta en São Paulo, una valija de 23 kg incluida.', when: 'Viajando del 2 al 30 de marzo.', was: '1.390', now: '1.085', href: 'Vuelos.dc.html', st: 'g' },
-      { id: 'garzon', cat: 'alojamientos', code: 'ALJ-03', flap: 'GARZON', kind: 'ALOJAMIENTO · 3 NOCHES', off: 15, title: 'Posada de campo en Garzón', detail: 'Vista a los olivares, desayuno de campo y bicicletas.', when: 'De domingo a jueves, hasta diciembre.', was: '780', now: '663', href: 'AlojamientoDetalle.dc.html', st: 'o' },
-      { id: 'lima', cat: 'ultimo', code: 'PER-04', flap: 'LIMA', kind: 'ÚLTIMO MOMENTO · 4 NOCHES', off: 30, title: 'Lima gastronómica', detail: 'Sale el 22 de octubre. Dos experiencias de cocina en Barranco.', when: 'Quedan 3 lugares.', was: '1.120', now: '784', href: 'PaqueteDetalle.dc.html', st: 'y' },
-      { id: 'mendoza', cat: 'paquetes', code: 'ARG-05', flap: 'MENDOZA', kind: 'PAQUETE · 5 NOCHES', off: 12, title: 'Mendoza en vendimia', detail: 'Bodegas del Valle de Uco, almuerzo de pasos y entradas a la fiesta.', when: 'Salida 1 de marzo 2027.', was: '1.115', now: '980', href: 'PaqueteDetalle.dc.html', st: 'g' },
-      { id: 'mia', cat: 'vuelos', code: 'MVD–MIA', flap: 'MIAMI', kind: 'VUELO · IDA Y VUELTA', off: 17, title: 'Miami ida y vuelta', detail: 'Vuelo nocturno con una escala, equipaje de mano y despachado.', when: 'Viajando en mayo 2027.', was: '1.020', now: '846', href: 'Vuelos.dc.html', st: 'o' }
+      { id: 'bahia', cat: 'paquetes', code: 'BRA-07', flap: 'SALVADOR', kind: 'PAQUETE · 7 NOCHES', off: 18, title: 'Salvador de Bahía, frente al mar', detail: 'Vuelo directo, hotel chico en Rio Vermelho con desayuno y traslados.', when: 'Salidas de ' + FECHAS.nombreMes(FECHAS.mes(5)) + ' a ' + FECHAS.nombreMes(FECHAS.mes(7)) + ' ' + FECHAS.mes(7).getFullYear() + '.', was: '1.510', now: '1.240', href: 'PaqueteDetalle.dc.html', st: 'o' },
+      { id: 'mad', cat: 'vuelos', code: 'MVD–MAD', flap: 'MADRID', kind: 'VUELO · IDA Y VUELTA', off: 22, title: 'Madrid ida y vuelta', detail: 'Escala corta en São Paulo, una valija de 23 kg incluida.', when: 'Viajando del 2 al 28 de ' + FECHAS.nombreMes(FECHAS.mes(5)) + '.', was: '1.390', now: '1.085', href: 'Vuelos.dc.html', st: 'g' },
+      { id: 'garzon', cat: 'alojamientos', code: 'ALJ-03', flap: 'GARZON', kind: 'ALOJAMIENTO · 3 NOCHES', off: 15, title: 'Posada de campo en Garzón', detail: 'Vista a los olivares, desayuno de campo y bicicletas.', when: 'De domingo a jueves, hasta ' + FECHAS.nombreMes(FECHAS.mes(2)) + '.', was: '780', now: '663', href: 'AlojamientoDetalle.dc.html', st: 'o' },
+      { id: 'lima', cat: 'ultimo', code: 'PER-04', flap: 'LIMA', kind: 'ÚLTIMO MOMENTO · 4 NOCHES', off: 30, title: 'Lima gastronómica', detail: 'Sale el ' + FECHAS.lima.getDate() + ' de ' + FECHAS.nombreMes(FECHAS.lima) + '. Dos experiencias de cocina en Barranco.', when: 'Quedan 3 lugares.', was: '1.120', now: '784', href: 'PaqueteDetalle.dc.html', st: 'y' },
+      { id: 'mendoza', cat: 'paquetes', code: 'ARG-05', flap: 'MENDOZA', kind: 'PAQUETE · 5 NOCHES', off: 12, title: 'Mendoza en vendimia', detail: 'Bodegas del Valle de Uco, almuerzo de pasos y entradas a la fiesta.', when: 'Salida 1 de marzo ' + FECHAS.vendimia.getFullYear() + '.', was: '1.115', now: '980', href: 'PaqueteDetalle.dc.html', st: 'g' },
+      { id: 'mia', cat: 'vuelos', code: 'MVD–MIA', flap: 'MIAMI', kind: 'VUELO · IDA Y VUELTA', off: 17, title: 'Miami ida y vuelta', detail: 'Vuelo nocturno con una escala, equipaje de mano y despachado.', when: 'Viajando en ' + FECHAS.nombreMes(FECHAS.mes(7)) + ' ' + FECHAS.mes(7).getFullYear() + '.', was: '1.020', now: '846', href: 'Vuelos.dc.html', st: 'o' }
     ];
     const status = { y: ['ÚLTIMA LLAMADA', 'background: #EE7A55; color: #0B2C40'], g: ['EMBARCANDO', 'background: #165A7A; color: #FFFFFF'], o: ['EN HORARIO', 'background: transparent; color: #FFFFFF; box-shadow: inset 0 0 0 2px #FFFFFF'] };
     const cats = [['todas', 'Todas'], ['paquetes', 'Paquetes'], ['vuelos', 'Vuelos'], ['alojamientos', 'Alojamientos'], ['ultimo', 'Último momento']].map(([id, label]) => {
@@ -2490,7 +2524,7 @@ class Component extends DCLogic {
     const s = this.state;
     const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     const mono = 'font-family: \'Schibsted Grotesk\', system-ui, sans-serif; letter-spacing: 0.06em; ';
-    const daysRaw = [['MIÉ 09 DIC', 1180, ''], ['JUE 10 DIC', 1095, ''], ['VIE 11 DIC', 1210, ''], ['SÁB 12 DIC', 985, 'MÁS BARATA'], ['DOM 13 DIC', 1320, ''], ['LUN 14 DIC', 1150, ''], ['MAR 15 DIC', 1240, '']];
+    const daysRaw = [[1180, ''], [1095, ''], [1210, ''], [985, 'MÁS BARATA'], [1320, ''], [1150, ''], [1240, '']].map((d, i) => [FECHAS.conDia(FECHAS.mas(FECHAS.madrid, i - 3))].concat(d));
     const days = daysRaw.map(([label, price, note], i) => {
       const on = s.day === i;
       return { label, note, price: 'USD ' + fmt(price), on, pick: () => this.setState({ day: i }),
@@ -2533,12 +2567,12 @@ class Component extends DCLogic {
         style: 'display: flex; flex-direction: column; gap: 8px; text-align: left; min-height: 150px; padding: 14px 16px; cursor: pointer; color: #0B2C40; border: 1px solid #D3C4AC; ' + (on ? 'background: #EE7A55' : 'background: #FFFFFF') };
     });
     const sorts = [['rec', 'RECOMENDADOS'], ['precio', 'PRECIO'], ['duracion', 'DURACIÓN']].map(([id, label]) => ({ id, label, on: s.sort === id, pick: () => this.setState({ sort: id }), style: 'min-height: 36px; padding: 0 10px; cursor: pointer; ' + mono + 'font-size: 11px; font-weight: 600; ' + (s.sort === id ? 'background: #EE7A55; color: #0B2C40; border: 0' : 'background: transparent; color: #FFFFFF; border: 1px solid #4E5F6B') }));
-    const dateLabels = ['MIÉ 9 DIC', 'JUE 10 DIC', 'VIE 11 DIC', 'SÁB 12 DIC', 'DOM 13 DIC', 'LUN 14 DIC', 'MAR 15 DIC'];
     return {
       days, stopsF, slots, flights, fares, sorts,
       count: list.length, empty: list.length === 0,
       reset: () => this.setState({ stops: 'todas', slot: 'todos' }),
-      dateLabel: dateLabels[s.day],
+      dateLabel: daysRaw[s.day][0], vueltaLabel: FECHAS.conDia(FECHAS.madridVuelta),
+      idaPh: FECHAS.campo(FECHAS.madrid), vueltaPh: FECHAS.campo(FECHAS.madridVuelta),
       editing: s.editing, toggleEdit: () => this.setState({ editing: !s.editing }),
       added: s.added, notAdded: !s.added, add: () => this.setState({ added: true }),
       cartCount: s.added ? 3 : 2
@@ -2595,7 +2629,7 @@ class Component extends DCLogic {
       };
     });
     const sel = list.filter((h) => h.id === s.focus)[0] || list[0] || { num: '', place: '', name: 'Sin resultados', blurb: '', note: '', night: '' };
-    return { views, types, seals, list, sel, isMap: s.view === 'mapa', empty: list.length === 0, reset: () => this.setState({ type: 'todos', seals: [] }) };
+    return { estadia: FECHAS.corta(FECHAS.traslado) + ' → ' + FECHAS.corta(FECHAS.trasladoVuelta), views, types, seals, list, sel, isMap: s.view === 'mapa', empty: list.length === 0, reset: () => this.setState({ type: 'todos', seals: [] }) };
   }
 }
 return Component;
@@ -2623,8 +2657,12 @@ class Component extends DCLogic {
     const room = roomsRaw.filter((r) => r.id === s.room)[0];
     const booked = [24, 25, 31];
     const blank = { label: '', off: true, aria: 'vacío', style: 'min-height: 44px; border: 0; background: transparent', pick: () => {} };
-    const cal = [blank];
-    for (let d = 1; d <= 31; d++) {
+    // El calendario muestra el mes que viene: ningún día queda en el pasado.
+    const mes = FECHAS.posada, nombreMes = FECHAS.nombreMes(mes);
+    const fecha = (d) => FECHAS.dia(mes.getFullYear(), mes.getMonth(), d);
+    const diasDelMes = FECHAS.dia(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
+    const cal = Array.from({ length: (mes.getDay() + 6) % 7 }, () => blank);
+    for (let d = 1; d <= diasDelMes; d++) {
       const off = booked.indexOf(d) !== -1;
       const edge = d === s.start || d === s.end;
       const inRange = s.end && d > s.start && d < s.end;
@@ -2633,7 +2671,7 @@ class Component extends DCLogic {
       if (edge) look = 'background: #0B2C40; color: #EE7A55; font-weight: 600';
       if (off) look = 'background: repeating-linear-gradient(135deg, #E8DDCB 0 4px, #FFFFFF 4px 8px); color: #4E5F6B; text-decoration: line-through; cursor: not-allowed';
       cal.push({
-        label: String(d), off, aria: d + ' de diciembre' + (off ? ', sin disponibilidad' : ''),
+        label: String(d), off, aria: d + ' de ' + nombreMes + (off ? ', sin disponibilidad' : ''),
         style: 'min-height: 44px; border: 0; cursor: pointer; font-family: \'Schibsted Grotesk\', system-ui, sans-serif; letter-spacing: 0.06em; font-size: 14px; ' + look,
         pick: () => {
           if (off) return;
@@ -2645,9 +2683,9 @@ class Component extends DCLogic {
     }
     while (cal.length % 7) cal.push(blank);
     const nights = s.end ? s.end - s.start : 0;
-    const dow = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
-    const lbl = (d) => d ? dow[(d + 1) % 7] + ' ' + d + ' DIC' : '—';
+    const lbl = (d) => d ? FECHAS.conDia(fecha(d)) : '—';
     return {
+      mesLabel: nombreMes.replace(/^./, (l) => l.toUpperCase()) + ' ' + mes.getFullYear(),
       services: ['Desayuno de campo', 'Huerta orgánica', 'Masajes a pedido', 'Estacionamiento', 'Sala con chimenea', 'Piscina exterior', 'Bicicletas', 'Wifi en todo el predio'],
       signs: [
         { icon: 'der', place: 'Plaza de Garzón', dist: '400 M' },
@@ -2701,7 +2739,7 @@ class Component extends DCLogic {
     const base = v.id === 'compartido' ? v.price * s.pax : v.price;
     const back = s.round ? Math.round(base * 0.9) : 0;
     return {
-      kinds, kindLabel: kind[1], fromPh: kind[2], toPh: kind[3], vehicles, vehicleName: v.name.toUpperCase(),
+      kinds, cuandoPh: FECHAS.campo(FECHAS.traslado) + ', 14:30', kindLabel: kind[1], fromPh: kind[2], toPh: kind[3], vehicles, vehicleName: v.name.toUpperCase(),
       pax: s.pax, bags: s.bags,
       paxMinus: () => this.setState({ pax: Math.max(1, s.pax - 1) }),
       paxPlus: () => { const pax = Math.min(15, s.pax + 1); const fit = vehiclesRaw.filter((x) => x.max >= pax && x.id !== 'compartido')[0]; this.setState({ pax, vehicle: v.max >= pax ? s.vehicle : fit.id }); },
@@ -2731,9 +2769,9 @@ class Component extends DCLogic {
     const s = this.state;
     const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     const catalog = {
-      cusco: { code: 'CUZ', tagNo: 'UY 046 172', kind: 'PAQUETE · PUERTA 3 · SALE 14 NOV', title: 'Valle Sagrado y Cusco', detail: '7 noches · doble · seguro de cancelación ampliado', unitPrice: 1975, per: true },
-      traslado: { code: 'MVD', tagNo: 'UY 046 173', kind: 'TRASLADO · 27 DIC, 14:30', title: 'Carrasco → Posada Los Olivos', detail: 'Sedán privado · ida y vuelta · 2 pasajeros', unitPrice: 228, per: false },
-      olivos: { code: 'GZN', tagNo: 'UY 046 174', kind: 'ALOJAMIENTO · 18 → 23 DIC', title: 'Posada Los Olivos', detail: 'Habitación Olivar · 5 noches', unitPrice: 1300, per: false }
+      cusco: { code: 'CUZ', tagNo: 'UY 046 172', kind: 'PAQUETE · PUERTA 3 · SALE ' + FECHAS.corta(FECHAS.cusco), title: 'Valle Sagrado y Cusco', detail: '7 noches · doble · seguro de cancelación ampliado', unitPrice: 1975, per: true },
+      traslado: { code: 'MVD', tagNo: 'UY 046 173', kind: 'TRASLADO · ' + FECHAS.corta(FECHAS.traslado) + ', 14:30', title: 'Carrasco → Posada Los Olivos', detail: 'Sedán privado · ida y vuelta · 2 pasajeros', unitPrice: 228, per: false },
+      olivos: { code: 'GZN', tagNo: 'UY 046 174', kind: 'ALOJAMIENTO · 18 → 23 ' + FECHAS.MES[FECHAS.posada.getMonth()], title: 'Posada Los Olivos', detail: 'Habitación Olivar · 5 noches', unitPrice: 1300, per: false }
     };
     const priceOf = (id) => catalog[id].per ? catalog[id].unitPrice * (s.pax[id] || 1) : catalog[id].unitPrice;
     const items = s.cart.map((id) => {
@@ -2817,6 +2855,7 @@ class Component extends DCLogic {
     const payLabels = { tarjeta: 'Pagar USD 1.253', debito: 'Pagar USD 1.253', mp: 'Ir a Mercado Pago', transferencia: 'Reservar y transferir', redes: 'Reservar con código' };
     return {
       steps, is, travelers, notes, methods, pm, installments,
+      salida: FECHAS.corta(FECHAS.cusco), salidaLarga: FECHAS.conAnio(FECHAS.cusco),
       terms: s.terms, termsMark: s.terms ? '✓' : '', termsWarn: s.warn && !s.terms,
       termsBox: 'width: 26px; height: 26px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; border: 3px solid ' + (s.warn && !s.terms ? '#C62828' : '#0B2C40') + '; ' + (s.terms ? 'background: #0B2C40; color: #EE7A55' : 'background: #FFFFFF'),
       toggleTerms: () => this.setState({ terms: !s.terms }),
@@ -2863,7 +2902,7 @@ DC.def("MiCuenta", function (DCLogic) {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { sec: 'reservas', filter: 'proximas', sel: 'RES-26-04172', checks: ['doc', 'seguro'], asking: false, saved: false };
+    this.state = { sec: 'reservas', filter: 'proximas', sel: 'RES-04172', checks: ['doc', 'seguro'], asking: false, saved: false };
   }
   renderVals() {
     const s = this.state;
@@ -2878,12 +2917,13 @@ class Component extends DCLogic {
     const sec = {};
     secsRaw.forEach(([id]) => { sec[id] = s.sec === id; });
     const looks = { 'PENDIENTE DE SALDO': 'background: #EE7A55; color: #0B2C40', 'CONFIRMADA': 'background: #2F7A55; color: #FFFFFF', 'EN PROCESO': 'background: #FFFFFF; color: #0B2C40; box-shadow: inset 0 0 0 1px #0B2C40', 'FINALIZADA': 'background: #E8DDCB; color: #24394A', 'CANCELADA': 'background: #C62828; color: #FFFFFF' };
+    const F = FECHAS, pasado = String(F.hoy.getFullYear() - 1).slice(2);
     const all = [
-      { code: 'RES-26-04172', iata: 'CUZ', group: 'proximas', title: 'Valle Sagrado y Cusco', dates: '14–21 NOV 26', status: 'PENDIENTE DE SALDO', total: 4178, paid: 1253, services: [{ when: '14 NOV', name: 'Vuelo MVD → LIM → CUZ', state: 'EMITIDO' }, { when: '14 NOV', name: 'Traslado a San Blas', state: 'CONFIRMADO' }, { when: '14–17 NOV', name: 'Hotel en San Blas', state: 'CONFIRMADO' }, { when: '19 NOV', name: 'Tren y Machu Picchu', state: 'EN PROCESO' }] },
-      { code: 'RES-26-04173', iata: 'GZN', group: 'proximas', title: 'Traslado a Garzón', dates: '27 DIC 26', status: 'CONFIRMADA', total: 228, paid: 228, services: [{ when: '27 DIC', name: 'Sedán · ida', state: 'CONFIRMADO' }, { when: '02 ENE', name: 'Sedán · vuelta', state: 'CONFIRMADO' }] },
-      { code: 'RES-27-00031', iata: 'NRT', group: 'proximas', title: 'Japón en primavera', dates: 'MAR–ABR 27', status: 'EN PROCESO', total: 11200, paid: 0, services: [{ when: '—', name: 'Propuesta en revisión con tu asesora', state: 'EN PROCESO' }] },
-      { code: 'RES-25-03310', iata: 'STY', group: 'pasadas', title: 'Termas del Daymán', dates: '12–15 JUL 25', status: 'FINALIZADA', total: 840, paid: 840, services: [{ when: '12 JUL', name: 'Hotel termal · 3 noches', state: 'USADO' }] },
-      { code: 'RES-25-02980', iata: 'BRC', group: 'canceladas', title: 'Bariloche en invierno', dates: '5–10 AGO 25', status: 'CANCELADA', total: 0, paid: 0, services: [{ when: '—', name: 'Cancelada con reembolso total', state: 'CERRADA' }] }
+      { code: 'RES-04172', iata: 'CUZ', group: 'proximas', title: 'Valle Sagrado y Cusco', dates: F.rango(F.cusco, F.cuscoFin) + ' ' + F.aa(F.cuscoFin), status: 'PENDIENTE DE SALDO', total: 4178, paid: 1253, services: [{ when: F.corta(F.cusco), name: 'Vuelo MVD → LIM → CUZ', state: 'EMITIDO' }, { when: F.corta(F.cusco), name: 'Traslado a San Blas', state: 'CONFIRMADO' }, { when: F.rango(F.cusco, F.mas(F.cusco, 3)), name: 'Hotel en San Blas', state: 'CONFIRMADO' }, { when: F.corta(F.mas(F.cusco, 5)), name: 'Tren y Machu Picchu', state: 'EN PROCESO' }] },
+      { code: 'RES-04173', iata: 'GZN', group: 'proximas', title: 'Traslado a Garzón', dates: F.cortaAnio(F.traslado), status: 'CONFIRMADA', total: 228, paid: 228, services: [{ when: F.corta(F.traslado), name: 'Sedán · ida', state: 'CONFIRMADO' }, { when: F.corta(F.trasladoVuelta), name: 'Sedán · vuelta', state: 'CONFIRMADO' }] },
+      { code: 'RES-00031', iata: 'NRT', group: 'proximas', title: 'Japón en primavera', dates: 'MAR–ABR ' + F.aa(F.kioto), status: 'EN PROCESO', total: 11200, paid: 0, services: [{ when: '—', name: 'Propuesta en revisión con tu asesora', state: 'EN PROCESO' }] },
+      { code: 'RES-03310', iata: 'STY', group: 'pasadas', title: 'Termas del Daymán', dates: '12–15 JUL ' + pasado, status: 'FINALIZADA', total: 840, paid: 840, services: [{ when: '12 JUL', name: 'Hotel termal · 3 noches', state: 'USADO' }] },
+      { code: 'RES-02980', iata: 'BRC', group: 'canceladas', title: 'Bariloche en invierno', dates: '5–10 AGO ' + pasado, status: 'CANCELADA', total: 0, paid: 0, services: [{ when: '—', name: 'Cancelada con reembolso total', state: 'CERRADA' }] }
     ];
     const svcLooks = { EMITIDO: 'background: #2F7A55; color: #FFFFFF', CONFIRMADO: 'background: #2F7A55; color: #FFFFFF', 'EN PROCESO': 'background: #EE7A55; color: #0B2C40', USADO: 'background: #E8DDCB; color: #24394A', CERRADA: 'background: #E8DDCB; color: #24394A' };
     const filters = [['proximas', 'Próximos'], ['pasadas', 'Pasados'], ['canceladas', 'Cancelados']].map(([id, label]) => {
@@ -2911,16 +2951,16 @@ class Component extends DCLogic {
       doneCount: s.checks.length, checkTotal: checks.length,
       asking: s.asking, notAsking: !s.asking, ask: () => this.setState({ asking: true }), unask: () => this.setState({ asking: false }),
       payments: [
-        { date: '10 OCT 26', what: 'Seña Valle Sagrado', how: 'Visa en 6 cuotas', amount: '1.253' },
-        { date: '02 OCT 26', what: 'Traslado a Garzón', how: 'Mercado Pago', amount: '228' },
-        { date: '18 JUL 25', what: 'Reembolso Bariloche', how: 'Mastercard', amount: '−1.360' },
-        { date: '30 JUN 25', what: 'Termas del Daymán', how: 'Transferencia', amount: '840' }
+        { date: F.cortaAnio(F.mas(F.hoy, -3)), what: 'Seña Valle Sagrado', how: 'Visa en 6 cuotas', amount: '1.253' },
+        { date: F.cortaAnio(F.mas(F.hoy, -11)), what: 'Traslado a Garzón', how: 'Mercado Pago', amount: '228' },
+        { date: '18 JUL ' + pasado, what: 'Reembolso Bariloche', how: 'Mastercard', amount: '−1.360' },
+        { date: '30 JUN ' + pasado, what: 'Termas del Daymán', how: 'Transferencia', amount: '840' }
       ],
       favs: [
         { gate: '7', code: 'POR-10', title: 'Lisboa y Alentejo', region: 'PORTUGAL', nights: 10, price: '2.950', blurb: 'Fado, azulejos y tres días de campo entre viñedos.', photo: 'ALFAMA', tag: '' },
         { gate: '1', code: 'URU-03S', title: 'Retiro de silencio en la sierra', region: 'LAVALLEJA', nights: 3, price: '520', blurb: 'Tres días sin pantallas, caminatas y prácticas al amanecer.', photo: 'SIERRA DE MINAS', tag: 'SALIDA GRUPAL' }
       ],
-      saved: s.saved, save: () => this.setState({ saved: true })
+      faltan: F.faltan(F.cusco) + ' DIAS', vence: F.hoy.getFullYear() + 3, saved: s.saved, save: () => this.setState({ saved: true })
     };
   }
 }
@@ -2931,8 +2971,8 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      view: 'reservas', status: 'todas', sel: 'RES-26-04172', inviting: false, role: 'todos',
-      st: { 'RES-26-04172': 'saldo', 'RES-26-04173': 'confirmada', 'RES-27-00031': 'proceso', 'RES-26-04168': 'proceso', 'RES-26-04160': 'confirmada', 'RES-26-04155': 'saldo', 'RES-26-04149': 'cancelada' },
+      view: 'reservas', status: 'todas', sel: 'RES-04172', inviting: false, role: 'todos',
+      st: { 'RES-04172': 'saldo', 'RES-04173': 'confirmada', 'RES-00031': 'proceso', 'RES-04168': 'proceso', 'RES-04160': 'confirmada', 'RES-04155': 'saldo', 'RES-04149': 'cancelada' },
       inactive: ['u6'], hidden: ['amalfi']
     };
   }
@@ -2951,13 +2991,13 @@ class Component extends DCLogic {
     const stLabel = { proceso: 'EN PROCESO', saldo: 'FALTA SALDO', confirmada: 'CONFIRMADA', cancelada: 'CANCELADA' };
     const stLook = { proceso: 'background: transparent; color: #FFFFFF; box-shadow: inset 0 0 0 2px #FFFFFF', saldo: 'background: #EE7A55; color: #0B2C40', confirmada: 'background: #2F7A55; color: #FFFFFF', cancelada: 'background: #C62828; color: #FFFFFF; text-decoration: line-through' };
     const all = [
-      { code: 'RES-26-04172', client: 'Sofía Rodríguez', product: 'Valle Sagrado y Cusco', date: '14 NOV', amount: '4.178', agent: 'Clara Méndez' },
-      { code: 'RES-26-04173', client: 'Sofía Rodríguez', product: 'Traslado a Garzón', date: '27 DIC', amount: '228', agent: 'Clara Méndez' },
-      { code: 'RES-27-00031', client: 'Sofía Rodríguez', product: 'Japón en primavera', date: '20 MAR', amount: '11.200', agent: 'Inés Ferreira' },
-      { code: 'RES-26-04168', client: 'Martín Silva', product: 'Lisboa y Alentejo', date: '10 ABR', amount: '5.900', agent: 'Inés Ferreira' },
-      { code: 'RES-26-04160', client: 'Lucía Pereira', product: 'Cabo Polonio', date: '05 DIC', amount: '1.380', agent: 'Clara Méndez' },
-      { code: 'RES-26-04155', client: 'Diego Castro', product: 'El Calafate y El Chaltén', date: '16 ENE', amount: '2.960', agent: 'Inés Ferreira' },
-      { code: 'RES-26-04149', client: 'Ana Núñez', product: 'Vuelo MVD–MIA', date: '02 NOV', amount: '1.692', agent: 'Clara Méndez' }
+      { code: 'RES-04172', client: 'Sofía Rodríguez', product: 'Valle Sagrado y Cusco', sale: FECHAS.cusco, date: FECHAS.corta(FECHAS.cusco), amount: '4.178', agent: 'Clara Méndez' },
+      { code: 'RES-04173', client: 'Sofía Rodríguez', product: 'Traslado a Garzón', sale: FECHAS.traslado, date: FECHAS.corta(FECHAS.traslado), amount: '228', agent: 'Clara Méndez' },
+      { code: 'RES-00031', client: 'Sofía Rodríguez', product: 'Japón en primavera', sale: FECHAS.kioto, date: FECHAS.corta(FECHAS.kioto), amount: '11.200', agent: 'Inés Ferreira' },
+      { code: 'RES-04168', client: 'Martín Silva', product: 'Lisboa y Alentejo', sale: FECHAS.lisboa, date: FECHAS.corta(FECHAS.lisboa), amount: '5.900', agent: 'Inés Ferreira' },
+      { code: 'RES-04160', client: 'Lucía Pereira', product: 'Cabo Polonio', sale: FECHAS.polonio, date: FECHAS.corta(FECHAS.polonio), amount: '1.380', agent: 'Clara Méndez' },
+      { code: 'RES-04155', client: 'Diego Castro', product: 'El Calafate y El Chaltén', sale: FECHAS.chalten, date: FECHAS.corta(FECHAS.chalten), amount: '2.960', agent: 'Inés Ferreira' },
+      { code: 'RES-04149', client: 'Ana Núñez', product: 'Vuelo MVD–MIA', sale: FECHAS.miami, date: FECHAS.corta(FECHAS.miami), amount: '1.692', agent: 'Clara Méndez' }
     ];
     const rowsAll = all.map((r) => ({ ...r, status: s.st[r.code] }));
     const rows = rowsAll.filter((r) => s.status === 'todas' || r.status === s.status).map((r) => {
@@ -2979,15 +3019,15 @@ class Component extends DCLogic {
       { label: 'ACTIVAS', value: String(rowsAll.length - count('cancelada')), note: 'En curso o por salir.', color: '#FFFFFF' },
       { label: 'FALTA SALDO', value: String(count('saldo')), note: 'Escribirles esta semana.', color: '#EE7A55' },
       { label: 'EN PROCESO', value: String(count('proceso')), note: 'Esperan respuesta del proveedor.', color: '#FFFFFF' },
-      { label: 'SALEN EN 45 DÍAS', value: '1', note: 'Agendar charla de preparación.', color: '#EE7A55' }
+      { label: 'SALEN EN 45 DÍAS', value: String(rowsAll.filter((r) => r.status !== 'cancelada' && FECHAS.faltan(r.sale) <= 45).length), note: 'Agendar charla de preparación.', color: '#EE7A55' }
     ];
     const usersAll = [
       { id: 'u1', name: 'Clara Méndez', mail: 'clara@andenviajes.ejemplo', role: 'administración', count: '—', last: 'HOY 09:12' },
       { id: 'u2', name: 'Inés Ferreira', mail: 'ines@andenviajes.ejemplo', role: 'administración', count: '—', last: 'HOY 08:47' },
       { id: 'u3', name: 'Julia Pérez', mail: 'julia@andenviajes.ejemplo', role: 'asesora', count: '—', last: 'AYER 18:30' },
       { id: 'u4', name: 'Sofía Rodríguez', mail: 'sofia.rodriguez@correo.ejemplo', role: 'cliente', count: '5', last: 'HOY 10:02' },
-      { id: 'u5', name: 'Martín Silva', mail: 'martin.silva@correo.ejemplo', role: 'cliente', count: '1', last: '06 OCT' },
-      { id: 'u6', name: 'Ana Núñez', mail: 'ana.nunez@correo.ejemplo', role: 'cliente', count: '1', last: '12 AGO' }
+      { id: 'u5', name: 'Martín Silva', mail: 'martin.silva@correo.ejemplo', role: 'cliente', count: '1', last: FECHAS.corta(FECHAS.mas(FECHAS.hoy, -7)) },
+      { id: 'u6', name: 'Ana Núñez', mail: 'ana.nunez@correo.ejemplo', role: 'cliente', count: '1', last: FECHAS.corta(FECHAS.mas(FECHAS.hoy, -62)) }
     ];
     const roleF = [['todos', 'Todas'], ['cliente', 'Clientes'], ['asesora', 'Asesoras'], ['administración', 'Administración']].map(([id, label]) => ({ id, label, on: s.role === id, style: chipDark(s.role === id), pick: () => this.setState({ role: id }) }));
     const roleLook = { 'administración': 'background: #EE7A55; color: #0B2C40', asesora: 'background: #165A7A; color: #FFFFFF', cliente: 'background: #24394A; color: #FFFFFF' };

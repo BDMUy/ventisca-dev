@@ -1,23 +1,24 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 import { AlertCircle, ArrowUpRight, Check, Mail, MessageCircle, Send } from "lucide-react";
 import { sendContactEmail } from "@/app/(site)/actions";
 import { getWhatsAppLink, siteConfig } from "@/data/config";
 import { createContactMessage, type ContactIntent } from "@/lib/contact-message";
-import type { ContactFormState } from "@/lib/contact-form";
+import { HONEYPOT_FIELD, type ContactFormState } from "@/lib/contact-form";
 import type { Project } from "@/data/projects";
 import type { Dictionary } from "@/content";
 import { privacyPath, type Locale } from "@/lib/i18n";
+import { Kicker } from "./SectionHead";
 import Testimonial from "./Testimonial";
 
 const intentKeys: ContactIntent[] = ["project", "collaboration"];
 const iconProps = { "aria-hidden": true, strokeWidth: 2, absoluteStrokeWidth: true } as const;
 
-type Props = { t: Dictionary["contact"]; locale: Locale; projects: Project[]; number: string };
+type Props = { t: Dictionary["contact"]; locale: Locale; projects: Project[] };
 
-export default function Contact({ t, locale, projects, number }: Props) {
+export default function Contact({ t, locale, projects }: Props) {
   const featuredTestimonial = projects.find((project) => project.testimonial);
   const [projectType, setProjectType] = useState(t.types[0]);
   const [intent, setIntent] = useState<ContactIntent>("project");
@@ -29,10 +30,7 @@ export default function Contact({ t, locale, projects, number }: Props) {
     <section id="contacto" className="py-section" aria-labelledby="contact-title">
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal>
-          <p className="kicker">
-            <span aria-hidden="true">{number} · </span>
-            {t.label}
-          </p>
+          <Kicker section="contacto" label={t.label} />
           <h2 id="contact-title" className="mt-4 text-h1">
             {t.title}
           </h2>
@@ -135,20 +133,31 @@ const initialFormState: ContactFormState = { status: "idle" };
 // Alternativa a WhatsApp: el mismo mensaje armado arriba, con nombre y email, llega por correo.
 function EmailContactForm({ message, t, locale }: { message: string; t: Dictionary["contact"]; locale: Locale }) {
   const [open, setOpen] = useState(false);
-  const [startedAt, setStartedAt] = useState("");
   // Controlados: React resetea los campos no controlados después de cada envío, y un error no debe borrar lo escrito.
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [state, formAction, pending] = useActionState(sendContactEmail, initialFormState);
   const fieldErrors = state.status === "error" ? state.fields : undefined;
 
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // El foco va a lo que hay que mirar: el primer campo con error o, si el
+  // formulario ya no está, el mensaje de confirmación.
   useEffect(() => {
-    if (state.status === "success") track("form_submit", { channel: "email" });
+    if (state.status === "success") {
+      track("form_submit", { channel: "email" });
+      successRef.current?.focus();
+    } else if (state.status === "error") {
+      if (state.fields?.name) nameRef.current?.focus();
+      else if (state.fields?.email) emailRef.current?.focus();
+    }
   }, [state]);
 
   if (state.status === "success") {
     return (
-      <div className="mt-8 flex gap-3 border-t-2 border-border-subtle pt-8" role="status">
+      <div ref={successRef} tabIndex={-1} className="mt-8 flex gap-3 border-t-2 border-border-subtle pt-8 outline-none">
         <Check className="mt-1 size-5 flex-none text-accent-text" {...iconProps} />
         <p>
           <strong className="font-display">{t.successTitle}</strong> <span className="text-fg-muted">{t.successText}</span>
@@ -164,25 +173,29 @@ function EmailContactForm({ message, t, locale }: { message: string; t: Dictiona
         className="btn-ghost"
         aria-expanded={open}
         aria-controls="email-contact-form"
-        onClick={() => {
-          setOpen((value) => !value);
-          setStartedAt((value) => value || String(Date.now()));
-        }}
+        onClick={() => setOpen((value) => !value)}
       >
         <Mail {...iconProps} />
         {open ? t.emailClose : t.emailToggle}
       </button>
 
       {open && (
-        <form id="email-contact-form" action={formAction} className="mt-6 grid gap-5 sm:grid-cols-2" noValidate>
+        <form
+          id="email-contact-form"
+          action={formAction}
+          onSubmit={(event) => {
+            if (pending) event.preventDefault();
+          }}
+          className="mt-6 grid gap-5 sm:grid-cols-2"
+          noValidate
+        >
           <input type="hidden" name="message" value={message} />
-          <input type="hidden" name="startedAt" value={startedAt} />
           <input type="hidden" name="locale" value={locale} />
           {/* Honeypot: invisible para personas y lectores de pantalla. */}
           <div className="absolute -left-[9999px]" aria-hidden="true">
             <label>
               {t.honeypot}
-              <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+              <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" />
             </label>
           </div>
 
@@ -191,6 +204,7 @@ function EmailContactForm({ message, t, locale }: { message: string; t: Dictiona
               {t.name}
             </label>
             <input
+              ref={nameRef}
               id="contact-name"
               name="name"
               type="text"
@@ -204,7 +218,8 @@ function EmailContactForm({ message, t, locale }: { message: string; t: Dictiona
               aria-describedby={fieldErrors?.name ? "contact-name-error" : undefined}
             />
             {fieldErrors?.name && (
-              <p id="contact-name-error" className="mt-2 text-small">
+              <p id="contact-name-error" className="field-error">
+                <AlertCircle {...iconProps} />
                 {fieldErrors.name}
               </p>
             )}
@@ -214,6 +229,7 @@ function EmailContactForm({ message, t, locale }: { message: string; t: Dictiona
               {t.email}
             </label>
             <input
+              ref={emailRef}
               id="contact-email"
               name="email"
               type="email"
@@ -228,7 +244,8 @@ function EmailContactForm({ message, t, locale }: { message: string; t: Dictiona
               aria-describedby={fieldErrors?.email ? "contact-email-error" : undefined}
             />
             {fieldErrors?.email && (
-              <p id="contact-email-error" className="mt-2 text-small">
+              <p id="contact-email-error" className="field-error">
+                <AlertCircle {...iconProps} />
                 {fieldErrors.email}
               </p>
             )}
@@ -236,14 +253,15 @@ function EmailContactForm({ message, t, locale }: { message: string; t: Dictiona
 
           <div className="sm:col-span-2">
             <p aria-live="polite" className="text-small">
-              {state.status === "error" && (
-                <span className="inline-flex gap-2">
-                  <AlertCircle className="size-5 flex-none text-error" {...iconProps} />
+              {state.status === "error" && !pending && (
+                <span className="field-error">
+                  <AlertCircle {...iconProps} />
                   {state.message}
                 </span>
               )}
             </p>
-            <button type="submit" className="btn btn-secondary mt-3 w-full sm:w-auto" disabled={pending}>
+            {/* aria-disabled y no disabled: un botón deshabilitado pierde el foco del teclado. */}
+            <button type="submit" className="btn btn-secondary mt-3 w-full sm:w-auto" aria-disabled={pending}>
               {pending ? t.sending : t.submit}
               <Send {...iconProps} />
             </button>

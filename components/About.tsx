@@ -2,6 +2,7 @@ import Image from "next/image";
 import { profileLinks, siteConfig } from "@/data/config";
 import { fill } from "@/lib/i18n";
 import type { Dictionary } from "@/content";
+import { Kicker } from "./SectionHead";
 
 function TagList({ label, items, more }: { label: string; items: readonly string[]; more: string }) {
   return (
@@ -19,10 +20,10 @@ function TagList({ label, items, more }: { label: string; items: readonly string
   );
 }
 
-export default function About({ t, number }: { t: Dictionary["about"]; number: string }) {
+export default function About({ t }: { t: Dictionary["about"] }) {
   const { portrait } = siteConfig.about;
   return (
-    <section id="sobre-mi" className="border-y-3 border-fg bg-surface py-section" aria-labelledby="about-title">
+    <section id="sobre-mi" className="py-section" aria-labelledby="about-title">
       <div className="container-site">
         <div className="grid items-center gap-10 md:grid-cols-12 lg:gap-12">
           {portrait && (
@@ -45,10 +46,7 @@ export default function About({ t, number }: { t: Dictionary["about"]; number: s
             </div>
           )}
           <div className={portrait ? "md:col-span-7 lg:col-span-8" : "lg:col-span-9"} data-reveal>
-            <p className="kicker">
-              <span aria-hidden="true">{number} · </span>
-              {t.label}
-            </p>
+            <Kicker section="sobre-mi" label={t.label} />
             <h2 id="about-title" className="mt-4 text-h2">
               {t.titleStart} <span className="text-accent-text">{t.titleAccent}</span> {t.titleEnd}
             </h2>
@@ -66,17 +64,14 @@ export default function About({ t, number }: { t: Dictionary["about"]; number: s
         </div>
 
         {/* Datos sueltos, sin caja ni sombra: la sombra dura queda para lo que se puede tocar. */}
-        <ol className="mt-14 grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-8 lg:mt-16 lg:grid-cols-4">
-          {t.facts.map((fact, index) => (
+        <ul className="mt-14 grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-8 lg:mt-16 lg:grid-cols-4">
+          {t.facts.map((fact) => (
             <li key={fact.title} className="border-t-3 border-fg pt-4" data-reveal>
-              <span className="kicker" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-2 text-h5">{fact.title}</h3>
+              <h3 className="text-h5">{fact.title}</h3>
               <p className="mt-1.5 text-small text-fg-muted sm:text-body">{fact.text}</p>
             </li>
           ))}
-        </ol>
+        </ul>
 
         <div className="mt-16 grid gap-10 lg:grid-cols-12" data-reveal>
           <div className="lg:col-span-8">
