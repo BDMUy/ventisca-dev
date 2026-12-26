@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { HONEYPOT_FIELD } from "../lib/contact-form";
+import { pagePaths } from "../lib/pages";
 
 const SUCCESS = "Listo, me llegó tu mensaje.";
 const FAILED = "No se pudo enviar el mensaje. Por WhatsApp respondo igual.";
@@ -65,4 +66,30 @@ test("el sexto envío seguido de la misma IP se frena con un aviso", async ({ pa
   }
   await submit(page);
   await expect(page.getByText("Son muchos envíos seguidos.")).toBeVisible();
+});
+
+test("la consulta lleva el tipo de proyecto y la campaña desde la que se llegó", async ({ page, context }) => {
+  await context.route("https://wa.me/**", (route) => route.fulfill({ body: "" }));
+  await page.setExtraHTTPHeaders({ "x-forwarded-for": `10.1.${test.info().workerIndex}.1` });
+  await page.goto("/?utm_source=instagram&utm_medium=bio");
+  await page.goto(pagePaths.sistema.es);
+
+  const popup = page.waitForEvent("popup");
+  await page.locator("#contacto").getByRole("link", { name: "Escribir por WhatsApp" }).click();
+  await (await popup).close();
+
+  await page.getByRole("button", { name: "Prefiero que me respondan por email" }).click();
+  await fillForm(page);
+  const request = page.waitForRequest((sent) => sent.method() === "POST" && sent.url().includes(pagePaths.sistema.es));
+  await submit(page);
+  expect((await request).postData()).toContain("instagram / bio");
+  await expect(page.getByText(SUCCESS)).toBeVisible();
+
+  // Vercel Analytics deja los eventos en esta cola hasta que carga su script.
+  const events = await page.evaluate(() => (window as unknown as { vaq: [string, { name: string; data: object }][] }).vaq.filter(([kind]) => kind === "event").map(([, event]) => event));
+  const origin = { type: "sistema", path: pagePaths.sistema.es, origin: "instagram / bio" };
+  expect(events).toEqual([
+    { name: "whatsapp_click", data: { source: "contacto", ...origin } },
+    { name: "form_submit", data: { channel: "email", ...origin } },
+  ]);
 });

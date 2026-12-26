@@ -4,16 +4,27 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import type { Dictionary } from "@/content";
 import { homePath, htmlLang, otherLocale, type Locale } from "@/lib/i18n";
-import { menuSections, sectionNumber } from "@/lib/sections";
+import { menuSections, sectionNumber, type SectionId } from "@/lib/sections";
 import ThemeToggle from "./ThemeToggle";
 
-type Props = { locale: Locale; t: Dictionary["nav"]; theme: Dictionary["theme"]; contactCta: string };
+type Props = {
+  locale: Locale;
+  t: Dictionary["nav"];
+  theme: Dictionary["theme"];
+  contactCta: string;
+  // Esta misma página en el otro idioma.
+  alternatePath: string;
+  // En las páginas internas: la sección de la portada a la que pertenecen. Los
+  // enlaces del menú vuelven a la portada y esa sección queda marcada.
+  parentSection?: SectionId;
+};
 
-export default function Navbar({ locale, t, theme, contactCta }: Props) {
+export default function Navbar({ locale, t, theme, contactCta, alternatePath, parentSection }: Props) {
   const NAV_LINKS = menuSections.map((section) => ({ section, label: t.links[section] }));
   const target = otherLocale(locale);
+  const home = parentSection ? homePath[locale] : "";
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("inicio");
+  const [activeSection, setActiveSection] = useState<string>(parentSection ?? "inicio");
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -49,6 +60,7 @@ export default function Navbar({ locale, t, theme, contactCta }: Props) {
   }, [menuOpen]);
 
   useEffect(() => {
+    if (parentSection) return;
     const sectionIds = ["inicio", "contacto", ...menuSections];
     const observer = new IntersectionObserver(
       (entries) => {
@@ -65,7 +77,7 @@ export default function Navbar({ locale, t, theme, contactCta }: Props) {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [parentSection]);
 
   const close = () => setMenuOpen(false);
 
@@ -74,7 +86,7 @@ export default function Navbar({ locale, t, theme, contactCta }: Props) {
       {/* El desenfoque va en una capa aparte: en el header volvería al menú fijo relativo a él. */}
       <div className="absolute inset-0 -z-10 bg-bg/90 backdrop-blur-sm" aria-hidden="true" />
       <div className="container-site flex h-[4.5rem] items-center justify-between gap-4 lg:h-[5.25rem]">
-        <a href="#inicio" className="flex-none" aria-label={t.home} onClick={close}>
+        <a href={home || "#inicio"} className="flex-none" aria-label={t.home} onClick={close}>
           {/* El logo va siempre como SVG con las letras a curvas. */}
           {/* En mobile el logo es el elemento LCP: prioridad alta para la versión del tema por defecto. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -90,7 +102,7 @@ export default function Navbar({ locale, t, theme, contactCta }: Props) {
               return (
                 <a
                   key={link.section}
-                  href={`#${link.section}`}
+                  href={`${home}#${link.section}`}
                   className={`py-2 text-[0.9375rem] font-semibold whitespace-nowrap underline-offset-[10px] transition-colors duration-200 hover:text-fg ${
                     active ? "text-fg underline decoration-accent-text decoration-3" : "text-fg-muted"
                   }`}
@@ -107,7 +119,7 @@ export default function Navbar({ locale, t, theme, contactCta }: Props) {
 
           {/* <a> y no <Link>: cada idioma tiene su propio layout raíz y recarga el documento. */}
           <a
-            href={homePath[target]}
+            href={alternatePath}
             hrefLang={htmlLang[target]}
             lang={htmlLang[target]}
             className="theme-toggle font-mono text-label font-bold"
@@ -142,7 +154,7 @@ export default function Navbar({ locale, t, theme, contactCta }: Props) {
             {NAV_LINKS.map((link, index) => (
               <li key={link.section} className="border-b-2 border-border-subtle motion-safe:animate-gust-in" style={{ animationDelay: `${index * 60}ms` }}>
                 <a
-                  href={`#${link.section}`}
+                  href={`${home}#${link.section}`}
                   onClick={close}
                   className="flex min-h-16 items-baseline gap-4 py-3 font-display text-h4"
                   aria-current={activeSection === link.section ? "location" : undefined}

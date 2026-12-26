@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
 import Landing from "@/components/Landing";
-import { homePath } from "@/lib/i18n";
-import { languageAlternates } from "@/lib/site-metadata";
+import { homeMetadata } from "@/lib/site-metadata";
 
-// Canonical y hreflang solo en la landing: en un layout los heredarían otras páginas.
-export const metadata: Metadata = {
-  alternates: languageAlternates(homePath, "es"),
-};
+// Canonical, hreflang y datos para compartir van en cada página: en un layout los heredarían las demás.
+export const metadata = homeMetadata("es");
 
 export default function HomePage() {
   return <Landing locale="es" />;

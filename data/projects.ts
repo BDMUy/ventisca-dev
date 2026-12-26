@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { pagePaths, type PageId } from "@/lib/pages";
 
 // Proyectos de la sección "Proyectos reales". Pensado para alguien que no es
 // técnico: solo pantallas públicas (sin paneles de administración) y textos
@@ -25,6 +26,8 @@ type ProjectSource = {
   // Captura real en celular. Sin ella, el mockup muestra solo la computadora.
   mobile?: { src: string; alt: Localized };
   liveUrl?: string;
+  // Página propia con el caso completo (lib/pages.ts).
+  casePage?: PageId;
   // Solo testimonios reales, con nombre y permiso del cliente. Vacío = no se muestra.
   testimonial?: { quote: Localized; author: string; role?: Localized };
 };
@@ -41,8 +44,11 @@ export type Project = {
   screens: ProjectScreen[];
   mobile?: { src: string; alt: string };
   liveUrl?: string;
+  casePath?: string;
   testimonial?: { quote: string; author: string; role?: string };
 };
+
+export const betaStrollerUrl = "https://betastroller.com";
 
 const sources: ProjectSource[] = [
   {
@@ -98,7 +104,8 @@ const sources: ProjectSource[] = [
       src: "/images/beta-stroller/movil-producto.webp",
       alt: { es: "Ficha de un cochecito de Beta Stroller en el celular", en: "A Beta Stroller product page on a phone" },
     },
-    liveUrl: "https://betastroller.com",
+    liveUrl: betaStrollerUrl,
+    casePage: "beta-stroller",
   },
   {
     id: "somos-mente-y-alma",
@@ -249,6 +256,7 @@ export function getProjects(locale: Locale): Project[] {
     screens: source.screens.map((screen) => ({ src: screen.src, caption: screen.caption[locale], alt: screen.alt[locale] })),
     mobile: source.mobile && { src: source.mobile.src, alt: source.mobile.alt[locale] },
     liveUrl: source.liveUrl,
+    casePath: source.casePage && pagePaths[source.casePage][locale],
     testimonial: source.testimonial && {
       quote: source.testimonial.quote[locale],
       author: source.testimonial.author,

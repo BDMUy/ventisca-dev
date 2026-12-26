@@ -19,15 +19,20 @@ export default function Hero({ t, contactCta }: { t: Dictionary["hero"]; contact
     <section id="inicio" className="relative overflow-hidden" aria-labelledby="hero-title">
       <div className="container-site grid items-end gap-12 pt-16 pb-20 lg:grid-cols-12 lg:gap-10 lg:pt-24 lg:pb-28">
         <div className="lg:col-span-8">
-          <p className="kicker hero-in">
-            <span aria-hidden="true">01 · </span>
-            {t.kicker}
-            <span className="hidden sm:inline"> · {t.place}</span>
-          </p>
-          <h1 id="hero-title" className="mt-6 text-display">
-            <Word i={0}>{w0}</Word> <Word i={1}>{w1}</Word>{" "}
-            <span className="hero-underline">
-              <Word i={2}>{w2}</Word> <Word i={3}>{w3}</Word>
+          {/* El rótulo va dentro del h1: el lema solo no dice qué se ofrece ni dónde. */}
+          <h1 id="hero-title">
+            <span className="kicker hero-in block">
+              <span aria-hidden="true">01 · </span>
+              {t.kicker} <span className="max-sm:mt-1.5 max-sm:block">
+                <span className="max-sm:hidden">· </span>
+                {t.place}
+              </span>
+            </span>{" "}
+            <span className="mt-6 block text-display">
+              <Word i={0}>{w0}</Word> <Word i={1}>{w1}</Word>{" "}
+              <span className="hero-underline">
+                <Word i={2}>{w2}</Word> <Word i={3}>{w3}</Word>
+              </span>
             </span>
           </h1>
           <p className="hero-in-lcp mt-8 max-w-[44ch] text-body-lg text-fg-muted">{t.lead}</p>

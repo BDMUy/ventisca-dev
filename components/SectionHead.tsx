@@ -1,9 +1,10 @@
 import { sectionNumber, type SectionId } from "@/lib/sections";
 
-export function Kicker({ section, label, ...props }: { section: SectionId; label: string } & React.ComponentProps<"p">) {
+// Con `section`, el rótulo lleva su número: solo en la portada, donde las secciones siguen un orden.
+export function Kicker({ section, label, ...props }: { section?: SectionId; label: string } & React.ComponentProps<"p">) {
   return (
     <p className="kicker" {...props}>
-      <span aria-hidden="true">{sectionNumber(section)} · </span>
+      {section && <span aria-hidden="true">{sectionNumber(section)} · </span>}
       {label}
     </p>
   );

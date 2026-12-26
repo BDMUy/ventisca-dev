@@ -118,11 +118,19 @@ El tema por defecto es oscuro. `components/RootShell.tsx` inyecta un script (`li
 
 ### Numeración
 
-Los números dicen algo en tres lugares y en ninguno más: las secciones (01–08, iguales en el rótulo y en el menú móvil), los cuatro pasos de Proceso y el contador del visor ("2 / 5"). Las tarjetas de servicios, los datos de Sobre mí, las pruebas del hero y el selector de proyectos no llevan número. El orden y el número salen de `lib/sections.ts`: la landing, el menú y el pie leen esa lista, así que mover una sección es cambiar una línea. Un rótulo sin número (`Kicker`) solo encabeza una lista dentro de una sección ("Qué gana el negocio", "Tecnologías").
+Los números dicen algo en tres lugares y en ninguno más: las secciones (01–08, iguales en el rótulo y en el menú móvil), los cuatro pasos de Proceso y el contador del visor ("2 / 5"). Las tarjetas de servicios, los datos de Sobre mí, las pruebas del hero y el selector de proyectos no llevan número. En el caso Beta Stroller se numeran los cuatro pasos de una reserva, porque son una secuencia real. El orden y el número salen de `lib/sections.ts`: la landing, el menú y el pie leen esa lista, así que mover una sección es cambiar una línea. Un rótulo sin número (`Kicker`) solo encabeza una lista dentro de una sección ("Qué gana el negocio", "Tecnologías").
 
 ## Layout
 
 Contenedor `max-w-site` (75rem) con gutter 1.25rem / 2rem / 3rem (móvil, ≥768px, ≥1024px) y separación de secciones 4rem / 6rem / 8rem. `SectionHead` compone número, título y bajada opcional en una grilla de 12 columnas (título en 7 cuando hay bajada). Las bandas alternas (Proyectos y Proceso) usan `bg-surface` con bordes de 3px arriba y abajo; las tarjetas que van encima usan `bg-bg` para separarse. El orden es Hero, Servicios, Proyectos, Sobre mí, Proceso, Demos, Preguntas y Contacto: la prueba va antes que la presentación. `[id]` lleva `scroll-margin-top: 6rem` para la cabecera fija.
+
+### Páginas internas
+
+Servicios y caso comparten marco con la landing (`SiteFrame`) y encabezado (`PageHead`): ruta "Inicio / nombre" con el estilo del kicker, titular `text-h1`, bajada, botón de contacto y, a la derecha, datos (servicios) o captura (caso). No llevan números de sección: no hay un orden que seguir. El menú marca la sección de la landing a la que pertenecen. "Qué incluye" es una lista con filetes, no tarjetas: la sombra dura sigue reservada a lo que se puede tocar. La comparación "conviene / alcanza con" es una caja partida al medio, con el mismo peso para las dos opciones.
+
+### Imágenes al compartir
+
+1200×630 en `public/og/`, generadas por `scripts/og-images.mjs`: tormenta con líneas de flujo, logo (con el rótulo traducido en inglés), titular, etiqueta en JetBrains Mono, `ventisca.dev` en caja con sombra dura y barra de degradé al pie. Las de servicios, caso y demos suman la captura en un marco que sale por la derecha.
 
 ## Elevation & Depth
 

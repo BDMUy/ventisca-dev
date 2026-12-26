@@ -27,6 +27,8 @@ El formulario por email necesita las variables de [.env.example](.env.example) (
 | Ruta | Contenido |
 | --- | --- |
 | `/` y `/en` | Landing en español e inglés |
+| `/tiendas-y-reservas-online`, `/paginas-web-institucionales`, `/sistemas-a-medida` | Una página por servicio (en inglés: `/en/online-stores-and-bookings`, `/en/business-websites`, `/en/custom-systems`) |
+| `/proyectos/beta-stroller` y `/en/projects/beta-stroller` | Caso real completo |
 | `/privacidad` y `/en/privacy` | Qué datos recibe el formulario y para qué |
 | `/demos` | Redirección a `/#demos` |
 | `/demos/gastronomia` | Brasa 27: carta y reserva de mesa simulada |
@@ -41,6 +43,10 @@ Los enlaces `/#proyecto-<id>` (por ejemplo `/#proyecto-beta-stroller`) abren el 
 ## Dónde editar
 
 - `content/es.ts` y `content/en.ts`: todos los textos de la landing, por idioma.
+- `content/pages/`: textos de las páginas de servicios y del caso; `lib/pages.ts`: sus direcciones en cada idioma (las leen el menú, el pie, el sitemap y las pruebas).
+- `lib/site-metadata.ts` y `lib/structured-data.ts`: título, descripción, canonical, hreflang, datos para compartir y JSON-LD de cada página.
+- `public/og/`: imágenes al compartir. Se generan con `node scripts/og-images.mjs` a partir de los textos y las capturas; correrlo si cambia un título `share`, el lema o una captura.
+- `lib/attribution.ts` y `components/ConversionTracking.tsx`: de qué sitio o campaña (`utm_source`, `utm_medium`, `utm_campaign`) llega cada consulta.
 - `data/config.ts`: identidad, tecnologías, contacto (el número de WhatsApp vive solo en `whatsappNumber`) y precios "desde" (`null` no se publica).
 - `data/projects.ts` y `public/images/`: proyectos y capturas reales. Solo pantallas públicas, nunca paneles de administración de clientes.
 - `lib/sections.ts`: orden y número de las secciones (landing, menú y pie); `components/`: cada sección.
@@ -62,7 +68,7 @@ npm run build
 npm run test:e2e
 ```
 
-`test:e2e` corre Playwright sobre el build de producción, con el Chrome ya instalado y Resend simulado (no envía correos): formulario, accesibilidad en ambos temas, orden de secciones, visor y demos. `.github/workflows/ci.yml` corre todo lo anterior en cada push a `main` y en cada pull request.
+`test:e2e` corre Playwright sobre el build de producción, con el Chrome ya instalado y Resend simulado (no envía correos): formulario, medición, accesibilidad en ambos temas, títulos y datos para buscadores de todas las páginas, enlaces internos, orden de secciones, visor y demos. `.github/workflows/ci.yml` corre todo lo anterior en cada push a `main` y en cada pull request.
 
 ## Derechos
 

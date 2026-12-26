@@ -15,7 +15,7 @@ const copy = {
       { title: "Quién es responsable", text: `${siteConfig.legalName}, que trabaja como ${siteConfig.name} desde ${siteConfig.about.location}. Para cualquier consulta sobre tus datos, el contacto es por` },
       {
         title: "Qué datos recibo",
-        text: "Si usás el formulario por email: tu nombre, tu email y el mensaje que escribís. Si elegís WhatsApp, el mensaje se envía desde tu propia app y recibo lo mismo que en cualquier chat. Para frenar envíos automáticos, el servidor usa tu dirección IP para contar los envíos seguidos; no queda guardada en ninguna base de datos.",
+        text: "Si usás el formulario por email: tu nombre, tu email, el mensaje que escribís y desde qué sitio o campaña llegaste, si el navegador lo informa. Si elegís WhatsApp, el mensaje se envía desde tu propia app y recibo lo mismo que en cualquier chat. Para frenar envíos automáticos, el servidor usa tu dirección IP para contar los envíos seguidos; no queda guardada en ninguna base de datos.",
       },
       { title: "Para qué los uso", text: "Solo para responder y, si avanzamos, para preparar una propuesta. No los vendo, no los cedo y no los sumo a listas de correo." },
       {
@@ -24,7 +24,7 @@ const copy = {
       },
       {
         title: "Medición de visitas",
-        text: "Uso Vercel Web Analytics para saber cuántas personas visitan el sitio y qué secciones usan, y Vercel Speed Insights para medir cuánto tarda en cargar. No usan cookies ni identifican a nadie en particular.",
+        text: "Uso Vercel Web Analytics para saber cuántas personas visitan el sitio y qué secciones usan, y Vercel Speed Insights para medir cuánto tarda en cargar. No usan cookies ni identifican a nadie en particular. En los clics de contacto también cuento qué tipo de proyecto se eligió y desde qué sitio o campaña llegó la visita; ese origen queda en el navegador solo hasta que se cierra la pestaña.",
       },
       {
         title: "Tus derechos",
@@ -42,7 +42,7 @@ const copy = {
       { title: "Who is responsible", text: `${siteConfig.legalName}, working as ${siteConfig.name} from Montevideo, Uruguay. For any question about your data, reach me on` },
       {
         title: "What data I receive",
-        text: "If you use the email form: your name, your email and the message you write. If you choose WhatsApp, you send the message from your own app and I receive it like any other chat. To stop automated submissions, the server uses your IP address to count consecutive messages; it isn't stored in any database.",
+        text: "If you use the email form: your name, your email, the message you write and which site or campaign you came from, if the browser shares it. If you choose WhatsApp, you send the message from your own app and I receive it like any other chat. To stop automated submissions, the server uses your IP address to count consecutive messages; it isn't stored in any database.",
       },
       { title: "What I use it for", text: "Only to reply and, if we move forward, to prepare a proposal. I don't sell it, share it or add you to mailing lists." },
       {
@@ -51,7 +51,7 @@ const copy = {
       },
       {
         title: "Visitor analytics",
-        text: "I use Vercel Web Analytics to see how many people visit the site and which sections they use, and Vercel Speed Insights to measure how fast it loads. Neither uses cookies or identifies anyone.",
+        text: "I use Vercel Web Analytics to see how many people visit the site and which sections they use, and Vercel Speed Insights to measure how fast it loads. Neither uses cookies or identifies anyone. For contact clicks I also count the type of project chosen and which site or campaign the visit came from; that origin stays in the browser only until the tab is closed.",
       },
       {
         title: "Your rights",

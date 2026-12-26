@@ -13,7 +13,13 @@ const valid = { name: "Ana", email: "ana@ejemplo.com", message: "Hola" };
 test("acepta un envío válido, sin importar cuánto tardó", () => {
   const result = parseContactForm(form(valid));
   assert.equal(result.ok, true);
-  assert.deepEqual(result.data, valid);
+  assert.deepEqual(result.data, { ...valid, origin: "" });
+});
+
+test("el origen de la visita llega en una línea y con largo limitado", () => {
+  const { data } = parseContactForm(form({ ...valid, origin: `instagram / bio\r\nBcc: otro${"x".repeat(300)}` }));
+  assert.match(data.origin, /^instagram \/ bio Bcc: otrox+$/);
+  assert.ok(data.origin.length <= 120);
 });
 
 test("el campo trampa devuelve un error visible, nunca un éxito falso", () => {

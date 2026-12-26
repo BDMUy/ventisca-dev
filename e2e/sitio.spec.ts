@@ -1,8 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { homePath, privacyPath } from "../lib/i18n";
+import { pagePaths } from "../lib/pages";
 import { menuSections, sectionNumber, sectionOrder } from "../lib/sections";
 
-const pages = ["/", "/en", "/privacidad", "/en/privacy"];
+// Todas las páginas indexables, en los dos idiomas.
+const routes = [homePath, ...Object.values(pagePaths), privacyPath];
+const pages = routes.flatMap(({ es, en }) => [es, en]);
 
 test.describe("accesibilidad", () => {
   // Sin animaciones, axe mide los colores finales y no los de una entrada a medias.
@@ -78,25 +82,95 @@ test("el visor muestra la captura grande y se recorre sin cambiar de pantalla", 
   await expect(page.locator("#ficha-beta-stroller .project-image-button")).toBeFocused();
 });
 
-test("cada enlace interno lleva a una sección que existe", async ({ page }) => {
-  for (const path of ["/", "/en"]) {
-    await page.goto(path);
-    const missing = await page
-      .locator('a[href^="#"]')
-      .evaluateAll((links) => links.map((link) => link.getAttribute("href")!.slice(1)).filter((id) => !document.getElementById(id)));
-    expect(missing, path).toEqual([]);
+test("cada enlace interno lleva a una página y una sección que existen", async ({ page, request }) => {
+  const ids = new Map<string, string[]>();
+  const links = new Map<string, string>();
+  for (const path of pages) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    ids.set(path, await page.locator("[id]").evaluateAll((items) => items.map((item) => item.id)));
+    const found = await page.locator("a[href]").evaluateAll((items) => items.map((item) => (item as HTMLAnchorElement).href).filter((href) => new URL(href).host === location.host));
+    for (const href of found) links.set(href, path);
   }
+  const broken: string[] = [];
+  for (const [href, from] of links) {
+    const { pathname, hash } = new URL(href);
+    const known = ids.get(pathname);
+    if (known ? hash && !known.includes(hash.slice(1)) : (await request.get(pathname)).status() !== 200) broken.push(`${from} → ${pathname}${hash}`);
+  }
+  expect(broken).toEqual([]);
+});
+
+test("cada página se presenta bien a buscadores y al compartirla", async ({ page, request, baseURL }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
+  expect(listed.sort()).toEqual([...pages].sort());
+
+  const seen = { title: new Set<string>(), description: new Set<string>(), shareTitle: new Set<string>() };
+  for (const route of routes) {
+    for (const [locale, path] of Object.entries(route)) {
+      await page.goto(path, { waitUntil: "domcontentloaded" });
+      const data = await page.evaluate(() => {
+        const meta = (name: string) => document.querySelector(`meta[name="${name}"], meta[property="${name}"]`)?.getAttribute("content") ?? "";
+        const pathOf = (url?: string | null) => (url ? new URL(url).pathname : "");
+        return {
+          lang: document.documentElement.lang,
+          h1: document.querySelectorAll("h1").length,
+          title: document.title,
+          description: meta("description"),
+          robots: meta("robots"),
+          canonical: pathOf(document.querySelector('link[rel="canonical"]')?.getAttribute("href")),
+          alternates: Object.fromEntries([...document.querySelectorAll("link[hreflang]")].map((link) => [link.getAttribute("hreflang"), pathOf(link.getAttribute("href"))])),
+          shareTitle: meta("og:title"),
+          shareUrl: pathOf(meta("og:url")),
+          shareImage: pathOf(meta("og:image")),
+          twitterImage: pathOf(meta("twitter:image")),
+          graph: [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap((script) => JSON.parse(script.textContent!)["@graph"]),
+        };
+      });
+      expect(data, path).toMatchObject({ lang: locale, h1: 1, canonical: path, shareUrl: path, robots: "max-image-preview:large", twitterImage: data.shareImage });
+      expect(data.alternates, path).toEqual({ es: route.es, en: route.en, "x-default": route.es });
+      // Lo que entra en un resultado antes de cortarse.
+      expect(data.title.length, data.title).toBeLessThanOrEqual(60);
+      expect(data.description.length, data.description).toBeLessThanOrEqual(160);
+      expect((await request.get(baseURL + data.shareImage)).status(), data.shareImage).toBe(200);
+      for (const key of ["title", "description", "shareTitle"] as const) {
+        expect(seen[key].has(data[key]), `${key} repetido: ${data[key]}`).toBe(false);
+        seen[key].add(data[key]);
+      }
+      // Ninguna referencia de los datos estructurados apunta a algo que no está en la página.
+      const defined = data.graph.map((node) => node["@id"]).filter(Boolean);
+      const references = [...JSON.stringify(data.graph).matchAll(/\{"@id":"([^"]+)"\}/g)].map(([, id]) => id);
+      expect(references.filter((id) => !defined.includes(id)), path).toEqual([]);
+    }
+  }
+});
+
+test("las páginas internas marcan su sección y traen elegido su servicio", async ({ page, isMobile }) => {
+  await page.goto(pagePaths.sistema.es);
+  await expect(page.getByRole("radio", { name: "Sistema a medida" })).toBeChecked();
+  if (isMobile) await page.getByRole("button", { name: "Abrir menú" }).click();
+  const nav = page.getByRole("navigation", { name: isMobile ? "Navegación móvil" : "Navegación principal" });
+  await expect(nav.locator('[aria-current="location"]')).toHaveAttribute("href", "/#servicios");
+  await nav.getByRole("link", { name: "Proceso" }).click();
+  await expect(page).toHaveURL(/\/#proceso$/);
+  await expect(page.locator("#proceso h2").first()).toBeInViewport();
 });
 
 test("los buscadores reciben imágenes que existen y pueden leer el noindex de las demos", async ({ page, request, baseURL }) => {
   await page.goto("/");
-  const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
-  const og = (await page.locator('meta[property="og:image"]').getAttribute("content"))!;
-  for (const url of [data["@graph"][0].image, data["@graph"][0].logo, og]) {
+  const graph: Record<string, string>[] = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)["@graph"];
+  const byType = (type: string) => graph.find((node) => node["@type"] === type)!;
+  expect(byType("WebSite")).toMatchObject({ name: "Ventisca", url: "https://ventisca.dev/" });
+  for (const url of [byType("Organization").image, byType("Organization").logo, byType("Person").image]) {
     expect((await request.get(baseURL + new URL(url).pathname)).status(), url).toBe(200);
   }
   expect(await (await request.get("/robots.txt")).text()).not.toContain("Disallow");
-  expect(await (await request.get("/demos/panel")).text()).toMatch(/name="robots" content="noindex/);
+  for (const slug of ["gastronomia", "turnos", "viajes", "panel"]) {
+    const html = await (await request.get(`/demos/${slug}`)).text();
+    expect(html, slug).toMatch(/name="robots" content="noindex/);
+    expect(html, slug).toContain(`/og/demo-${slug}.jpg`);
+    expect((await request.get(`/og/demo-${slug}.jpg`)).status(), slug).toBe(200);
+  }
   expect(await (await request.get("/demos-html/panel.html")).text()).toMatch(/name="robots" content="noindex/);
 });
 

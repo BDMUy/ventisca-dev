@@ -1,19 +1,29 @@
 import { getWhatsAppLink, profileLinks, siteConfig } from "@/data/config";
 import { dictionaries, type Dictionary } from "@/content";
 import { homePath, htmlLang, otherLocale, privacyPath, type Locale } from "@/lib/i18n";
+import { pagePaths } from "@/lib/pages";
 import { menuSections } from "@/lib/sections";
 import { services } from "./Services";
 
 type Link = { label: string; href: string; external?: boolean; lang?: string };
 
-export default function Footer({ t, locale, contactCta }: { t: Dictionary["footer"]; locale: Locale; contactCta: string }) {
+type Props = { t: Dictionary["footer"]; locale: Locale; contactCta: string; alternatePath: string; isHome: boolean };
+
+export default function Footer({ t, locale, contactCta, alternatePath, isHome }: Props) {
   const year = new Date().getFullYear();
   const other = otherLocale(locale);
+  const home = isHome ? "" : homePath[locale];
   const columns: { title: string; links: Link[] }[] = [
-    { title: t.columns.services, links: services.map(({ key }) => ({ label: t.serviceLinks[key], href: `#servicio-${key}` })) },
+    {
+      title: t.columns.services,
+      links: services.map(({ key }) => ({
+        label: t.serviceLinks[key],
+        href: key === "campana" ? `${home}#servicio-campana` : pagePaths[key][locale],
+      })),
+    },
     {
       title: t.columns.site,
-      links: menuSections.filter((section) => section !== "servicios").map((section) => ({ label: t.siteLinks[section], href: `#${section}` })),
+      links: menuSections.filter((section) => section !== "servicios").map((section) => ({ label: t.siteLinks[section], href: `${home}#${section}` })),
     },
     {
       title: t.columns.contact,
@@ -22,7 +32,7 @@ export default function Footer({ t, locale, contactCta }: { t: Dictionary["foote
         ...(siteConfig.contact.email ? [{ label: "Email", href: `mailto:${siteConfig.contact.email}` }] : []),
         ...profileLinks.map((profile) => ({ ...profile, external: true })),
         { label: t.privacy, href: privacyPath[locale] },
-        { label: t.language, href: homePath[other], lang: htmlLang[other] },
+        { label: t.language, href: alternatePath, lang: htmlLang[other] },
       ],
     },
   ];
@@ -31,7 +41,7 @@ export default function Footer({ t, locale, contactCta }: { t: Dictionary["foote
     <footer className="site-footer border-t-3 border-hielo-50">
       <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
         <div className="lg:col-span-4">
-          <a href="#inicio" className="inline-block" aria-label={t.home}>
+          <a href={home || "#inicio"} className="inline-block" aria-label={t.home}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="h-10 w-auto" src="/logo-ventisca.svg" alt="" width={463} height={100} />
           </a>

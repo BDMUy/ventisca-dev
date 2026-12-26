@@ -4,12 +4,12 @@ import type { Dictionary } from "./es";
 // no jargon. The demos stay in Spanish, and the copy says so.
 const en: Dictionary = {
   meta: {
-    title: "Ventisca · Custom web development",
+    title: "Custom web development and online stores · Ventisca",
     description:
-      "I build and launch websites for small businesses and startups: online stores, booking sites and custom systems. From the first message to launch, you work with the same person.",
+      "Custom websites, online stores and booking systems for small businesses, built and launched by one developer in Uruguay. Fixed quote before we start.",
     ogTitle: "Ventisca · Websites that move.",
     ogDescription: "Online stores, bookings and custom systems, built and launched by the person you talk to.",
-    keywords: ["custom web development", "web developer", "online store", "online booking", "custom software", "Ventisca", "Montevideo", "Uruguay"],
+    shareAlt: "Ventisca, custom web development: Websites that move.",
   },
   skipLink: "Skip to content",
   contactCta: "Tell me your idea",
@@ -38,42 +38,44 @@ const en: Dictionary = {
   },
   hero: {
     kicker: "Custom web development",
-    place: "Montevideo",
+    place: "Montevideo, Uruguay",
     words: ["Websites", "that", "actually", "move."],
-    lead: "I build and launch websites for businesses anywhere: online stores, booking sites and custom systems.",
+    lead: "I design, build and launch websites, online stores and custom systems for businesses anywhere.",
     secondary: "See projects",
     proofs: ["10+ years writing software", "Direct contact, no middlemen", "Everything registered in your business's name"],
   },
   services: {
     label: "Services",
     title: "What I can build for your business.",
-    intro: "Custom web development, end to end. The format depends on what your business needs to get done.",
+    intro: "Custom web development, end to end: design, code and launch. The format depends on what your business needs to get done.",
     timeLabel: "Timeline",
-    live: "See the live site",
-    newTab: "(opens in a new tab)",
     items: {
       tienda: {
         title: "Online stores and bookings",
         text: "Sell or take bookings with online payments, without the back-and-forth of messages.",
         time: "First version in 30 days, then refinements.",
+        more: "What an online store includes",
         proof: "See Beta Stroller",
       },
       institucional: {
         title: "Business websites",
         text: "Present your business, show up on Google and get inquiries.",
         time: "2 to 4 weeks.",
+        more: "What a business website includes",
         proof: "See the demo",
       },
       sistema: {
         title: "Custom systems",
         text: "Dashboards and tools to keep the business organized behind the scenes.",
         time: "First version in 30 days, then it grows in stages.",
+        more: "What a custom system includes",
         proof: "See the sample dashboard",
       },
       campana: {
         title: "Campaign pages",
         text: "One page, one goal: launch, sign people up or sell.",
         time: "1 to 2 weeks.",
+        more: "",
         proof: "See a sample landing page",
       },
     },
@@ -137,6 +139,7 @@ const en: Dictionary = {
     building: "In progress",
     own: "Personal project",
     live: "See the live site",
+    caseStudy: "Read the full case",
     newTab: "(opens in a new tab)",
     buildingNote: "In progress · launching soon",
     benefits: "What the business gets",
@@ -203,6 +206,26 @@ const en: Dictionary = {
         question: "Do you work with clients outside Uruguay?",
         answer:
           "Yes. I work remotely with businesses in Uruguay, Latin America, Spain and beyond: meetings are over video call and you review progress online. I work in English and Spanish.",
+      },
+      {
+        question: "Can the website take payments?",
+        answer:
+          "Yes. I integrate Stripe, PayPal and Mercado Pago. The right one depends on the country your business gets paid in, the currency and whether you take one-off payments, deposits or bookings.",
+      },
+      {
+        question: "What ends up in my business's name?",
+        answer:
+          "The domain, hosting, database and connected services, with admin access and a short guide. Source code and technical documentation for another team are quoted separately.",
+      },
+      {
+        question: "Will the website show up on Google?",
+        answer:
+          "It launches ready for that: fast, mobile-friendly, with clear titles and descriptions, business details and a sitemap. Your position also depends on the competition and on time, and nobody can honestly guarantee it.",
+      },
+      {
+        question: "What does maintenance include?",
+        answer:
+          "Updates, changes and backups, to keep the website current. It's an optional monthly service, quoted according to what each site needs.",
       },
     ],
   },

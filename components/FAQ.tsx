@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import FaqList from "./FaqList";
 import SectionHead from "./SectionHead";
 import { fill } from "@/lib/i18n";
 import type { Dictionary } from "@/content";
@@ -14,8 +14,6 @@ function buildFaqs(t: Dictionary["faq"]) {
   return [{ question: t.priceQuestion, answer: priceAnswer }, ...t.items];
 }
 
-// <details> nativo: abre sin JavaScript, el buscador del navegador encuentra las
-// respuestas y el atributo name deja una sola abierta. La animación está en site.css.
 export default function FAQ({ t }: Props) {
   return (
     <section id="preguntas" className="border-y-3 border-fg bg-surface py-section" aria-labelledby="faq-title">
@@ -25,20 +23,7 @@ export default function FAQ({ t }: Props) {
         </div>
 
         <div className="flex flex-col gap-4 lg:col-span-7">
-          {buildFaqs(t).map((faq) => (
-            <details key={faq.question} name="faq" className="faq group border-3 border-fg bg-bg" data-reveal>
-              <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-4 px-5 py-4">
-                <h3 className="text-h6">{faq.question}</h3>
-                <Plus
-                  className="size-6 flex-none text-accent-text transition-transform duration-320 ease-viento group-open:rotate-45"
-                  aria-hidden="true"
-                  strokeWidth={2}
-                  absoluteStrokeWidth
-                />
-              </summary>
-              <p className="px-5 pb-6 text-fg-muted">{faq.answer}</p>
-            </details>
-          ))}
+          <FaqList items={buildFaqs(t)} />
         </div>
       </div>
     </section>

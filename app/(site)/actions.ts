@@ -29,7 +29,7 @@ export async function sendContactEmail(_prev: ContactFormState, formData: FormDa
     return failed;
   }
 
-  const { name, email, message } = parsed.data;
+  const { name, email, message, origin } = parsed.data;
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -39,7 +39,7 @@ export async function sendContactEmail(_prev: ContactFormState, formData: FormDa
         to: CONTACT_TO.split(",").map((address) => address.trim()),
         reply_to: email,
         subject: `Consulta web: ${name}`,
-        text: `${message}\n\n—\n${name} <${email}>\nEnviado desde el formulario de ventisca.dev`,
+        text: `${message}\n\n—\n${name} <${email}>\nLlegó desde: ${origin || "entrada directa"}\nEnviado desde el formulario de ventisca.dev`,
       }),
       signal: AbortSignal.timeout(10_000),
     });

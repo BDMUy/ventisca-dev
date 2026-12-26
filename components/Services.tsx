@@ -1,11 +1,13 @@
-import { ArrowRight, ArrowUpRight, Building2, Clock, LayoutDashboard, Megaphone, Store, Wrench } from "lucide-react";
+import { ArrowRight, Building2, Clock, LayoutDashboard, Megaphone, Store, Wrench } from "lucide-react";
 import SectionHead from "./SectionHead";
 import { formatPriceFrom, pricing } from "@/data/config";
 import type { Dictionary } from "@/content";
+import type { Locale } from "@/lib/i18n";
+import { pagePaths } from "@/lib/pages";
 
-// Cada servicio apunta a su mejor prueba: el proyecto publicado o una demo.
+// `href` es la mejor prueba de cada servicio: el proyecto publicado o una demo.
 export const services = [
-  { key: "tienda", icon: Store, href: "#proyecto-beta-stroller", live: "https://betastroller.com" },
+  { key: "tienda", icon: Store, href: "#proyecto-beta-stroller" },
   { key: "institucional", icon: Building2, href: "/demos/gastronomia" },
   { key: "sistema", icon: LayoutDashboard, href: "/demos/panel" },
   { key: "campana", icon: Megaphone, href: "/demos/turnos" },
@@ -13,7 +15,7 @@ export const services = [
 
 const iconProps = { "aria-hidden": true, strokeWidth: 2, absoluteStrokeWidth: true } as const;
 
-export default function Services({ t }: { t: Dictionary["services"] }) {
+export default function Services({ t, locale }: { t: Dictionary["services"]; locale: Locale }) {
   const maintenancePrice = formatPriceFrom(pricing.mantenimiento, t.priceFrom, t.perMonth);
   return (
     <section id="servicios" className="py-section" aria-labelledby="services-title">
@@ -23,13 +25,15 @@ export default function Services({ t }: { t: Dictionary["services"] }) {
         </SectionHead>
 
         {/* Cada tarjeta comparte las filas de la grilla (subgrid): título, texto, plazo y
-            enlace quedan a la misma altura en las cuatro. La tarjeta entera lleva a su prueba. */}
+            enlaces quedan a la misma altura en las cuatro. La tarjeta entera lleva a la
+            página del servicio (o a su demo, si no tiene página) y la prueba va aparte. */}
         <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {services.map(({ key, icon: Icon, href, ...service }) => {
+          {services.map(({ key, icon: Icon, href }) => {
             const item = t.items[key];
             const price = formatPriceFrom(pricing[key], t.priceFrom);
-            const proofWords = item.proof.split(" ");
-            const lastWord = proofWords.pop();
+            const page = key === "campana" ? null : pagePaths[key][locale];
+            const words = (page ? item.more : item.proof).split(" ");
+            const lastWord = words.pop();
             return (
               <li key={key} id={`servicio-${key}`} className="card card-lift group relative row-span-5 grid grid-rows-subgrid gap-y-0 p-6" data-reveal="card">
                 <Icon className="size-8 text-accent-text transition-transform duration-320 ease-viento group-hover:-rotate-8 group-hover:scale-110" {...iconProps} />
@@ -46,20 +50,18 @@ export default function Services({ t }: { t: Dictionary["services"] }) {
                   {price && <p className="mt-3 font-mono text-label font-bold text-fg">{price}</p>}
                 </div>
                 <div className="mt-5 flex flex-col items-start gap-1">
-                  <a href={href} className="btn-ghost after:absolute after:inset-0">
+                  <a href={page ?? href} className="btn-ghost after:absolute after:inset-0">
                     <span>
-                      {proofWords.join(" ")}{" "}
+                      {words.join(" ")}{" "}
                       <span className="whitespace-nowrap">
                         {lastWord}
                         <ArrowRight className="ml-2 inline-block align-[-0.2em] transition-transform duration-200 ease-viento group-hover:translate-x-1" {...iconProps} />
                       </span>
                     </span>
                   </a>
-                  {"live" in service && (
-                    <a href={service.live} target="_blank" rel="noopener noreferrer" className="text-link relative inline-flex min-h-11 items-center gap-1.5 text-small">
-                      {t.live}
-                      <ArrowUpRight className="size-4" {...iconProps} />
-                      <span className="sr-only">{t.newTab}</span>
+                  {page && (
+                    <a href={href} className="text-link relative inline-flex min-h-11 items-center text-small">
+                      {item.proof}
                     </a>
                   )}
                 </div>

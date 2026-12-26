@@ -2,9 +2,11 @@
 
 import { useEffect } from "react";
 import { track } from "@vercel/analytics";
+import { getOrigin, rememberOrigin } from "@/lib/attribution";
 
 // Un único listener delegado: mide los clics que importan para conseguir clientes
-// sin tocar cada botón. El origen sale de data-track-source o de la sección más cercana.
+// sin tocar cada botón. El lugar (source) sale de data-track-source o de la sección más
+// cercana; el origen (origin), de la campaña o el sitio desde el que llegó la visita.
 function sourceOf(element: Element) {
   const tagged = element.closest<HTMLElement>("[data-track-source]");
   if (tagged?.dataset.trackSource) return tagged.dataset.trackSource;
@@ -14,20 +16,23 @@ function sourceOf(element: Element) {
 
 export default function ConversionTracking() {
   useEffect(() => {
+    rememberOrigin();
     function onClick(event: MouseEvent) {
       const link = (event.target as Element | null)?.closest?.("a[href]");
       if (!(link instanceof HTMLAnchorElement)) return;
       const href = link.getAttribute("href") ?? "";
       const source = sourceOf(link);
+      const path = window.location.pathname;
+      const origin = getOrigin() || "directo";
 
       if (href.includes("wa.me/")) {
-        track("whatsapp_click", { source, path: window.location.pathname });
+        track("whatsapp_click", { source, path, origin, ...(link.dataset.trackType ? { type: link.dataset.trackType } : {}) });
       } else if (href.startsWith("mailto:")) {
-        track("email_click", { source });
+        track("email_click", { source, path, origin });
       } else if (href.startsWith("/demos/")) {
         track("demo_open", { demo: href.replace("/demos/", "").split(/[?#]/)[0], source });
-      } else if (link.target === "_blank" && link.closest("#proyectos")) {
-        track("project_live_click", { url: link.hostname });
+      } else if (link.target === "_blank" && link.dataset.trackProject !== undefined) {
+        track("project_live_click", { url: link.hostname, path });
       }
     }
     document.addEventListener("click", onClick, { capture: true });

@@ -3,11 +3,12 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import type { Project } from "@/data/projects";
 import type { Dictionary } from "@/content";
 import { getGallerySwipe, type GalleryPointer } from "@/lib/gallery-gesture";
 import { fill } from "@/lib/i18n";
+import Laptop from "./Laptop";
 import Testimonial from "./Testimonial";
 
 const iconProps = { "aria-hidden": true, strokeWidth: 2, absoluteStrokeWidth: true } as const;
@@ -120,10 +121,16 @@ export default function ProjectCard({ project, t }: { project: Project; t: Dicti
             {project.title}
           </h3>
           <p className="mt-3 max-w-prose text-body-lg text-fg-muted">{project.summary}</p>
+          {project.casePath && (
+            <a href={project.casePath} className="btn-ghost mt-3">
+              {t.caseStudy}
+              <ArrowRight {...iconProps} />
+            </a>
+          )}
         </div>
         {project.liveUrl ? (
           <div className="lg:col-span-4 lg:justify-self-end">
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" data-track-project>
               {t.live}
               <ArrowUpRight {...iconProps} />
               <span className="sr-only">{t.newTab}</span>
@@ -148,7 +155,7 @@ export default function ProjectCard({ project, t }: { project: Project; t: Dicti
               if (event.pointerType === "mouse") cancelDrag();
             }}
           >
-            <div className="rounded-t-[1rem] border-3 border-fg bg-tormenta-950 p-[2%] pb-[2.6%]">
+            <Laptop>
               {usable ? (
                 <button
                   type="button"
@@ -191,11 +198,7 @@ export default function ProjectCard({ project, t }: { project: Project; t: Dicti
                   <p className="max-w-[40ch] text-fg-muted">{project.summary}</p>
                 </div>
               )}
-            </div>
-            {/* Base de la notebook. */}
-            <div className="relative -mx-[3%] h-3 rounded-b-[0.9rem] border-3 border-t-0 border-fg bg-surface-2 sm:h-4" aria-hidden="true">
-              <span className="absolute top-0 left-1/2 h-1.5 w-[14%] -translate-x-1/2 rounded-b-md bg-border-subtle" />
-            </div>
+            </Laptop>
 
             {project.mobile && (
               <div className="absolute right-0 bottom-0 w-[24%] rounded-[1.1rem] border-3 border-fg bg-tormenta-950 p-[1.2%] sm:rounded-[1.5rem]">

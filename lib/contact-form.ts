@@ -11,6 +11,8 @@ export type ContactSubmission = {
   name: string;
   email: string;
   message: string;
+  // Campaña o sitio desde el que llegó (lib/attribution.ts); vacío si entró directo.
+  origin: string;
 };
 
 // Campo trampa: invisible para personas. El nombre no se parece a ningún dato que
@@ -60,6 +62,7 @@ export function parseContactForm(formData: FormData): ParseResult {
   const name = text(formData, "name", 120).replace(/\s+/g, " ");
   const email = text(formData, "email", 200);
   const message = text(formData, "message", 3000);
+  const origin = text(formData, "origin", 120).replace(/\s+/g, " ");
 
   const fields: Partial<Record<"name" | "email", string>> = {};
   if (!name) fields.name = copy.name;
@@ -67,5 +70,5 @@ export function parseContactForm(formData: FormData): ParseResult {
   if (fields.name || fields.email) {
     return { ok: false, reason: "fields", state: { status: "error", message: copy.missing, fields } };
   }
-  return { ok: true, data: { name, email, message } };
+  return { ok: true, data: { name, email, message, origin } };
 }

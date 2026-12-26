@@ -34,7 +34,7 @@ Lo que un estudio web vecino no podría copiar con honestidad:
 
 ## Capabilities and Constraints
 
-Oferta: cuatro líneas de capacidad. Los textos viven en `content/es.ts` y `content/en.ts` y la interfaz las muestra en `components/Services.tsx` como «Tiendas y reservas online», «Webs institucionales», «Sistemas a medida» y «Páginas para campañas», cada una con un enlace a una prueba real o demo:
+Oferta: cuatro líneas de capacidad. Los textos viven en `content/es.ts` y `content/en.ts` y la interfaz las muestra en `components/Services.tsx` como «Tiendas y reservas online», «Webs institucionales», «Sistemas a medida» y «Páginas para campañas», cada una con un enlace a una prueba real o demo. Las tres primeras tienen además su propia página (`content/pages/`, rutas en `lib/pages.ts`), con qué incluye, para quién conviene y para quién alcanza con otra cosa, y sus preguntas:
 
 - **Vendé o reservá online** (e-commerce): catálogo, reservas por fecha, pagos (Stripe, PayPal, Mercado Pago), panel de administración, comprobantes.
 - **Mostrá confianza** (web corporativa/institucional): sitio responsive, SEO básico, carga rápida en mobile, contacto por WhatsApp.
@@ -68,13 +68,13 @@ El recorrido principal lleva a `#contacto`: selección de intención («Tengo un
 
 Proyectos mostrados (`data/projects.ts`, capturas en `public/images/`):
 
-- **Beta Stroller** — trabajo de cliente real, en producción (`betastroller.com`). Plataforma de alquiler con reservas por fecha, pagos y factura automática. Solo se muestran pantallas públicas; el panel admin no se publica.
+- **Beta Stroller** — trabajo de cliente real, en producción (`betastroller.com`). Plataforma de alquiler con reservas por fecha, pagos y factura automática. Solo se muestran pantallas públicas; el panel admin no se publica. Tiene caso propio en `/proyectos/beta-stroller`, que cuenta la reserva paso a paso con lo que se ve en el sitio, sin métricas.
 - **Somos Mente y Alma** y **GR Rehab** — trabajos de cliente **en construcción**, no publicados. Se rotulan así y no llevan enlace externo.
 - **Frasco de Películas** — proyecto propio, no de cliente. Portal con autenticación, perfiles, listas y datos en tiempo real; se muestra como prueba técnica.
 
 No inventar testimonios, métricas de resultados, cantidad de clientes ni casos adicionales. Los beneficios de cada proyecto describen capacidad, no números verificados.
 
-Los destacados se exploran como tarjetas seleccionables, con insignia cliente/propio. Los enlaces `#proyecto-<id>` abren el caso correspondiente. Perfil («Soy Bruno. Programo y publico tu web.»), proceso y condiciones de entrega tienen secciones propias; la FAQ visible conserva cuatro dudas.
+Los destacados se exploran como tarjetas seleccionables, con insignia cliente/propio. Los enlaces `#proyecto-<id>` abren el caso correspondiente. Perfil («Soy Bruno. Programo y publico tu web.»), proceso y condiciones de entrega tienen secciones propias; la FAQ visible responde precio, plazos, dominio, requisitos, distancia, cobros online, propiedad, Google y mantenimiento.
 
 Demos navegables (`data/demos.ts`, rutas `/demos/[slug]`), separadas de los proyectos:
 
@@ -88,6 +88,14 @@ Las interacciones son locales: gastronomía recorre la carta por cortes y simula
 - Sin precios, sin planes y sin CTA hacia Ventisca dentro del contenido: el único camino a WhatsApp es la barra de Ventisca. Máximo cuatro y sin página índice. Se amplía el límite porque la cuarta es una **aplicación, no otro sitio de marketing**, y cubre la línea de servicio `portal`, que no tenía demo. Sus cifras, pedidos y clientes son de ejemplo.
 - Las fechas de Andén Viajes y Tolva se calculan desde el día de la visita (`FECHAS` y `DAY` en cada HTML): no hay salidas vencidas ni un «hoy» fijo. No volver a escribir fechas a mano.
 - No se indexan (`noindex` en el layout de `/demos` y en cada HTML; `app/robots.ts` no las bloquea, porque un buscador solo lee el `noindex` si puede abrir la página): no deben competir en buscadores ni confundirse con negocios reales. `/demos` redirige a `/#demos`.
+
+## Búsqueda y medición
+
+- Cada página responde a una búsqueda distinta con contenido propio. No sumar páginas por ciudad ni variantes de la misma palabra: Google las trata como páginas en masa.
+- Los datos estructurados dicen solo lo que también se lee en la página. Sin `FAQPage` (Google retiró ese resultado en mayo de 2026), sin reseñas y sin puntajes.
+- Nadie garantiza un puesto en Google, y los textos lo dicen.
+- Se mide qué trae consultas: tipo de proyecto, página y origen de la visita, sin cookies ni datos personales. El origen queda en `sessionStorage` hasta cerrar la pestaña y viaja con el formulario; Privacidad lo explica.
+- Los enlaces que se compartan en redes, tarjetas o anuncios llevan `?utm_source=…&utm_medium=…` para poder compararlos.
 
 ## Product Principles
 

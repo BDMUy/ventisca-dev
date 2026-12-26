@@ -5,32 +5,43 @@ import { track } from "@vercel/analytics";
 import { AlertCircle, ArrowUpRight, Check, Mail, MessageCircle, Send } from "lucide-react";
 import { sendContactEmail } from "@/app/(site)/actions";
 import { getWhatsAppLink, siteConfig } from "@/data/config";
+import { getOrigin } from "@/lib/attribution";
 import { createContactMessage, type ContactIntent } from "@/lib/contact-message";
 import { HONEYPOT_FIELD, type ContactFormState } from "@/lib/contact-form";
 import type { Project } from "@/data/projects";
 import type { Dictionary } from "@/content";
 import { privacyPath, type Locale } from "@/lib/i18n";
+import { servicePages, type ServicePageId } from "@/lib/pages";
 import { Kicker } from "./SectionHead";
 import Testimonial from "./Testimonial";
 
 const intentKeys: ContactIntent[] = ["project", "collaboration"];
+// Nombre de cada opción de t.types para medir: el mismo en los dos idiomas.
+const typeKeys = [...servicePages, "campana", "sin-definir"];
 const iconProps = { "aria-hidden": true, strokeWidth: 2, absoluteStrokeWidth: true } as const;
 
-type Props = { t: Dictionary["contact"]; locale: Locale; projects: Project[] };
+type Props = {
+  t: Dictionary["contact"];
+  locale: Locale;
+  projects: Project[];
+  // En las páginas internas: el servicio que ya viene elegido.
+  preset?: ServicePageId;
+};
 
-export default function Contact({ t, locale, projects }: Props) {
+export default function Contact({ t, locale, projects, preset }: Props) {
   const featuredTestimonial = projects.find((project) => project.testimonial);
-  const [projectType, setProjectType] = useState(t.types[0]);
+  const [projectType, setProjectType] = useState(t.types[preset ? typeKeys.indexOf(preset) : 0]);
   const [intent, setIntent] = useState<ContactIntent>("project");
   const [description, setDescription] = useState("");
   const isCollaboration = intent === "collaboration";
   const message = createContactMessage(intent, projectType, description, locale);
+  const trackType = isCollaboration ? "colaboracion" : typeKeys[t.types.indexOf(projectType)];
 
   return (
     <section id="contacto" className="py-section" aria-labelledby="contact-title">
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal>
-          <Kicker section="contacto" label={t.label} />
+          <Kicker section={preset ? undefined : "contacto"} label={t.label} />
           <h2 id="contact-title" className="mt-4 text-h1">
             {t.title}
           </h2>
@@ -115,13 +126,13 @@ export default function Contact({ t, locale, projects }: Props) {
             {isCollaboration ? t.helpCollab : t.helpProject}
           </p>
 
-          <a className="btn btn-primary mt-8 w-full sm:w-auto" data-magnetic href={getWhatsAppLink(message)} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-primary mt-8 w-full sm:w-auto" data-magnetic data-track-type={trackType} href={getWhatsAppLink(message)} target="_blank" rel="noopener noreferrer">
             {t.whatsappButton}
             <ArrowUpRight {...iconProps} />
           </a>
           <p className="mt-4 text-small text-fg-muted">{t.whatsappHelp}</p>
 
-          <EmailContactForm message={message} t={t} locale={locale} />
+          <EmailContactForm message={message} trackType={trackType} t={t} locale={locale} />
         </div>
       </div>
     </section>
@@ -131,12 +142,21 @@ export default function Contact({ t, locale, projects }: Props) {
 const initialFormState: ContactFormState = { status: "idle" };
 
 // Alternativa a WhatsApp: el mismo mensaje armado arriba, con nombre y email, llega por correo.
-function EmailContactForm({ message, t, locale }: { message: string; t: Dictionary["contact"]; locale: Locale }) {
+type EmailFormProps = { message: string; trackType: string; t: Dictionary["contact"]; locale: Locale };
+
+function EmailContactForm({ message, trackType, t, locale }: EmailFormProps) {
   const [open, setOpen] = useState(false);
   // Controlados: React resetea los campos no controlados después de cada envío, y un error no debe borrar lo escrito.
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [state, formAction, pending] = useActionState(sendContactEmail, initialFormState);
+  const [state, formAction, pending] = useActionState(async (previous: ContactFormState, formData: FormData) => {
+    formData.set("origin", getOrigin());
+    const next = await sendContactEmail(previous, formData);
+    if (next.status === "success") {
+      track("form_submit", { channel: "email", type: trackType, path: window.location.pathname, origin: getOrigin() || "directo" });
+    }
+    return next;
+  }, initialFormState);
   const fieldErrors = state.status === "error" ? state.fields : undefined;
 
   const nameRef = useRef<HTMLInputElement>(null);
@@ -147,7 +167,6 @@ function EmailContactForm({ message, t, locale }: { message: string; t: Dictiona
   // formulario ya no está, el mensaje de confirmación.
   useEffect(() => {
     if (state.status === "success") {
-      track("form_submit", { channel: "email" });
       successRef.current?.focus();
     } else if (state.status === "error") {
       if (state.fields?.name) nameRef.current?.focus();

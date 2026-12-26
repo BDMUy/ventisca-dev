@@ -5,12 +5,12 @@
 // Placeholders {x}: se completan con fill() de lib/i18n.ts.
 const es = {
   meta: {
-    title: "Ventisca · Desarrollo web a medida",
+    title: "Desarrollo web a medida en Uruguay · Ventisca",
     description:
-      "Construyo y publico webs para emprendimientos, pymes y startups: tiendas, reservas y sistemas a medida. Del primer mensaje a la publicación, siempre la misma persona.",
+      "Páginas web, tiendas online y sistemas a medida para negocios de Uruguay, Latinoamérica y España. La misma persona te atiende, construye y publica.",
     ogTitle: "Ventisca · Webs que se mueven.",
     ogDescription: "Tiendas, reservas y sistemas a medida, hechos y publicados por quien te atiende.",
-    keywords: ["desarrollo web a medida", "desarrollo web", "tienda online", "reservas online", "sistemas a medida", "Ventisca", "Montevideo", "Uruguay"],
+    shareAlt: "Ventisca, desarrollo web a medida: Webs que se mueven.",
   },
   skipLink: "Saltar al contenido",
   contactCta: "Contame tu idea",
@@ -39,42 +39,44 @@ const es = {
   },
   hero: {
     kicker: "Desarrollo web a medida",
-    place: "Montevideo",
+    place: "Montevideo, Uruguay",
     words: ["Webs", "que", "se", "mueven."],
-    lead: "Construyo y publico webs para negocios de Latinoamérica y España: tiendas, reservas y sistemas a medida.",
+    lead: "Diseño, construyo y publico páginas web, tiendas online y sistemas a medida para negocios de Latinoamérica y España.",
     secondary: "Ver proyectos",
     proofs: ["Más de 10 años programando", "Trato directo, sin intermediarios", "La web queda a nombre de tu negocio"],
   },
   services: {
     label: "Servicios",
     title: "Qué puedo construir para tu negocio.",
-    intro: "Desarrollo web a medida, de punta a punta. El formato depende de lo que tu negocio necesita resolver.",
+    intro: "Desarrollo web a medida, de punta a punta: diseño, programación y publicación. El formato depende de lo que tu negocio necesita resolver.",
     timeLabel: "Plazo",
-    live: "Ver sitio en vivo",
-    newTab: "(se abre en otra pestaña)",
     items: {
       tienda: {
         title: "Tiendas y reservas online",
         text: "Ventas o reservas con pago online, sin ida y vuelta de mensajes.",
         time: "Primera versión en 30 días, después ajustes.",
+        more: "Qué incluye una tienda online",
         proof: "Ver Beta Stroller",
       },
       institucional: {
         title: "Webs institucionales",
         text: "Para presentar el negocio, aparecer en Google y recibir consultas.",
         time: "De 2 a 4 semanas.",
+        more: "Qué incluye una web institucional",
         proof: "Ver la demo",
       },
       sistema: {
         title: "Sistemas a medida",
         text: "Paneles y herramientas para ordenar el negocio por dentro.",
         time: "Primera versión en 30 días, después crece por etapas.",
+        more: "Qué incluye un sistema a medida",
         proof: "Ver el panel de ejemplo",
       },
       campana: {
         title: "Páginas para campañas",
         text: "Una página, un objetivo: lanzar, inscribir o vender.",
         time: "De 1 a 2 semanas.",
+        more: "",
         proof: "Ver una landing de ejemplo",
       },
     },
@@ -138,6 +140,7 @@ const es = {
     building: "En construcción",
     own: "Proyecto propio",
     live: "Ver sitio en vivo",
+    caseStudy: "Ver el caso completo",
     newTab: "(se abre en otra pestaña)",
     buildingNote: "En construcción · se publica pronto",
     benefits: "Qué gana el negocio",
@@ -172,7 +175,7 @@ const es = {
   faq: {
     label: "Preguntas",
     title: "Preguntas frecuentes.",
-    priceQuestion: "¿Cuánto cuesta una web?",
+    priceQuestion: "¿Cuánto cuesta una página web?",
     priceIntro: "Como referencia: {list}. El precio final depende de lo que tenga que hacer, y ",
     priceNone:
       "Depende de lo que tenga que hacer: una página de presentación, una tienda y un sistema de reservas tienen alcances distintos. Con una descripción breve del proyecto, ",
@@ -204,6 +207,26 @@ const es = {
         question: "¿Se puede trabajar a distancia?",
         answer:
           "Sí. Trabajo con negocios de Uruguay, el resto de Latinoamérica y España: las reuniones son por videollamada y los avances se revisan online. También atiendo en inglés.",
+      },
+      {
+        question: "¿Se puede cobrar online desde la web?",
+        answer:
+          "Sí. Integro Mercado Pago, Stripe y PayPal. Cuál conviene depende del país donde cobra el negocio, de la moneda y de si son pagos únicos, señas o reservas.",
+      },
+      {
+        question: "¿Qué queda a nombre de mi negocio?",
+        answer:
+          "El dominio, el alojamiento, la base de datos y los servicios conectados, con accesos de administración y una guía breve. El código fuente y la documentación técnica para otro equipo se cotizan aparte.",
+      },
+      {
+        question: "¿La web va a aparecer en Google?",
+        answer:
+          "Sale preparada para eso: rápida, adaptada al celular, con títulos y descripciones claros, datos del negocio y mapa del sitio. El puesto en los resultados depende también de la competencia y del tiempo, y nadie lo puede garantizar.",
+      },
+      {
+        question: "¿Qué incluye el mantenimiento?",
+        answer:
+          "Actualizaciones, cambios y respaldos, para que la web siga al día. Es un servicio mensual, opcional, y se cotiza según lo que necesite cada sitio.",
       },
     ],
   },
