@@ -72,6 +72,8 @@ test("la consulta lleva el tipo de proyecto y la campaña desde la que se llegó
   await context.route("https://wa.me/**", (route) => route.fulfill({ body: "" }));
   await page.setExtraHTTPHeaders({ "x-forwarded-for": `10.1.${test.info().workerIndex}.1` });
   await page.goto("/?utm_source=instagram&utm_medium=bio");
+  // El origen se anota cuando la página se activa: cambiar antes de página lo perdería.
+  await page.waitForFunction(() => Object.values(sessionStorage).includes("instagram / bio"));
   await page.goto(pagePaths.sistema.es);
 
   const popup = page.waitForEvent("popup");
