@@ -89,6 +89,10 @@ Las interacciones son locales: gastronomía recorre la carta por cortes y simula
 - Las fechas de Andén Viajes y Tolva se calculan desde el día de la visita (`FECHAS` y `DAY` en cada HTML): no hay salidas vencidas ni un «hoy» fijo. No volver a escribir fechas a mano.
 - No se indexan (`noindex` en el layout de `/demos` y en cada HTML; `app/robots.ts` no las bloquea, porque un buscador solo lee el `noindex` si puede abrir la página): no deben competir en buscadores ni confundirse con negocios reales. `/demos` redirige a `/#demos`.
 
+## Precios
+
+Se publican como estimados "desde", en dólares (`estimates` en `data/config.ts`): página para campaña, web institucional, tienda simple con links de pago y mantenimiento por mes. Un sistema a medida se cotiza según el alcance. Siempre acompañados de qué cubren, qué va aparte (dominio, alojamiento, código fuente) y de que el precio final sale de una cotización cerrada.
+
 ## Búsqueda y medición
 
 - Cada página responde a una búsqueda distinta con contenido propio. No sumar páginas por ciudad ni variantes de la misma palabra: Google las trata como páginas en masa.

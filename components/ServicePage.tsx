@@ -7,9 +7,9 @@ import PageHead, { Facts } from "./PageHead";
 import SiteFrame from "./SiteFrame";
 import { dictionaries } from "@/content";
 import { pagesCopy } from "@/content/pages";
-import { formatPriceFrom, pricing } from "@/data/config";
+import { getPrices } from "@/data/config";
 import { betaStrollerUrl, getProjects } from "@/data/projects";
-import type { Locale } from "@/lib/i18n";
+import { fill, type Locale } from "@/lib/i18n";
 import { pagePaths, type ServicePageId } from "@/lib/pages";
 import { serviceGraph } from "@/lib/structured-data";
 
@@ -28,8 +28,9 @@ export default function ServicePage({ locale, service }: { locale: Locale; servi
   const copy = services[service];
   const proof = proofs[service];
   const projects = getProjects(locale);
-  const price = formatPriceFrom(pricing[service], t.services.priceFrom);
-  const facts = price ? [{ label: labels.price, value: price }, ...copy.facts] : copy.facts;
+  const prices = getPrices(locale);
+  const facts = copy.facts.map(({ label, value }) => ({ label, value: fill(value, prices) }));
+  const faqs = copy.faqs.map(({ question, answer }) => ({ question, answer: fill(answer, prices) }));
   const proofHref = proof.demo ?? pagePaths["beta-stroller"][locale];
   const proofLabel = proof.demo ? labels.seeDemo : labels.seeCase;
 
@@ -135,7 +136,7 @@ export default function ServicePage({ locale, service }: { locale: Locale; servi
             {labels.questions}
           </h2>
           <div className="space-y-4 lg:col-span-8">
-            <FaqList items={copy.faqs} />
+            <FaqList items={faqs} />
           </div>
         </div>
       </section>

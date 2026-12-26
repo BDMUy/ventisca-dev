@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n";
+
 // Configuración central del sitio.
 // Actualiza estos valores antes de publicar con dominio y datos reales.
 
@@ -62,19 +64,23 @@ export const siteConfig = {
   integrations: ["Supabase", "Mercado Pago", "Stripe", "PayPal"],
 };
 
-// Precios orientativos "desde", en USD. null = no se publica la cifra.
-export const pricing: Record<"tienda" | "institucional" | "sistema" | "campana" | "mantenimiento", number | null> = {
-  tienda: null,
-  institucional: null,
-  sistema: null,
-  campana: null,
-  // Por mes.
-  mantenimiento: null,
+// Precios estimados, en USD: los textos los muestran con "desde" y los nombran {campana},
+// {tienda}… Un sistema a medida no tiene precio base: se cotiza según el alcance.
+const estimates = {
+  campana: 300,
+  institucional: 770,
+  // La versión simple, con links de pago.
+  tienda: 1680,
+  // Mantenimiento por mes, según los minutos de cambios.
+  mantenimiento30: 20,
+  mantenimiento60: 35,
+  mantenimiento90: 55,
 };
 
-// template: "Desde USD {value}" o "From USD {value}", del diccionario.
-export function formatPriceFrom(value: number | null, template: string, suffix = "") {
-  return value ? template.replace("{value}", value.toLocaleString("es-UY")) + suffix : null;
+// "USD 1.680" en español y "USD 1,680" en inglés, para completar con fill().
+export function getPrices(locale: Locale): Record<string, string> {
+  const { format } = new Intl.NumberFormat(locale === "es" ? "es-UY" : "en-US");
+  return Object.fromEntries(Object.entries(estimates).map(([key, value]) => [key, `USD\u00a0${format(value)}`]));
 }
 
 // Perfiles públicos cargados (para enlaces y JSON-LD sameAs).

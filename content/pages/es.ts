@@ -5,7 +5,6 @@ const es = {
   labels: {
     home: "Inicio",
     breadcrumb: "Ruta de la página",
-    price: "Precio",
     includes: "Qué incluye",
     questions: "Preguntas sobre este servicio.",
     seeCase: "Ver el caso completo",
@@ -28,6 +27,7 @@ const es = {
       lead: "Una web donde tus clientes eligen, pagan y reciben su confirmación sin escribirte. La diseño y la programo según cómo vende tu negocio: por producto, por día, por noche o por turno.",
       facts: [
         { label: "Plazo", value: "Primera versión en unos 30 días, publicada en 4 a 6 semanas desde que recibo el contenido" },
+        { label: "Precio estimado", value: "Una tienda simple con links de pago, desde {tienda}" },
         { label: "Cobros", value: "Mercado Pago, Stripe o PayPal" },
         { label: "Al terminar", value: "Dominio, alojamiento y accesos a nombre de tu negocio" },
       ],
@@ -67,12 +67,12 @@ const es = {
         {
           question: "¿Cuánto cuesta una tienda online a medida?",
           answer:
-            "Depende de cuántos productos o servicios tenga, de cómo se calcula el precio y de con qué tiene que conectarse. Con una descripción breve preparo alcance, plazos y una cotización cerrada antes de empezar.",
+            "Como estimado, desde {tienda} una tienda simple: links de pago de Mercado Pago, un gestor para actualizar el contenido por tu cuenta y 3 meses de mantenimiento. El calendario de reservas, el stock, los cupones y las integraciones suman según el proyecto. Con una descripción breve preparo alcance, plazos y una cotización cerrada antes de empezar. El dominio, el alojamiento y la comisión del medio de pago van aparte.",
         },
         {
           question: "¿Puedo cambiar precios y stock por mi cuenta?",
           answer:
-            "Sí. La tienda se entrega con un panel para cambiar productos, precios, stock y cupones, y con una guía de uso. Para no ocuparse de eso existe el mantenimiento mensual, que es opcional.",
+            "Sí. Una tienda simple lleva un gestor para actualizar el contenido; si maneja stock, cupones o reservas, lleva un panel completo. En los dos casos se entrega con una guía de uso. Para no ocuparse de eso existe el mantenimiento mensual, que es opcional.",
         },
         {
           question: "¿Puede tener ventas y reservas a la vez?",
@@ -97,6 +97,7 @@ const es = {
       lead: "Presenta qué hacés, dónde estás y cómo contactarte. La diseño y la programo a medida para que quien te encuentra en Google o en Instagram entienda rápido qué ofrecés y te escriba.",
       facts: [
         { label: "Plazo", value: "De 2 a 4 semanas desde que recibo el contenido" },
+        { label: "Precio estimado", value: "Desde {institucional}, con 2 meses de mantenimiento" },
         { label: "Contacto", value: "WhatsApp, formulario por email y mapa" },
         { label: "Al terminar", value: "Dominio, alojamiento y accesos a nombre de tu negocio" },
       ],
@@ -136,7 +137,7 @@ const es = {
         {
           question: "¿Cuánto cuesta una web institucional?",
           answer:
-            "Depende de cuántas secciones tenga, de si lleva reservas o más de un idioma y del material que ya exista. Con una descripción breve preparo alcance, plazos y una cotización cerrada antes de empezar.",
+            "Como estimado, desde {institucional}, con 2 meses de mantenimiento incluidos. El precio final depende de cuántas secciones tenga, de si lleva reservas o más de un idioma y del material que ya exista. Con una descripción breve preparo alcance, plazos y una cotización cerrada antes de empezar. El dominio y el alojamiento van aparte.",
         },
         {
           question: "¿Cuánto tarda en aparecer en Google?",
@@ -162,6 +163,7 @@ const es = {
       lead: "Una aplicación web privada donde tu equipo carga y consulta lo que hoy está repartido entre planillas, cuadernos y chats: pedidos, stock, turnos, clientes. Se usa desde el navegador, con un usuario para cada persona.",
       facts: [
         { label: "Plazo", value: "Primera versión en unos 30 días, después crece por etapas" },
+        { label: "Precio", value: "Según el alcance de la primera etapa" },
         { label: "Se conecta con", value: "Medios de pago, sistemas de gestión y otros servicios por API" },
         { label: "Al terminar", value: "Base de datos, alojamiento y accesos a nombre de tu negocio" },
       ],

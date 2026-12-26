@@ -5,7 +5,6 @@ const en: PagesCopy = {
   labels: {
     home: "Home",
     breadcrumb: "Breadcrumb",
-    price: "Price",
     includes: "What's included",
     questions: "Questions about this service.",
     seeCase: "Read the full case",
@@ -28,6 +27,7 @@ const en: PagesCopy = {
       lead: "A website where customers choose, pay and get their confirmation without messaging you. I design and build it around how your business sells: by product, by day, by night or by appointment.",
       facts: [
         { label: "Timeline", value: "First version in about 30 days, live in 4 to 6 weeks from when I get the content" },
+        { label: "Estimated price", value: "A simple store with payment links, from {tienda}" },
         { label: "Payments", value: "Stripe, PayPal or Mercado Pago" },
         { label: "At the end", value: "Domain, hosting and logins in your business's name" },
       ],
@@ -67,12 +67,12 @@ const en: PagesCopy = {
         {
           question: "How much does a custom online store cost?",
           answer:
-            "It depends on how many products or services it has, how prices are worked out and what it needs to connect to. With a short description I'll put together scope, timeline and a fixed quote before we start.",
+            "As an estimate, from {tienda} for a simple store: Mercado Pago payment links, a content manager so you can make updates yourself and 3 months of maintenance. A booking calendar, stock, coupons and integrations add to that, depending on the project. With a short description I'll put together scope, timeline and a fixed quote before we start. Domain, hosting and payment provider fees are separate.",
         },
         {
           question: "Can I change prices and stock myself?",
           answer:
-            "Yes. The store comes with a dashboard to change products, prices, stock and coupons, plus a user guide. If you'd rather not deal with it, there's optional monthly maintenance.",
+            "Yes. A simple store has a content manager to make updates; if it handles stock, coupons or bookings, it has a full dashboard. Both come with a user guide. If you'd rather not deal with it, there's optional monthly maintenance.",
         },
         {
           question: "Can it handle sales and bookings together?",
@@ -97,6 +97,7 @@ const en: PagesCopy = {
       lead: "It shows what you do, where you are and how to reach you. I design and build it from scratch so anyone who finds you on Google or Instagram quickly gets what you offer and writes to you.",
       facts: [
         { label: "Timeline", value: "2 to 4 weeks from when I get the content" },
+        { label: "Estimated price", value: "From {institucional}, with 2 months of maintenance" },
         { label: "Contact", value: "WhatsApp, email form and map" },
         { label: "At the end", value: "Domain, hosting and logins in your business's name" },
       ],
@@ -136,7 +137,7 @@ const en: PagesCopy = {
         {
           question: "How much does a business website cost?",
           answer:
-            "It depends on how many sections it has, whether it needs bookings or more than one language, and what material you already have. With a short description I'll put together scope, timeline and a fixed quote before we start.",
+            "As an estimate, from {institucional}, with 2 months of maintenance included. The final price depends on how many sections it has, whether it needs bookings or more than one language, and what material you already have. With a short description I'll put together scope, timeline and a fixed quote before we start. Domain and hosting are separate.",
         },
         {
           question: "How long does it take to show up on Google?",
@@ -162,6 +163,7 @@ const en: PagesCopy = {
       lead: "A private web app where your team records and checks what now lives across spreadsheets, notebooks and chats: orders, stock, appointments, customers. It runs in the browser, with a login for each person.",
       facts: [
         { label: "Timeline", value: "First version in about 30 days, then it grows in stages" },
+        { label: "Price", value: "Depends on the scope of the first stage" },
         { label: "Connects to", value: "Payments, management systems and other services through APIs" },
         { label: "At the end", value: "Database, hosting and logins in your business's name" },
       ],

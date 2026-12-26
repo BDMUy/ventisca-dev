@@ -49,11 +49,13 @@ const en: Dictionary = {
     title: "What I can build for your business.",
     intro: "Custom web development, end to end: design, code and launch. The format depends on what your business needs to get done.",
     timeLabel: "Timeline",
+    priceLabel: "Estimated price",
     items: {
       tienda: {
         title: "Online stores and bookings",
         text: "Sell or take bookings with online payments, without the back-and-forth of messages.",
         time: "First version in 30 days, then refinements.",
+        price: "From {tienda}",
         more: "What an online store includes",
         proof: "See Beta Stroller",
       },
@@ -61,6 +63,7 @@ const en: Dictionary = {
         title: "Business websites",
         text: "Present your business, show up on Google and get inquiries.",
         time: "2 to 4 weeks.",
+        price: "From {institucional}",
         more: "What a business website includes",
         proof: "See the demo",
       },
@@ -68,6 +71,7 @@ const en: Dictionary = {
         title: "Custom systems",
         text: "Dashboards and tools to keep the business organized behind the scenes.",
         time: "First version in 30 days, then it grows in stages.",
+        price: "Depends on scope",
         more: "What a custom system includes",
         proof: "See the sample dashboard",
       },
@@ -75,14 +79,15 @@ const en: Dictionary = {
         title: "Campaign pages",
         text: "One page, one goal: launch, sign people up or sell.",
         time: "1 to 2 weeks.",
+        price: "From {campana}",
         more: "",
         proof: "See a sample landing page",
       },
     },
-    priceFrom: "From USD {value}",
-    perMonth: " per month",
+    priceNote: "Estimated prices, in US dollars. The final price depends on the project and goes into a fixed quote before we start. Domain and hosting are paid separately.",
     maintenanceTitle: "Optional monthly maintenance.",
     maintenanceText: "Updates, changes and backups to keep the website current.",
+    maintenancePrice: "Estimate: from {mantenimiento30} per month.",
   },
   about: {
     label: "About",
@@ -174,19 +179,12 @@ const en: Dictionary = {
   faq: {
     label: "FAQ",
     title: "Frequently asked questions.",
-    priceQuestion: "How much does a website cost?",
-    priceIntro: "As a reference: {list}. The final price depends on what it needs to do, and ",
-    priceNone:
-      "It depends on what it needs to do: a simple presentation page, an online store and a booking system are different projects. With a short description of yours, ",
-    priceClose: "I'll put together scope, timeline and a fixed quote before we start. Maintenance and source code handover are quoted separately.",
-    priceFrom: "from USD {value}",
-    priceLabels: {
-      campana: "a campaign page",
-      institucional: "a business website",
-      tienda: "a site with a store or bookings",
-      sistema: "a custom system",
-    },
     items: [
+      {
+        question: "How much does a website cost?",
+        answer:
+          "As an estimate: a campaign page, with fixed sections on a ready-made base, from {campana}; a business website with its own design, from {institucional}; a simple store with payment links, from {tienda}. A custom system is quoted according to what it needs to do. With a short description I'll put together scope, timeline and a fixed quote before we start. Domain, hosting and source code handover are separate.",
+      },
       {
         question: "How long until the website is live?",
         answer:
@@ -225,7 +223,7 @@ const en: Dictionary = {
       {
         question: "What does maintenance include?",
         answer:
-          "Updates, changes and backups, to keep the website current. It's an optional monthly service, quoted according to what each site needs.",
+          "Updates, small changes and backups, to keep the website current. It's monthly and optional. As an estimate: {mantenimiento30} per month with 30 minutes of changes, {mantenimiento60} with 60 and {mantenimiento90} with 90. Minutes don't roll over, and bigger changes are quoted separately.",
       },
     ],
   },

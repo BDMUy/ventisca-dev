@@ -25,7 +25,7 @@ export default function Landing({ locale }: { locale: Locale }) {
       <About t={t.about} />
       <Process t={t.process} />
       <Demos t={t.demos} />
-      <FAQ t={t.faq} />
+      <FAQ t={t.faq} locale={locale} />
       <Contact t={t.contact} locale={locale} projects={projects} />
     </SiteFrame>
   );

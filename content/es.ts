@@ -50,11 +50,13 @@ const es = {
     title: "Qué puedo construir para tu negocio.",
     intro: "Desarrollo web a medida, de punta a punta: diseño, programación y publicación. El formato depende de lo que tu negocio necesita resolver.",
     timeLabel: "Plazo",
+    priceLabel: "Precio estimado",
     items: {
       tienda: {
         title: "Tiendas y reservas online",
         text: "Ventas o reservas con pago online, sin ida y vuelta de mensajes.",
         time: "Primera versión en 30 días, después ajustes.",
+        price: "Desde {tienda}",
         more: "Qué incluye una tienda online",
         proof: "Ver Beta Stroller",
       },
@@ -62,6 +64,7 @@ const es = {
         title: "Webs institucionales",
         text: "Para presentar el negocio, aparecer en Google y recibir consultas.",
         time: "De 2 a 4 semanas.",
+        price: "Desde {institucional}",
         more: "Qué incluye una web institucional",
         proof: "Ver la demo",
       },
@@ -69,6 +72,7 @@ const es = {
         title: "Sistemas a medida",
         text: "Paneles y herramientas para ordenar el negocio por dentro.",
         time: "Primera versión en 30 días, después crece por etapas.",
+        price: "Según el alcance",
         more: "Qué incluye un sistema a medida",
         proof: "Ver el panel de ejemplo",
       },
@@ -76,14 +80,15 @@ const es = {
         title: "Páginas para campañas",
         text: "Una página, un objetivo: lanzar, inscribir o vender.",
         time: "De 1 a 2 semanas.",
+        price: "Desde {campana}",
         more: "",
         proof: "Ver una landing de ejemplo",
       },
     },
-    priceFrom: "Desde USD {value}",
-    perMonth: " por mes",
+    priceNote: "Precios estimados, en dólares. El final depende del proyecto y queda en una cotización cerrada antes de empezar. El dominio y el alojamiento se pagan aparte.",
     maintenanceTitle: "Mantenimiento mensual, opcional.",
     maintenanceText: "Actualizaciones, cambios y respaldos para que la web siga al día.",
+    maintenancePrice: "Estimado: desde {mantenimiento30} por mes.",
   },
   about: {
     label: "Sobre mí",
@@ -175,19 +180,12 @@ const es = {
   faq: {
     label: "Preguntas",
     title: "Preguntas frecuentes.",
-    priceQuestion: "¿Cuánto cuesta una página web?",
-    priceIntro: "Como referencia: {list}. El precio final depende de lo que tenga que hacer, y ",
-    priceNone:
-      "Depende de lo que tenga que hacer: una página de presentación, una tienda y un sistema de reservas tienen alcances distintos. Con una descripción breve del proyecto, ",
-    priceClose: "preparo alcance, plazos y una cotización cerrada antes de empezar. El mantenimiento y la entrega del código fuente se cotizan aparte.",
-    priceFrom: "desde USD {value}",
-    priceLabels: {
-      campana: "una página para campaña",
-      institucional: "una web institucional",
-      tienda: "una web con tienda o reservas",
-      sistema: "un sistema a medida",
-    },
     items: [
+      {
+        question: "¿Cuánto cuesta una página web?",
+        answer:
+          "Como estimado: una página para campaña, con secciones fijas sobre una base ya armada, desde {campana}; una web institucional con diseño propio, desde {institucional}; una tienda simple con links de pago, desde {tienda}. Un sistema a medida se cotiza según lo que tenga que hacer. Con una descripción breve preparo alcance, plazos y una cotización cerrada antes de empezar. El dominio, el alojamiento y la entrega del código fuente van aparte.",
+      },
       {
         question: "¿Cuánto demora tener la web publicada?",
         answer:
@@ -226,7 +224,7 @@ const es = {
       {
         question: "¿Qué incluye el mantenimiento?",
         answer:
-          "Actualizaciones, cambios y respaldos, para que la web siga al día. Es un servicio mensual, opcional, y se cotiza según lo que necesite cada sitio.",
+          "Actualizaciones, cambios chicos y respaldos, para que la web siga al día. Es mensual y opcional. Como estimado: {mantenimiento30} por mes con 30 minutos de cambios, {mantenimiento60} con 60 y {mantenimiento90} con 90. Los minutos no pasan al mes siguiente, y los cambios grandes se cotizan aparte.",
       },
     ],
   },

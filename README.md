@@ -47,7 +47,7 @@ Los enlaces `/#proyecto-<id>` (por ejemplo `/#proyecto-beta-stroller`) abren el 
 - `lib/site-metadata.ts` y `lib/structured-data.ts`: título, descripción, canonical, hreflang, datos para compartir y JSON-LD de cada página.
 - `public/og/`: imágenes al compartir. Se generan con `node scripts/og-images.mjs` a partir de los textos y las capturas; correrlo si cambia un título `share`, el lema o una captura.
 - `lib/attribution.ts` y `components/ConversionTracking.tsx`: de qué sitio o campaña (`utm_source`, `utm_medium`, `utm_campaign`) llega cada consulta.
-- `data/config.ts`: identidad, tecnologías, contacto (el número de WhatsApp vive solo en `whatsappNumber`) y precios "desde" (`null` no se publica).
+- `data/config.ts`: identidad, tecnologías, contacto (el número de WhatsApp vive solo en `whatsappNumber`) y precios estimados (`estimates`; los textos los usan como `{tienda}`).
 - `data/projects.ts` y `public/images/`: proyectos y capturas reales. Solo pantallas públicas, nunca paneles de administración de clientes.
 - `lib/sections.ts`: orden y número de las secciones (landing, menú y pie); `components/`: cada sección.
 - `app/(site)`, `app/(en)` y `app/demos`: tres layouts raíz (español, inglés y demos). `app/global-not-found.tsx` es el 404 común.

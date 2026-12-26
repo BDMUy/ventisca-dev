@@ -1,20 +1,11 @@
 import FaqList from "./FaqList";
 import SectionHead from "./SectionHead";
-import { fill } from "@/lib/i18n";
 import type { Dictionary } from "@/content";
-import { formatPriceFrom, pricing } from "@/data/config";
+import { getPrices } from "@/data/config";
+import { fill, type Locale } from "@/lib/i18n";
 
-type Props = { t: Dictionary["faq"] };
-
-function buildFaqs(t: Dictionary["faq"]) {
-  const priceGuide = (["campana", "institucional", "tienda", "sistema"] as const)
-    .filter((key) => pricing[key])
-    .map((key) => `${t.priceLabels[key]}, ${formatPriceFrom(pricing[key], t.priceFrom)}`);
-  const priceAnswer = (priceGuide.length ? fill(t.priceIntro, { list: priceGuide.join("; ") }) : t.priceNone) + t.priceClose;
-  return [{ question: t.priceQuestion, answer: priceAnswer }, ...t.items];
-}
-
-export default function FAQ({ t }: Props) {
+export default function FAQ({ t, locale }: { t: Dictionary["faq"]; locale: Locale }) {
+  const prices = getPrices(locale);
   return (
     <section id="preguntas" className="border-y-3 border-fg bg-surface py-section" aria-labelledby="faq-title">
       <div className="container-site grid gap-12 lg:grid-cols-12">
@@ -23,7 +14,7 @@ export default function FAQ({ t }: Props) {
         </div>
 
         <div className="flex flex-col gap-4 lg:col-span-7">
-          <FaqList items={buildFaqs(t)} />
+          <FaqList items={t.items.map(({ question, answer }) => ({ question, answer: fill(answer, prices) }))} />
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { homePath, privacyPath } from "../lib/i18n";
+import { homePath, locales, privacyPath } from "../lib/i18n";
 import { pagePaths } from "../lib/pages";
 import { menuSections, sectionNumber, sectionOrder } from "../lib/sections";
 
@@ -80,6 +80,25 @@ test("el visor muestra la captura grande y se recorre sin cambiar de pantalla", 
   await expect(dialog).toContainText("02 / 05");
   await page.keyboard.press("Escape");
   await expect(page.locator("#ficha-beta-stroller .project-image-button")).toBeFocused();
+});
+
+test("los precios salen como estimados y con el formato de cada idioma", async ({ page }) => {
+  const expected = {
+    es: { card: "Precio estimado Desde USD 1.680", faq: "desde USD 1.680", fact: "desde USD 1.680" },
+    en: { card: "Estimated price From USD 1,680", faq: "from USD 1,680", fact: "from USD 1,680" },
+  };
+  for (const locale of locales) {
+    await page.goto(homePath[locale]);
+    await expect(page.locator("#servicio-tienda")).toContainText(expected[locale].card);
+    await expect(page.locator("#preguntas")).toContainText(expected[locale].faq);
+    await page.goto(pagePaths.tienda[locale]);
+    await expect(page.locator("#inicio")).toContainText(expected[locale].fact);
+  }
+  // Ningún texto queda con una clave sin completar, por ejemplo "{tienda}".
+  for (const path of pages) {
+    await page.goto(path);
+    expect(await page.locator("main").textContent(), path).not.toMatch(/\{\w+\}/);
+  }
 });
 
 test("cada enlace interno lleva a una página y una sección que existen", async ({ page, request }) => {
